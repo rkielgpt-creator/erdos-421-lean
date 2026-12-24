@@ -1,0 +1,6 @@
+AXIOMS Erdos421.bivariate_vertical_taylor_eval: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.bivariate_rectangular_taylor_expansion: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.monic_bivariate_remainder_eval: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.monic_local_curve_determinant: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.unit_leading_local_curve_determinant: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: MonicLocalDeterminants; 5 public theorems

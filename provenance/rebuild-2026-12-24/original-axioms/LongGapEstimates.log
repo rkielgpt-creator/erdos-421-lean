@@ -1,0 +1,10 @@
+AXIOMS Erdos421.rpow_lt_of_eighth_power: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.three_rpow_small: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.four_rpow_small: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.long_gap_prefix_margin: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.long_gap_prefix_count: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.long_gap_count_scaled: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.long_gap_mass_from_exceptional: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.PrimeGap.right_le_two_mul_left: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.gap_meeting_shell_left_bounds: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: LongGapEstimates; 9 public theorems

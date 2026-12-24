@@ -1,0 +1,8 @@
+AXIOMS Erdos421.sum_prime_power_divisors_le_log: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sum_int_prime_power_divisors_le_log: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.goodPrimeLogSum_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.global_log_divisor_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sqrt_degree_threshold: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.log_degree_threshold: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.global_log_divisor_degree_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: GlobalDivisorBound; 7 public theorems

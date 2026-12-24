@@ -1,5 +1,10 @@
-import Erdos421.Core
-import Mathlib.Data.Nat.Prime.Infinite
+module
+
+public import Erdos421.Core
+public import Mathlib.Data.Nat.Prime.Infinite
+
+
+@[expose] public section
 
 /-!
 Prime-bounded deleted intervals and the geometric part of the upper-block lemma.

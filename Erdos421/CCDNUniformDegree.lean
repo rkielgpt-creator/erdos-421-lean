@@ -1,5 +1,10 @@
-import Erdos421.CurveDegreeEndpoints
-import Erdos421.ScaleEstimates
+module
+
+public import Erdos421.CurveDegreeEndpoints
+public import Erdos421.ScaleEstimates
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology Real

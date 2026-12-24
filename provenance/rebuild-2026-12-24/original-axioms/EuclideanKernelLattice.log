@@ -1,0 +1,7 @@
+AXIOMS Erdos421.euclideanKernelBasis_apply: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integerKernelEuclideanEmbedding_apply: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integerKernelLatticeEquiv_embedding: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integerKernelLattice_eq_range: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.euclideanKernelBasis_gram: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_kernel_lattice_covolume: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: EuclideanKernelLattice; 6 public theorems

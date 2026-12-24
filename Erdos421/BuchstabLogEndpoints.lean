@@ -1,4 +1,9 @@
-import Erdos421.BuchstabIntegralEstimates
+module
+
+public import Erdos421.BuchstabIntegralEstimates
+
+
+@[expose] public section
 
 namespace Erdos421
 noncomputable section

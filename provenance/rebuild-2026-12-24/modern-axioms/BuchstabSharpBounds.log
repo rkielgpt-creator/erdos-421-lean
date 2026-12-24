@@ -1,0 +1,11 @@
+AXIOMS Erdos421.buchstab_thirteen_quarters_twentyseven_eighths_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_twentyseven_eighths_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_twentyseven_eighths_seven_halves_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_seven_halves_four_sharp_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_thirteen_quarters_four_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_four_seventeen_quarters_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_seventeen_quarters_five_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_four_five_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_jia_lemma20_iii: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_jia_lemma20: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabSharpBounds; 10 public theorems

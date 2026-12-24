@@ -1,5 +1,10 @@
-import Erdos421.ElementaryCounts
-import Mathlib.Data.Fintype.OfMap
+module
+
+public import Erdos421.ElementaryCounts
+public import Mathlib.Data.Fintype.OfMap
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset
@@ -130,6 +135,7 @@ theorem upper_interval_solutions_count {ι : Type*} (S : Finset ι) (value : ι 
   have hcard : A.card ≤ (S.product (Icc 1 K)).card := card_le_card_of_injective hf
   have hprod := Finset.card_product S (Icc 1 K)
   have hprod' : (S.product (Icc 1 K)).card = S.card * K := by
+    change (S ×ˢ Icc 1 K).card = _
     simpa only [Nat.card_Icc, Nat.add_sub_cancel] using hprod
   exact hcard.trans hprod'.le
 

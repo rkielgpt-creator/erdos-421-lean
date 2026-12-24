@@ -1,0 +1,11 @@
+AXIOMS Erdos421.planeOrder_le_weight: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeOrder_attained: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeOrder_le_totalDegree: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeOrder_pos_of_constant_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.slopeOrderPolynomial_coeff: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.slopeOrderPolynomial_ne_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.slopeOrderPolynomial_natDegree_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.rayPolynomial_coeff_order: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.rayPolynomial_coeff_below_order: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.exists_local_order_direction_of_card: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlaneLocalOrder; 10 public theorems

@@ -1,5 +1,10 @@
-import Erdos421.Statement
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Erdos421.Statement
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology
@@ -92,7 +97,7 @@ theorem countingFunction_mono (A : Set ℕ) : Monotone (countingFunction A) := b
 theorem countingFunction_add_complement (A : Set ℕ) (N : ℕ) :
     countingFunction A N + countingFunction Aᶜ N = N := by
   classical
-  have h := filter_card_add_filter_neg_card_eq_card (s := Icc 1 N) (p := fun n => n ∈ A)
+  have h := card_filter_add_card_filter_not (s := Icc 1 N) (p := fun n => n ∈ A)
   simpa only [countingFunction, Set.mem_compl_iff, Nat.card_Icc, Nat.add_sub_cancel] using h
 
 theorem densityOne_of_complement_zero (A : Set ℕ)

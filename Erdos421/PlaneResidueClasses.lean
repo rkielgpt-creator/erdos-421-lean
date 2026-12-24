@@ -1,5 +1,10 @@
-import Erdos421.PlaneLocalDeterminants
-import Mathlib.Algebra.MvPolynomial.SchwartzZippel
+module
+
+public import Erdos421.PlaneLocalDeterminants
+public import Mathlib.Algebra.MvPolynomial.SchwartzZippel
+
+
+@[expose] public section
 
 /-! An elementary finite-field bound and reduction of integer points to at most
 `degree * p` residue classes. This is not the sharper finite-field estimate or
@@ -21,8 +26,7 @@ theorem plane_field_zeros_card_le {K : Type*} [Field K] [Fintype K]
   have hh := (div_le_iff₀ (pow_pos hq 2)).mp h
   have hid : (F.totalDegree : ℚ≥0) / Fintype.card K * Fintype.card K ^ 2 =
       F.totalDegree * Fintype.card K := by
-    field_simp
-    ring
+    field_simp <;> ring
   rw [hid] at hh
   exact_mod_cast hh
 
@@ -58,7 +62,7 @@ theorem integer_curve_residue_classes_card_le {κ : Type*} [Fintype κ]
   obtain ⟨i, _, rfl⟩ := mem_image.mp ha
   apply mem_filter.mpr
   refine ⟨mem_univ _, ?_⟩
-  simpa [hroot i] using (eval₂_comp (Int.castRingHom (ZMod p)) (x i) F).symm
+  simpa [hroot i, Function.comp_def] using (eval₂_comp (Int.castRingHom (ZMod p)) (x i) F).symm
 
 end
 end Erdos421

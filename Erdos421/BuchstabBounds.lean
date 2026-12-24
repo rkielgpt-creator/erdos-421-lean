@@ -1,4 +1,9 @@
-import Erdos421.BuchstabConstruction
+module
+
+public import Erdos421.BuchstabConstruction
+
+
+@[expose] public section
 
 /-! Global bounds and preservation of interval bounds for Buchstab's
 function. These are the induction arguments in Jia, Section 7. -/

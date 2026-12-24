@@ -1,4 +1,9 @@
-import Erdos421.SelectionCounts
+module
+
+public import Erdos421.SelectionCounts
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

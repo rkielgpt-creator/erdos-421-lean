@@ -1,0 +1,936 @@
+⚠ [2786/3236] Replayed Erdos421.BinarySurplus
+warning: Erdos421/BinarySurplus.lean:16:14: `List.sum_le_card_nsmul` has been deprecated: Use `List.sum_le_length_nsmul` instead
+
+Hint: Replace the deprecated name:
+  L̵i̵s̵t̵.̵s̵u̵m̵_̵l̵e̵_̵c̵a̵r̵d̵_̵n̵s̵m̵u̵l̵L̲i̲s̲t̲.̲s̲u̲m̲_̲l̲e̲_̲l̲e̲n̲g̲t̲h̲_̲n̲s̲m̲u̲l̲
+⚠ [4270/4588] Replayed Erdos421.Stability
+warning: Erdos421/Stability.lean:3:0: 'Mathlib.Data.Set.Lattice' has been deprecated: please replace this import by
+
+import Mathlib.Data.Set.Lattice.Bounded
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Data.Set.Lattice.Order
+warning: Erdos421/Stability.lean:4:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [4278/4588] Replayed Erdos421.Closure
+warning: Erdos421/Closure.lean:4:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: Erdos421/Closure.lean:92:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Closure.lean:97:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/Closure.lean:128:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/Closure.lean:151:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Closure.lean:154:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/Closure.lean:169:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Erdos421/Closure.lean:179:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Closure.lean:196:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/Closure.lean:245:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Closure.lean:247:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [4280/4588] Replayed Erdos421.Sweep
+warning: Erdos421/Sweep.lean:74:27: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Sweep.lean:77:26: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/Sweep.lean:82:25: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Sweep.lean:91:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Sweep.lean:95:27: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/Sweep.lean:102:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Sweep.lean:106:27: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/Sweep.lean:114:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Sweep.lean:116:27: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/Sweep.lean:198:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/Sweep.lean:224:19: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [4752/5088] Replayed Erdos421.Scales
+warning: Erdos421/Scales.lean:67:76: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [windowReal, ellReal, lambdaReal, Pi.add_apply, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/Scales.lean:68:33: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [windowDerivative]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/Scales.lean:67:94: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/Scales.lean:67:90: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/Scales.lean:67:94: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [4756/5088] Replayed Erdos421.PermanentRegions
+warning: Erdos421/PermanentRegions.lean:44:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PermanentRegions.lean:44:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PermanentRegions.lean:48:27: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [4758/5088] Replayed Erdos421.BlockRegions
+warning: Erdos421/BlockRegions.lean:63:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [4776/5088] Replayed Erdos421.BlockSurplus
+warning: Erdos421/BlockSurplus.lean:85:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Erdos421/BlockSurplus.lean:142:27: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [4778/5088] Replayed Erdos421.PrimeAccounting
+warning: Erdos421/PrimeAccounting.lean:40:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PrimeAccounting.lean:53:55: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PrimeAccounting.lean:74:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/PrimeAccounting.lean:80:53: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/PrimeAccounting.lean:122:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PrimeAccounting.lean:127:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [4828/5088] Replayed Erdos421.LongGapLimits
+warning: Erdos421/LongGapLimits.lean:51:21: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/LongGapLimits.lean:51:17: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/LongGapLimits.lean:51:21: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [4834/5088] Replayed Erdos421.PrimaryLocations
+warning: Erdos421/PrimaryLocations.lean:29:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PrimaryLocations.lean:32:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/PrimaryLocations.lean:61:40: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PrimaryLocations.lean:62:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/PrimaryLocations.lean:115:51: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/PrimaryLocations.lean:122:51: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PrimaryLocations.lean:135:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PrimaryLocations.lean:138:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [4836/5088] Replayed Erdos421.BufferedPrimeAccounting
+warning: Erdos421/BufferedPrimeAccounting.lean:16:39: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Erdos421/BufferedPrimeAccounting.lean:38:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [4844/5088] Replayed Erdos421.AffineFactors
+warning: Erdos421/AffineFactors.lean:40:53: This simp argument is unused:
+  add_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [affineSubstitution, affineEquation, map_add, map_mul, coe_eval₂RingHom, eval₂_C, eval₂_X,
+    coe_compRingHom_apply, affine, mul_comp, C_comp, X_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/AffineFactors.lean:40:63: This simp argument is unused:
+  mul_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [affineSubstitution, affineEquation, map_add, map_mul, coe_eval₂RingHom, eval₂_C, eval₂_X,
+    coe_compRingHom_apply, affine, add_comp, C_comp, X_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4852/5088] Replayed Erdos421.ScaleEstimates
+info: Erdos421/ScaleEstimates.lean:23:17: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Erdos421/ScaleEstimates.lean:23:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos421/ScaleEstimates.lean:23:13: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/ScaleEstimates.lean:44:17: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/ScaleEstimates.lean:44:13: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/ScaleEstimates.lean:44:17: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [4866/5088] Replayed Erdos421.CertificateShapes
+warning: Erdos421/CertificateShapes.lean:76:55: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} {s : Finset α}, s ≠ ∅ ↔ s.Nonempty
+instead of
+  ∀ {α : Type u_1} {s : Finset α}, s.Nonempty ↔ s ≠ ∅
+⚠ [4868/5088] Replayed Erdos421.ElementaryCounts
+warning: Erdos421/ElementaryCounts.lean:84:10: `Finset.prod_le_prod_of_subset_of_one_le'` has been deprecated: Use `Finset.prod_le_prod_of_subset_of_one_le` instead
+
+Hint: Replace the deprecated name:
+  prod_le_prod_of_subset_of_one_le'̵
+⚠ [4878/5088] Replayed Erdos421.SelectionCounts
+warning: Erdos421/SelectionCounts.lean:74:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/SelectionCounts.lean:79:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/SelectionCounts.lean:89:69: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [4884/5088] Replayed Erdos421.CertificateMajorant
+warning: Erdos421/CertificateMajorant.lean:60:35: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/CertificateMajorant.lean:60:31: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/CertificateMajorant.lean:60:35: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [4886/5088] Replayed Erdos421.DeletedMass
+warning: Erdos421/DeletedMass.lean:27:49: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/DeletedMass.lean:51:55: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [5062/5088] Replayed Erdos421.PlaneNoLine
+warning: Erdos421/PlaneNoLine.lean:46:75: This simp argument is unused:
+  Ne.symm hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeAffine, MvPolynomial.coeff_X, Finsupp.single_eq_single_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlaneNoLine.lean:49:75: This simp argument is unused:
+  Ne.symm hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeAffine, MvPolynomial.coeff_X, Finsupp.single_eq_single_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlaneNoLine.lean:119:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [5066/5088] Replayed Erdos421.PlanePointCounts
+warning: Erdos421/PlanePointCounts.lean:87:8: This simp argument is unused:
+  curvePointCount
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeNatPoints, planeCollision, rational_eval_map, sub_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePointCounts.lean:87:57: This simp argument is unused:
+  rational_eval_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [curvePointCount, planeNatPoints, planeCollision, sub_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5068/5088] Replayed Erdos421.CurveDegreeEndpoints
+warning: Erdos421/CurveDegreeEndpoints.lean:37:35: `Real.exp_nat_mul` has been deprecated: Use `Real.exp_natCast_mul` instead
+
+Hint: Replace the deprecated name:
+  exp_natC̲a̲s̲t̲_mul
+⚠ [5316/5456] Replayed Erdos421.DeterminantInterpolation
+warning: Erdos421/DeterminantInterpolation.lean:32:33: This simp argument is unused:
+  coeff_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [interpolationPolynomial, he.eq_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5328/5456] Replayed Erdos421.PlaneHilbertFunction
+warning: Erdos421/PlaneHilbertFunction.lean:24:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlaneHilbertFunction.lean:45:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [5330/5456] Replayed Erdos421.HilbertWeights
+warning: Erdos421/HilbertWeights.lean:47:35: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5372/5456] Replayed Erdos421.StandardMonomialAuxiliary
+warning: Erdos421/StandardMonomialAuxiliary.lean:28:67: This simp argument is unused:
+  coeff_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [interpolationPolynomial, he, fun j => Ne.symm (he j)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/StandardMonomialAuxiliary.lean:28:78: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [interpolationPolynomial, coeff_sum, fun j => Ne.symm (he j)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5544/5788] Replayed Erdos421.IntegerImplicitFunction
+warning: Erdos421/IntegerImplicitFunction.lean:20:22: `Polynomial.evalSubFactor` has been deprecated: Use `Polynomial.eval_sub_factor` instead
+
+Hint: Replace the deprecated name:
+  e̵v̵a̵l̵S̵u̵b̵F̵a̵c̵t̵o̵r̵e̲v̲a̲l̲_̲s̲u̲b̲_̲f̲a̲c̲t̲o̲r̲
+warning: Erdos421/IntegerImplicitFunction.lean:41:22: `Polynomial.binomExpansion` has been deprecated: Use `Polynomial.binom_expansion` instead
+
+Hint: Replace the deprecated name:
+  b̵i̵n̵o̵m̵E̵x̵p̵a̵n̵s̵i̵o̵n̵b̲i̲n̲o̲m̲_̲e̲x̲p̲a̲n̲s̲i̲o̲n̲
+warning: Erdos421/IntegerImplicitFunction.lean:69:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Erdos421/IntegerImplicitFunction.lean:69:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/IntegerImplicitFunction.lean:69:51: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [5548/5788] Replayed Erdos421.SmoothLocalDeterminants
+warning: Erdos421/SmoothLocalDeterminants.lean:45:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5550/5788] Replayed Erdos421.MonicLocalDeterminants
+warning: Erdos421/MonicLocalDeterminants.lean:40:5: Variable name `hF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos421/MonicLocalDeterminants.lean:104:38: `isSMulRegular_of_group` has been deprecated: Use `IsSMulRegular.all` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_3} [inst : SMul R M] [IsLeftCancelSMul R M] (a : R), IsSMulRegular M a
+instead of
+  ∀ {R : Type u_1} {G : Type u_4} [inst : Group G] [inst_1 : MulAction G R] (g : G), IsSMulRegular R g
+⚠ [5552/5788] Replayed Erdos421.PrimePowerLocalDeterminants
+warning: Erdos421/PrimePowerLocalDeterminants.lean:44:30: `one_lt_pow'` has been deprecated: Use `one_lt_pow` instead
+
+Hint: Replace the deprecated name:
+  one_lt_pow'̵
+warning: Erdos421/PrimePowerLocalDeterminants.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5562/5788] Replayed Erdos421.PlaneResidueClasses
+warning: Erdos421/PlaneResidueClasses.lean:29:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/PlaneResidueClasses.lean:29:15: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/PlaneResidueClasses.lean:29:19: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/PlaneResidueClasses.lean:59:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5564/5788] Replayed Erdos421.LocalAuxiliaryCover
+warning: Erdos421/LocalAuxiliaryCover.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5566/5788] Replayed Erdos421.BivariateDegreeBounds
+warning: Erdos421/BivariateDegreeBounds.lean:68:10: This simp argument is unused:
+  coeff_monomial_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hjk, Ne.symm hjk] at hk
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/BivariateDegreeBounds.lean:68:32: This simp argument is unused:
+  hjk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_monomial_apply, Ne.symm hjk] at hk
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5702/5788] Replayed Erdos421.MonicCurveIntersection
+warning: Erdos421/MonicCurveIntersection.lean:61:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Erdos421/MonicCurveIntersection.lean:66:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Erdos421/MonicCurveIntersection.lean:69:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5704/5788] Replayed Erdos421.PlanePolynomialEquivalence
+warning: Erdos421/PlanePolynomialEquivalence.lean:38:44: This simp argument is unused:
+  ← C_mul_X_pow_eq_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeAsBivariate, map_mul, map_pow]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePolynomialEquivalence.lean:50:6: This simp argument is unused:
+  AlgHom.coe_toRingHom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_pow, bivariateAsPlane, coe_eval₂RingHom, eval₂_C, eval₂_X,
+    planeAsBivariate_toMvPolynomial_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePolynomialEquivalence.lean:50:28: This simp argument is unused:
+  planeAsBivariate_toMvPolynomial_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_pow, bivariateAsPlane, coe_eval₂RingHom, eval₂_C, eval₂_X, AlgHom.coe_toRingHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePolynomialEquivalence.lean:64:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlanePolynomialEquivalence.lean:64:89: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Erdos421/PlanePolynomialEquivalence.lean:64:35: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [RingHom.comp_apply, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false, ← map_pow, ← mul_assoc,
+    ← map_mul, C_mul_X_pow_eq_monomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePolynomialEquivalence.lean:65:17: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [RingHom.comp_apply, if_pos rfl, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false, ← map_pow,
+    ← map_mul, C_mul_X_pow_eq_monomial]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePolynomialEquivalence.lean:65:30: This simp argument is unused:
+  ← map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [RingHom.comp_apply, if_pos rfl, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false, ← map_pow,
+    ← mul_assoc, C_mul_X_pow_eq_monomial]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5708/5788] Replayed Erdos421.PlaneLeadingDirection
+warning: Erdos421/PlaneLeadingDirection.lean:44:22: This simp argument is unused:
+  Polynomial.coeff_monomial_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hqD, hq0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlaneLeadingDirection.lean:72:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlaneLeadingDirection.lean:72:69: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Erdos421/PlaneLeadingDirection.lean:72:15: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlaneLeadingDirection.lean:89:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlaneLeadingDirection.lean:89:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlaneLeadingDirection.lean:90:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/PlaneLeadingDirection.lean:90:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/PlaneLeadingDirection.lean:96:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [5712/5788] Replayed Erdos421.PlaneIntersectionBound
+warning: Erdos421/PlaneIntersectionBound.lean:90:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5716/5788] Replayed Erdos421.PlaneDerivatives
+warning: Erdos421/PlaneDerivatives.lean:48:12: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlaneDerivatives.lean:55:10: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hqs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlaneDerivatives.lean:65:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [5720/5788] Replayed Erdos421.PrimeLogSums
+warning: Erdos421/PrimeLogSums.lean:82:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos421/PrimeLogSums.lean:82:64: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/PrimeLogSums.lean:91:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Erdos421/PrimeLogSums.lean:92:8: `padicValNat_mul_div_factorial` has been deprecated: Use `multiplicity_mul_div_factorial` instead
+
+Hint: Replace the deprecated name:
+  p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵_̵m̵u̵l̵_̵d̵i̵v̵_̵f̵a̵c̵t̵o̵r̵i̵a̵l̵m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲m̲u̲l̲_̲d̲i̲v̲_̲f̲a̲c̲t̲o̲r̲i̲a̲l̲
+warning: Erdos421/PrimeLogSums.lean:92:41: `padicValNat_factorial_mul` has been deprecated: Use `multiplicity_factorial_mul` instead
+
+Hint: Replace the deprecated name:
+  p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵_̵f̵a̵c̵t̵o̵r̵i̵a̵l̵_̵m̵u̵l̵m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲f̲a̲c̲t̲o̲r̲i̲a̲l̲_̲m̲u̲l̲
+warning: Erdos421/PrimeLogSums.lean:97:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5814/6160] Replayed Erdos421.NilpotentBivariateGenerators
+warning: Erdos421/NilpotentBivariateGenerators.lean:55:52: This simp argument is unused:
+  ne_of_gt hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_X_pow, ne_of_lt hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5818/6160] Replayed Erdos421.PlaneLocalOrder
+warning: Erdos421/PlaneLocalOrder.lean:24:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlaneLocalOrder.lean:32:44: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlaneLocalOrder.lean:77:22: This simp argument is unused:
+  Polynomial.coeff_monomial_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hqμ, hq0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlaneLocalOrder.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlaneLocalOrder.lean:107:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/PlaneLocalOrder.lean:108:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos421/PlaneLocalOrder.lean:108:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [5822/6160] Replayed Erdos421.PlaneMultiplicityDeterminants
+warning: Erdos421/PlaneMultiplicityDeterminants.lean:66:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5826/6160] Replayed Erdos421.LocalResidueGenerators
+warning: Erdos421/LocalResidueGenerators.lean:57:30: This simp argument is unused:
+  map_mapRingHom_evalEval
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_apply, Pi.smul_apply, Pi.pow_apply, Pi.mul_apply, smul_eq_mul,
+    bivariate_aeval_pi_apply] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5828/6160] Replayed Erdos421.ResidueFamilyDeterminants
+warning: Erdos421/ResidueFamilyDeterminants.lean:50:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/ResidueFamilyDeterminants.lean:52:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [5834/6160] Replayed Erdos421.GlobalCurveDeterminant
+warning: Erdos421/GlobalCurveDeterminant.lean:24:39: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos421/GlobalCurveDeterminant.lean:47:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Erdos421/GlobalCurveDeterminant.lean:56:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5836/6160] Replayed Erdos421.PlanePointMultiplicity
+warning: Erdos421/PlanePointMultiplicity.lean:22:35: This simp argument is unused:
+  pderiv_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeTranslation]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePointMultiplicity.lean:28:30: This simp argument is unused:
+  pderiv_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeTranslation]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePointMultiplicity.lean:29:30: This simp argument is unused:
+  pderiv_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeTranslation, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos421/PlanePointMultiplicity.lean:79:51: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Erdos421/PlanePointMultiplicity.lean:81:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [5838/6160] Replayed Erdos421.WeightedResidueEstimate
+warning: Erdos421/WeightedResidueEstimate.lean:89:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [6579/6697] Replayed Erdos421.BuchstabDifferential
+warning: Erdos421/BuchstabDifferential.lean:41:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/BuchstabDifferential.lean:41:15: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/BuchstabDifferential.lean:41:19: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/BuchstabDifferential.lean:53:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos421/BuchstabDifferential.lean:53:40: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6641/6697] Replayed Erdos421.IntegerKernelGram
+warning: Erdos421/IntegerKernelGram.lean:47:50: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [b₀, Basis.reindex_apply, Equiv.symm_symm, Pi.basisFun_apply, Matrix.mulVec_single_one,
+    Matrix.col_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6645/6697] Replayed Erdos421.IntegerKernelRetraction
+warning: Erdos421/IntegerKernelRetraction.lean:42:24: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [V, Matrix.submatrix_apply, Basis.toMatrix_apply, Pi.basisFun_apply, id_eq, bFull,
+    integerKernelCompletionBasis_repr_inl, Matrix.mulVec_single_one, Matrix.col_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6649/6697] Replayed Erdos421.KernelCoordinates
+warning: Erdos421/KernelCoordinates.lean:4:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [6653/6697] Replayed Erdos421.EuclideanKernelLattice
+warning: Erdos421/EuclideanKernelLattice.lean:102:35: `LinearEquiv.coe_coe` has been deprecated: Use `LinearEquiv.coe_toLinearMap` instead
+
+Hint: Replace the deprecated name:
+  L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵c̵o̵e̵L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲L̲i̲n̲e̲a̲r̲M̲a̲p̲
+warning: Erdos421/EuclideanKernelLattice.lean:102:61: This simp argument is unused:
+  Submodule.subtype_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6671/6697] Replayed Erdos421.KernelMinkowski
+warning: Erdos421/KernelMinkowski.lean:51:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Erdos421/KernelMinkowski.lean:73:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Erdos421/KernelMinkowski.lean:74:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Erdos421/KernelMinkowski.lean:76:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [6682/6697] Replayed Kielhorn421Challenge
+warning: Kielhorn421Challenge.lean:83:8: declaration uses `sorry`
+✔ [6686/6697] Built Mathlib.Algebra.Order.Floor.Semifield (2.2s)
+⚠ [6688/6697] Built Erdos421.DensityConclusion (3.1s)
+warning: Erdos421/DensityConclusion.lean:29:17: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/DensityConclusion.lean:29:13: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/DensityConclusion.lean:29:17: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/DensityConclusion.lean:52:32: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos421/DensityConclusion.lean:52:28: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/DensityConclusion.lean:52:32: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos421/DensityConclusion.lean:102:4: Unused tactic linter: `push_cast at hshortmass` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [6690/6697] Built Erdos421.SourceConclusion (1.6s)
+✔ [6692/6697] Built Kielhorn421Solution (1.8s)
+✔ [6695/6697] Built Erdos421 (2.9s)
+Build completed successfully (6697 jobs).

@@ -1,5 +1,11 @@
-import Erdos421.PlaneShear
-import Mathlib.Algebra.Polynomial.Roots
+module
+public import Erdos421.PortCompat
+
+public import Erdos421.PlaneShear
+public import Mathlib.Algebra.Polynomial.Roots
+
+
+@[expose] public section
 
 /-! A nonzero plane polynomial has a direction in which its degree does not
 drop. The leading coefficient along the line `(tT,T)` is a nonzero polynomial
@@ -14,14 +20,14 @@ variable {K : Type*} [Field K]
 
 def slopeTopPolynomial (F : MvPolynomial (Fin 2) K) : Polynomial K :=
   ∑ s ∈ F.support, if s 0 + s 1 = F.totalDegree then
-    Polynomial.monomial (s 0) (coeff s F) else 0
+    Polynomial.monomial (s 0) (F.coeff s) else 0
 
 def rayPolynomial (t : K) : MvPolynomial (Fin 2) K →+* Polynomial K :=
   eval₂Hom Polynomial.C (fun i => if i = 0 then Polynomial.C t * Polynomial.X else Polynomial.X)
 
 theorem slopeTopPolynomial_coeff (F : MvPolynomial (Fin 2) K) (s : Fin 2 →₀ ℕ)
     (hs : s ∈ F.support) (hD : s 0 + s 1 = F.totalDegree) :
-    (slopeTopPolynomial F).coeff (s 0) = coeff s F := by
+    (slopeTopPolynomial F).coeff (s 0) = F.coeff s := by
   rw [slopeTopPolynomial, Polynomial.finset_sum_coeff]
   rw [sum_eq_single s]
   · simp [hD]
@@ -35,7 +41,7 @@ theorem slopeTopPolynomial_coeff (F : MvPolynomial (Fin 2) K) (s : Fin 2 →₀ 
         · exact h
         · change q 1 = s 1
           omega
-      simp [hqD, hq0, Polynomial.coeff_monomial]
+      simp [hqD, hq0, Polynomial.coeff_monomial_apply]
     · simp [hqD]
   · exact fun h => (h hs).elim
 
@@ -55,7 +61,7 @@ theorem slopeTopPolynomial_natDegree_le (F : MvPolynomial (Fin 2) K) :
   apply Polynomial.natDegree_sum_le_of_forall_le
   intro s _
   split_ifs with h
-  · exact (Polynomial.natDegree_monomial_le (coeff s F)).trans (by omega)
+  · exact (Polynomial.natDegree_monomial_le (F.coeff s)).trans (by omega)
   · simp
 
 theorem rayPolynomial_monomial (t a : K) (s : Fin 2 →₀ ℕ) :
@@ -72,16 +78,16 @@ theorem rayPolynomial_monomial (t a : K) (s : Fin 2 →₀ ℕ) :
 
 theorem rayPolynomial_coeff_top (t : K) (F : MvPolynomial (Fin 2) K) :
     (rayPolynomial t F).coeff F.totalDegree = (slopeTopPolynomial F).eval t := by
-  have hsum : rayPolynomial t F = ∑ s ∈ F.support, rayPolynomial t (monomial s (coeff s F)) := by
+  have hsum : rayPolynomial t F = ∑ s ∈ F.support, rayPolynomial t (monomial s (F.coeff s)) := by
     conv_lhs => rw [as_sum F]
     simp only [map_sum]
   rw [hsum, Polynomial.finset_sum_coeff, slopeTopPolynomial, Polynomial.eval_finset_sum]
   apply sum_congr rfl
   intro s _
-  rw [rayPolynomial_monomial, Polynomial.coeff_monomial]
-  split_ifs with h
-  · simp
-  · simp
+  rw [rayPolynomial_monomial, Polynomial.coeff_monomial_apply]
+  by_cases h : s 0 + s 1 = F.totalDegree
+  · rw [if_pos h.symm, if_pos h, Polynomial.eval_monomial]
+  · rw [if_neg (Ne.symm h), if_neg h, Polynomial.eval_zero]
 
 theorem exists_full_degree_direction [Infinite K]
     (F : MvPolynomial (Fin 2) K) (hF : F ≠ 0) :

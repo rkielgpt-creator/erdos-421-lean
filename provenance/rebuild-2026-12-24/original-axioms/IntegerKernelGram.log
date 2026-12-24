@@ -1,0 +1,3 @@
+AXIOMS Erdos421.primitive_integer_kernel_gram: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_kernel_gram_determinant: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: IntegerKernelGram; 2 public theorems

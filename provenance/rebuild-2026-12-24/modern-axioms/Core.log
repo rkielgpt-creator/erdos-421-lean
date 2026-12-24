@@ -1,0 +1,12 @@
+AXIOMS Erdos421.product_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.product_gt_one: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.product_le_pow: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.pow_le_product: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.surplus_sign: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.prime_not_dvd_product: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.upper_has_no_prime: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.prime_crossing: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.block_contains_kept_between: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.upper_span_has_no_kept_prime: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.deleted_region_contained: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: Core; 11 public theorems

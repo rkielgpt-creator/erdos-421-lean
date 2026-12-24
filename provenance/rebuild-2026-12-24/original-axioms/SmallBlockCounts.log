@@ -1,0 +1,7 @@
+AXIOMS Erdos421.block_eq_filtered_span: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.boundedBlocks_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.block_mem_boundedBlocks: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.smallBlockIntervalCandidates_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.small_block_certificate_mem: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ordinaryInterval_is_block_univ: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: SmallBlockCounts; 6 public theorems

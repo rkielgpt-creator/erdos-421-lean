@@ -1,7 +1,13 @@
-import Erdos421.DeterminantBounds
-import Erdos421.DeterminantKernel
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import Erdos421.DeterminantBounds
+public import Erdos421.DeterminantKernel
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+
+
+@[expose] public section
 
 /-! Auxiliary integer polynomials from vanishing evaluation minors.
 The point set may have arbitrarily many rows. A single polynomial vanishes on
@@ -21,7 +27,7 @@ def interpolationPolynomial (e : ι → σ →₀ ℕ) (c : ι → ℤ) : MvPoly
 
 theorem interpolationPolynomial_coeff (e : ι → σ →₀ ℕ)
     (he : Function.Injective e) (c : ι → ℤ) (j : ι) :
-    coeff (e j) (interpolationPolynomial e c) = c j := by
+    (interpolationPolynomial e c).coeff (e j) = c j := by
   classical
   simp [interpolationPolynomial, coeff_sum, he.eq_iff]
 
@@ -70,7 +76,7 @@ theorem monomial_eval_box_bound (e : σ →₀ ℕ) (x : σ → ℤ) (B : ℤ)
   classical
   simp only [eval_monomial, one_mul, Finsupp.prod, Finsupp.sum, abs_prod, abs_pow]
   rw [← prod_pow_eq_pow_sum]
-  exact prod_le_prod (fun j _ => pow_nonneg (abs_nonneg _) _)
+  exact prod_le_prod₀ (fun j _ => pow_nonneg (abs_nonneg _) _)
     (fun j _ => pow_le_pow_left₀ (abs_nonneg _) (hx j) _)
 
 theorem monomial_evaluation_determinant_bound (e : ι → σ →₀ ℕ)
@@ -80,7 +86,7 @@ theorem monomial_evaluation_determinant_bound (e : ι → σ →₀ ℕ)
   have h := determinant_column_bound (monomialEvaluation e x) AbsoluteValue.abs
     (fun j => B ^ ((e j).sum fun _ a => a))
     (fun i j => monomial_eval_box_bound (e j) (x i) B (hx i))
-  simpa only [nsmul_eq_mul, prod_pow_eq_pow_sum] using h
+  simpa only [nsmul_eq_mul, prod_pow_eq_pow_sum, AbsoluteValue.abs_apply] using h
 
 theorem auxiliary_polynomial_of_large_divisors [Fintype κ]
     (e : ι → σ →₀ ℕ) (he : Function.Injective e) (x : κ → σ → ℤ)

@@ -1,5 +1,10 @@
-import Erdos421.BuchstabDifferential
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Erdos421.BuchstabDifferential
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+
+@[expose] public section
 
 /-! Certified rational logarithm estimates and analytic majorants used
 in Jia's Buchstab bounds. Every numerical inequality is proved in Lean. -/

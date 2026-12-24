@@ -1,4 +1,9 @@
-import Erdos421.BuchstabFirstNumerics
+module
+
+public import Erdos421.BuchstabFirstNumerics
+
+
+@[expose] public section
 
 /-! Jia Lemma 20(ii): the uniform bound ω(u) ≤ 0.5644 for u ≥ 3.
 This proof uses certified logarithm bounds and elementary integration,

@@ -1,0 +1,11 @@
+AXIOMS Erdos421.gapAfter_left: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.PrimeGap.eq_of_left: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.mem_gapsThrough: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.longShellGaps_family: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.longGapsLocated_subset: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.longGapsMeeting_subset: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.longInteriorShell_subset: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.longInteriorShell_density_zero_of_jia: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.long_gap_both_counts_power_saving: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.long_gap_shell_bounds_of_jia: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: GapFamilies; 10 public theorems

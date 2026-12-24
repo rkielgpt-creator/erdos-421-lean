@@ -1,0 +1,11 @@
+AXIOMS Erdos421.log_tangent_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.log_two_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.log_three_halves_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.log_five_quarters_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.log_inverse_05672_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_two_three_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_upper_05672: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_three_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_two_five_halves_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_two_nine_quarters_upper: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabFirstNumerics; 10 public theorems

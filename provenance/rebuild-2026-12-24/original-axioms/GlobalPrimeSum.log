@@ -1,0 +1,8 @@
+AXIOMS Erdos421.prime_log_div_nonneg: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.badPrimeWeight_nonneg: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primeReciprocalLogSum_interval: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.goodPrimeWeight_lower: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.sqrt_denominator_correction: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.corrected_prime_log_lower: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.goodPrimeSum_lower: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: GlobalPrimeSum; 7 public theorems

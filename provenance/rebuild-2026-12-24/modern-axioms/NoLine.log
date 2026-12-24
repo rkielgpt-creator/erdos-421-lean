@@ -1,0 +1,10 @@
+AXIOMS Erdos421.affine_natDegree_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.affine_natDegree: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.no_nonvertical_line: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.no_vertical_line: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.no_affine_line: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.linearProduct_ne_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.linearProduct_natDegree: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eval_linearProduct: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.collision_polynomial_no_line: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: NoLine; 9 public theorems

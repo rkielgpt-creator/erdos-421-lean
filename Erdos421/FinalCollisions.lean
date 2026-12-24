@@ -1,4 +1,9 @@
-import Erdos421.Sweep
+module
+
+public import Erdos421.Sweep
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

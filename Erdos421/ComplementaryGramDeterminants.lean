@@ -1,5 +1,10 @@
-import Erdos421.GramMatrixAlgebra
-import Mathlib.Algebra.Group.Int.Units
+module
+
+public import Erdos421.GramMatrixAlgebra
+public import Mathlib.Algebra.Group.Int.Units
+
+
+@[expose] public section
 
 /-! Complementary blocks of inverse integer matrices have equal Gram
 determinants. Two block-triangular determinant calculations prove the

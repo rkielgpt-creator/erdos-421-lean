@@ -1,0 +1,3 @@
+AXIOMS Erdos421.main_of_cited_analytic_inputs: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.density_of_cited_analytic_inputs: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: SourceConclusion; 2 public theorems

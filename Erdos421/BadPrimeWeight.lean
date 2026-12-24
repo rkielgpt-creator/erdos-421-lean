@@ -1,5 +1,10 @@
-import Erdos421.GlobalDivisorBound
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+
+public import Erdos421.GlobalDivisorBound
+public import Mathlib.Algebra.Order.Floor.Semiring
+
+
+@[expose] public section
 
 /-! The arithmetic bad-prime product estimate used in CCDN Corollary 3.2.3.
 The input is a nonzero integer divisible by every exceptional prime. Existence

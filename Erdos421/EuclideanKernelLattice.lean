@@ -1,6 +1,11 @@
-import Erdos421.RealKernelBasis
-import Erdos421.IntegerKernelDeterminant
-import Erdos421.LatticeGramCovolume
+module
+
+public import Erdos421.RealKernelBasis
+public import Erdos421.IntegerKernelDeterminant
+public import Erdos421.LatticeGramCovolume
+
+
+@[expose] public section
 
 /-! The integer kernel as a genuine discrete, full-rank lattice in the
 Euclidean real kernel. Its Haar covolume is the normalized Gram determinant. -/
@@ -91,8 +96,10 @@ theorem integerKernelLatticeEquiv_embedding (A : Matrix ι κ ℤ)
   intro t
   apply Subtype.ext
   ext k
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, integerKernelLatticeEquiv,
-    Basis.equiv_apply, Equiv.refl_apply, Submodule.subtype_apply, Basis.restrictScalars_apply]
+  have hEq : integerKernelLatticeEquiv A hA b (b t) = (euclideanKernelBasis A hA b).restrictScalars ℤ t := by
+    unfold integerKernelLatticeEquiv
+    exact Basis.equiv_apply b t _ (Equiv.refl τ)
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hEq, Submodule.subtype_apply]
   have h := congrArg (fun v : euclideanKernel A => (v : EuclideanSpace ℝ κ) k)
     (Basis.restrictScalars_apply ℤ (euclideanKernelBasis A hA b) t)
   exact h.trans (euclideanKernelBasis_apply A hA b t k)

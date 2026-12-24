@@ -1,0 +1,12 @@
+AXIOMS Erdos421.primeSqrtTail_nonneg: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeSqrtTail_mono: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeSqrtTail_split: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeSqrtTail_fourfold: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sqrt_four_pow_mul: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeSqrtTail_four_pow: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeSqrtTail_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeSqrtTailTerm_nonneg: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeSqrtTailTerm_sum_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.summable_primeSqrtTailTerm: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeSqrtTail_tsum_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PrimeTailEstimate; 11 public theorems

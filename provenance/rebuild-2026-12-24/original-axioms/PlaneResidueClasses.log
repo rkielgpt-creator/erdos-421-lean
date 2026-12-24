@@ -1,0 +1,5 @@
+AXIOMS Erdos421.plane_field_zeros_card_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_totalDegree_map_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_residue_zeros_card_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_curve_residue_classes_card_le: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlaneResidueClasses; 4 public theorems

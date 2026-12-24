@@ -1,0 +1,5 @@
+AXIOMS Erdos421.affineSubstitution_separated: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.affineSubstitution_equation: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.separatedPolynomial_no_linear_factor: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.pinnedPolynomial_no_linear_factor: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: AffineFactors; 4 public theorems

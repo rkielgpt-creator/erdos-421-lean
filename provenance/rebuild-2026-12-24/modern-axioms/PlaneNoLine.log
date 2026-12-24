@@ -1,0 +1,8 @@
+AXIOMS Erdos421.plane_exponent_le_one: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_eq_affine_of_totalDegree_le_one: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planeSubstitution_collision: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planeSubstitution_affine: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planeCollision_ne_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planeCollision_no_affine_factor: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planeCollision_no_degree_one_factor: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlaneNoLine; 7 public theorems

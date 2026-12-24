@@ -1,0 +1,6 @@
+AXIOMS Erdos421.integer_matrix_mul_left_cancel: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_kernel_of_left_factor: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_matrix_normalization: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_normalization_gram: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exists_primitive_integer_normalization: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: IntegerMatrixNormalization; 5 public theorems

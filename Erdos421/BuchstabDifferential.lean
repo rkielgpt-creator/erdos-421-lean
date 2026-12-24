@@ -1,6 +1,11 @@
-import Erdos421.BuchstabBounds
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Erdos421.BuchstabBounds
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+
+@[expose] public section
 
 /-! The delay differential equation and explicit first interval formula
 for the constructed Buchstab function. -/
@@ -24,7 +29,7 @@ theorem buchstab_hasDerivAt (u : ℝ) (hu : 2 < u) :
     HasDerivAt buchstab ((buchstab (u - 1) - buchstab u) / u) u := by
   have hi : HasDerivAt (fun v => 1 + ∫ t in (1 : ℝ)..(v - 1), buchstab t)
       (buchstab (u - 1)) u := by
-    simpa only [mul_one] using
+    simpa only [mul_one, Function.comp_def, id_eq] using
       ((continuous_buchstab.integral_hasStrictDerivAt 1 (u - 1)).hasDerivAt.comp u
         ((hasDerivAt_id u).sub_const 1)).const_add 1
   have hdiv := hi.div (hasDerivAt_id u) (by linarith : u ≠ 0)
@@ -33,8 +38,7 @@ theorem buchstab_hasDerivAt (u : ℝ) (hu : 2 < u) :
       (1 + ∫ t in (1 : ℝ)..(u - 1), buchstab t) * 1) / u ^ 2 =
       (buchstab (u - 1) - buchstab u) / u := by
     rw [← buchstab_mul_integral_equation u hu.le]
-    field_simp
-    ring
+    field_simp <;> ring
   rw [heq] at hdiv
   apply hdiv.congr_of_eventuallyEq
   filter_upwards [eventually_gt_nhds hu] with v hv
@@ -43,7 +47,10 @@ theorem buchstab_hasDerivAt (u : ℝ) (hu : 2 < u) :
 theorem buchstab_delay_derivative (u : ℝ) (hu : 2 < u) :
     HasDerivAt (fun v => v * buchstab v) (buchstab (u - 1)) u := by
   convert (hasDerivAt_id u).mul (buchstab_hasDerivAt u hu) using 1
-  field_simp
+  · funext v
+    rfl
+  · simp only [id_eq, one_mul]
+    field_simp [show u ≠ 0 by linarith] <;> ring
 
 theorem buchstab_deriv_bound (u L U : ℝ) (hu : 2 < u)
     (hu_bounds : L ≤ buchstab u ∧ buchstab u ≤ U)

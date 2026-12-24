@@ -1,0 +1,5 @@
+AXIOMS Erdos421.buchstab_window_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_three_anchor_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_lower_05607: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_jia_lemma20_i: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabLowerBound; 4 public theorems

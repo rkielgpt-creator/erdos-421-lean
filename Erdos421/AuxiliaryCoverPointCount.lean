@@ -1,5 +1,10 @@
-import Erdos421.PlaneIntersectionBound
-import Erdos421.LocalAuxiliaryCover
+module
+
+public import Erdos421.PlaneIntersectionBound
+public import Erdos421.LocalAuxiliaryCover
+
+
+@[expose] public section
 
 /-! Converting a finite auxiliary-polynomial cover to an actual point count,
 using the proved degree-product intersection bound. -/
@@ -21,7 +26,7 @@ theorem integer_auxiliary_cover_point_bound {κ : Type*} [Fintype κ]
   let T (P : MvPolynomial (Fin 2) ℤ) := univ.filter (fun i : κ => eval (x i) P = 0)
   have heval (P : MvPolynomial (Fin 2) ℤ) (i : κ) :
       eval (fun j => (x i j : ℚ)) (map (Int.castRingHom ℚ) P) = (eval (x i) P : ℚ) := by
-    simpa only [eval_map, Int.coe_castRingHom, Function.comp_apply] using
+    simpa only [eval_map, Int.coe_castRingHom, Function.comp_def] using
       (eval₂_comp (Int.castRingHom ℚ) (x i) P).symm
   have hT (P : MvPolynomial (Fin 2) ℤ) (hP : P ∈ S) : (T P).card ≤ F.totalDegree * d := by
     have h := plane_intersection_bound (map (Int.castRingHom ℚ) F) hF

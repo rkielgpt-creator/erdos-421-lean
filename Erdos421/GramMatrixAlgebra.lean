@@ -1,5 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Tactic.Ring
+
+
+@[expose] public section
 
 /-! Determinant identities used to compare a matrix with its kernel lattice. -/
 

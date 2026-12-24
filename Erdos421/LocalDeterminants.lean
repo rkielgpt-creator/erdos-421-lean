@@ -1,9 +1,14 @@
-import Erdos421.DeterminantBounds
-import Erdos421.DeterminantKernel
-import Mathlib.Algebra.Order.Group.Int.Sum
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.Polynomial.Eval.Degree
+module
+
+public import Erdos421.DeterminantBounds
+public import Erdos421.DeterminantKernel
+public import Mathlib.Algebra.Order.Group.Int.Sum
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+
+
+@[expose] public section
 
 /-! Local determinant divisibility from weighted generators, with a complete
 specialization to polynomial functions of one integer parameter. This does not
@@ -76,7 +81,7 @@ theorem polynomial_evaluation_local_divisibility (F : ι → Polynomial ℤ) (x 
   let B : Matrix (Fin D) ι ℤ := fun j k => (G k).coeff j.val
   have hAB : A * B = (fun i j => (F j).eval (x i) : Matrix ι ι ℤ) := by
     ext i j
-    rw [mul_apply, ← taylor_eval_sub a (F j) (x i), eval_eq_sum_range' (hD j),
+    rw [Matrix.mul_apply, ← taylor_eval_sub a (F j) (x i), eval_eq_sum_range' (hD j),
       ← Fin.sum_univ_eq_sum_range]
     apply sum_congr rfl
     intro k _

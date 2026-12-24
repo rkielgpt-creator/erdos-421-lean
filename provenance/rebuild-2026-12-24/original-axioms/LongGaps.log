@@ -1,0 +1,7 @@
+AXIOMS Erdos421.exceptional_of_gap_margin: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.contains_of_gap_margin: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.gap_count_from_exceptional_prefixes: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.gap_point_near_right: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.gap_mass_le_exceptional_add_tails: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.gap_mass_le_exceptional_add_ceiling: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: LongGaps; 6 public theorems

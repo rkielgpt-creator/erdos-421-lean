@@ -1,0 +1,5 @@
+AXIOMS Erdos421.eventually_logScale_small: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_typeTwo_certificate_one_region: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.block_shapes_of_one_region: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.one_region_polynomial_certificate: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: CertificateShapes; 4 public theorems

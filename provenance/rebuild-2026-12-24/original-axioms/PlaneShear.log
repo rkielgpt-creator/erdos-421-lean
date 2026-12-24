@@ -1,0 +1,7 @@
+AXIOMS Erdos421.plane_linear_substitution_degree_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeShear_degree_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeShear_comp: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeShear_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeShear_totalDegree: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeShear_eval: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlaneShear; 6 public theorems

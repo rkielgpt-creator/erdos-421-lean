@@ -1,0 +1,4 @@
+AXIOMS Erdos421.buchstab_unique_integral: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_unique_differential: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.jia_lemma20_of_differential_equation: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BuchstabUniqueness; 3 public theorems

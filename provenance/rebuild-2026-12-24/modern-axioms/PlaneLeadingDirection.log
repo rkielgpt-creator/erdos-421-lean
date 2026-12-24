@@ -1,0 +1,8 @@
+AXIOMS Erdos421.slopeTopPolynomial_coeff: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.slopeTopPolynomial_ne_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.slopeTopPolynomial_natDegree_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.rayPolynomial_monomial: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.rayPolynomial_coeff_top: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exists_full_degree_direction: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exists_full_degree_direction_of_card: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlaneLeadingDirection; 7 public theorems

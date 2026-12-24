@@ -1,0 +1,4 @@
+AXIOMS Erdos421.plane_singular_point_bound_of_card: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.rational_plane_singular_point_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.prime_field_singular_points_card_le: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlaneSingularPoints; 3 public theorems

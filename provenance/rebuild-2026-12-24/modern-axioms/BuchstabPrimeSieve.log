@@ -1,0 +1,6 @@
+AXIOMS Erdos421.sieveRough_iff_coprime: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.siftedSet_eq_coprime_filter: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.prime_sieveRough_iff: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sieveRough_prime_of_lt_square: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.siftedSet_eq_primes_of_lt_square: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabPrimeSieve; 5 public theorems

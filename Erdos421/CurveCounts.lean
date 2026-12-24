@@ -1,6 +1,11 @@
-import Erdos421.AnalyticObligations
-import Erdos421.PinnedCounts
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Erdos421.AnalyticObligations
+public import Erdos421.PinnedCounts
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Polynomial Filter

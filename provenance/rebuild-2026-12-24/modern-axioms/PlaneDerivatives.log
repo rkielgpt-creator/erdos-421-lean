@@ -1,0 +1,5 @@
+AXIOMS Erdos421.plane_pderiv_totalDegree_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_coeff_X_mul_pderiv: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exists_nonzero_plane_pderiv: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_not_dvd_of_totalDegree_lt_of_card: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlaneDerivatives; 4 public theorems

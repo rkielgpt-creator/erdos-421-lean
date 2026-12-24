@@ -1,7 +1,12 @@
-import Erdos421.PlaneDegree
-import Erdos421.NoLine
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Erdos421.PlaneDegree
+public import Erdos421.NoLine
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+
+@[expose] public section
 
 namespace Erdos421
 noncomputable section
@@ -35,19 +40,19 @@ theorem plane_eq_affine_of_totalDegree_le_one {P : MvPolynomial (Fin 2) K}
   ext s
   by_cases hs : s = 0
   · subst s
-    simp [planeAffine, coeff_X']
+    simp [planeAffine, MvPolynomial.coeff_X, eq_comm (a := (0 : Fin 2 →₀ ℕ)), Finsupp.single_eq_zero]
   by_cases h0 : s = Finsupp.single 0 1
   · subst s
-    simp [planeAffine, coeff_X', Finsupp.single_eq_single_iff, Ne.symm hs]
+    simp [planeAffine, MvPolynomial.coeff_X, Finsupp.single_eq_single_iff, Ne.symm hs]
   by_cases h1 : s = Finsupp.single 1 1
   · subst s
-    simp [planeAffine, coeff_X', Finsupp.single_eq_single_iff, Ne.symm hs]
+    simp [planeAffine, MvPolynomial.coeff_X, Finsupp.single_eq_single_iff, Ne.symm hs]
   have hz : P.coeff s = 0 := by
     by_contra hcoeff
     have hexp := le_totalDegree (mem_support_iff.mpr hcoeff)
     have := plane_exponent_le_one (hexp.trans hP)
     exact this.elim hs (fun hh => hh.elim h0 h1)
-  simp [planeAffine, coeff_X', hz, Ne.symm hs, Ne.symm h0, Ne.symm h1]
+  simp [planeAffine, MvPolynomial.coeff_X, hz, hs, h0, h1]
 
 def planeSubstitution (a b c d : K) :
     MvPolynomial (Fin 2) K →ₐ[K] Polynomial K :=

@@ -1,7 +1,12 @@
-import Erdos421.NoLine
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Erdos421.NoLine
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+
+@[expose] public section
 
 namespace Erdos421
 open Polynomial
@@ -52,6 +57,7 @@ theorem separatedPolynomial_no_linear_factor {F G : K[X]}
       rw [show a * 0 + (0 : K) * 1 = 0 by ring, heq]
       simp [affine]
     have hm := φ.map_dvd hdvd
+    change φ (affineEquation a b c) ∣ φ (separatedPolynomial F G) at hm
     rw [hz, zero_dvd_iff] at hm
     rw [affineSubstitution_separated] at hm
     exact no_affine_line hG hdeg 0 (-c / a) 1 0 (Or.inr one_ne_zero) hm
@@ -64,6 +70,7 @@ theorem separatedPolynomial_no_linear_factor {F G : K[X]}
       rw [heq, heq']
       simp [affine]
     have hm := φ.map_dvd hdvd
+    change φ (affineEquation a b c) ∣ φ (separatedPolynomial F G) at hm
     rw [hz, zero_dvd_iff] at hm
     rw [affineSubstitution_separated] at hm
     exact no_affine_line hG hdeg 1 0 (-a / b) (-c / b) (Or.inl one_ne_zero) hm

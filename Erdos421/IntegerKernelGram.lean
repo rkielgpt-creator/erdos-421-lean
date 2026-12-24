@@ -1,5 +1,10 @@
-import Erdos421.IntegerKernelSplitting
-import Erdos421.ComplementaryGramDeterminants
+module
+
+public import Erdos421.IntegerKernelSplitting
+public import Erdos421.ComplementaryGramDeterminants
+
+
+@[expose] public section
 
 /-! The determinant of the Gram matrix of an actual integer kernel
 basis. Normalization and a completed integer basis give the exact gcd
@@ -7,7 +12,7 @@ factor appearing in the Bombieri–Vaaler determinant formula. -/
 
 namespace Erdos421
 noncomputable section
-open Matrix
+open Matrix Module
 open scoped Classical
 
 variable {ι κ τ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -39,7 +44,7 @@ theorem primitive_integer_kernel_gram (C : Matrix ι κ ℤ) (D : Matrix κ ι �
     change (bFull.repr (b₀ j)) (Sum.inl i) = C i (e j)
     rw [integerKernelCompletionBasis_repr_inl]
     simp only [b₀, Basis.reindex_apply, Equiv.symm_symm, Pi.basisFun_apply,
-      Matrix.mulVec_single_one, Matrix.transpose_apply]
+      Matrix.mulVec_single_one, Matrix.col_apply, Matrix.transpose_apply]
   have h := integer_complementary_gram_identity U V hVU
   rw [hbottom, htop, matrix_gram_column_reindex, matrix_gram_column_reindex] at h
   exact h.symm

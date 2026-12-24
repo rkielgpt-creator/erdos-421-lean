@@ -1,7 +1,12 @@
-import Erdos421.BuchstabGridData0
-import Erdos421.BuchstabGridData1
-import Erdos421.BuchstabGridData2
-import Erdos421.BuchstabGridData3
+module
+
+public import Erdos421.BuchstabGridData0
+public import Erdos421.BuchstabGridData1
+public import Erdos421.BuchstabGridData2
+public import Erdos421.BuchstabGridData3
+
+
+@[expose] public section
 
 namespace Erdos421
 noncomputable section

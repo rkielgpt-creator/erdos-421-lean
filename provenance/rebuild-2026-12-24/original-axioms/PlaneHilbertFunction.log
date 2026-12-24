@@ -1,0 +1,4 @@
+AXIOMS Erdos421.divisible_plane_layer_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.standard_plane_layer_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.standard_plane_layer_card_le: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlaneHilbertFunction; 3 public theorems

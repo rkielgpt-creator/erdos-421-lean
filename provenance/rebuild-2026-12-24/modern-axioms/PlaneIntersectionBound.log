@@ -1,0 +1,4 @@
+AXIOMS Erdos421.plane_intersection_bound_of_prepared_coordinates: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_intersection_bound_of_infinite_field: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_intersection_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlaneIntersectionBound; 3 public theorems

@@ -1,0 +1,6 @@
+AXIOMS Erdos421.newly_deleted_primes_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.deleted_primes_step: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.deleted_primes_primary_budget: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_deleted_primes_eq_stable_state: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_deleted_primes_primary_budget: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PrimeAccounting; 5 public theorems

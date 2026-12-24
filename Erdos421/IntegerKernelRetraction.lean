@@ -1,4 +1,9 @@
-import Erdos421.IntegerKernelGram
+module
+
+public import Erdos421.IntegerKernelGram
+
+
+@[expose] public section
 
 /-! Integral coordinate projections for a kernel basis. The identities
 prove that the kernel is a direct summand and remain true after extending
@@ -6,7 +11,7 @@ scalars to the reals. -/
 
 namespace Erdos421
 noncomputable section
-open Matrix
+open Matrix Module
 open scoped Classical
 
 variable {ι κ τ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -34,7 +39,7 @@ theorem primitive_integer_kernel_retraction (C : Matrix ι κ ℤ) (D : Matrix �
     ext i k
     simp only [V, Matrix.submatrix_apply, Basis.toMatrix_apply, Pi.basisFun_apply, id_eq,
       bFull, integerKernelCompletionBasis_repr_inl, Matrix.mulVec_single_one,
-      Matrix.transpose_apply]
+      Matrix.col_apply, Matrix.transpose_apply]
   refine ⟨V.submatrix Sum.inr id, ?_, ?_⟩
   · rw [← hright, ← Matrix.submatrix_mul V U Sum.inr id Sum.inr Function.bijective_id,
       hVU]
@@ -65,7 +70,8 @@ theorem integer_kernel_basis_right_inverse (A : Matrix ι κ ℤ)
   obtain ⟨L, hL, _⟩ := primitive_integer_kernel_retraction C D hCD bC
   refine ⟨L, ?_⟩
   have h := congrArg Matrix.transpose hL
-  simpa only [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transpose_one] using h
+  have hB : integerKernelBasisMatrix C bC = integerKernelBasisMatrix A b := by ext t k; rfl
+  simpa only [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transpose_one, hB] using h
 
 theorem integer_kernel_basis_maximalMinorGcd (A : Matrix ι κ ℤ)
     (hA : ∃ f : ι → κ, (A.submatrix id f).det ≠ 0)

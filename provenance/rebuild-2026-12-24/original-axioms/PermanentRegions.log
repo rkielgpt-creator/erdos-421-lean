@@ -1,0 +1,12 @@
+AXIOMS Erdos421.insertRight_preserves_region_of_right_kept: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.sweepStep_preserves_region_of_right_kept: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.sweep_region_persists: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.permanent_region_deleted: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.low_region_permanent: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.permanent_regions_common_state: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.permanent_regions_eq_of_common_point: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.permanent_regions_disjoint: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.permanent_region_interior_budget: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.large_permanent_region_count: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.typeTwo_is_final_block: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PermanentRegions; 11 public theorems

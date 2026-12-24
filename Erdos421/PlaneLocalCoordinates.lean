@@ -1,4 +1,9 @@
-import Erdos421.PlaneLocalOrder
+module
+
+public import Erdos421.PlaneLocalOrder
+
+
+@[expose] public section
 
 /-! Integral translations and shears for preparing residue points. These
 changes preserve evaluations and congruences and commute with reduction. -/
@@ -28,7 +33,7 @@ theorem planeTranslation_eval {R : Type*} [CommRing R] (a z : Fin 2 → R)
 
 theorem planeTranslation_constant {R : Type*} [CommRing R]
     (a : Fin 2 → R) (F : MvPolynomial (Fin 2) R) :
-    coeff 0 (planeTranslation a F) = eval a F := by
+    (planeTranslation a F).coeff 0 = eval a F := by
   have h := planeTranslation_eval a (fun _ => 0) F
   simpa only [zero_add, eval_zero', constantCoeff_eq] using h
 

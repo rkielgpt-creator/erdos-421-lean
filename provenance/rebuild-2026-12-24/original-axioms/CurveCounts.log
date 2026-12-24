@@ -1,0 +1,12 @@
+AXIOMS Erdos421.collisionCurvePoints_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.curveFamilyUpperCandidates_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.reciprocal_degree_budget: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.curveDegreeBudget_nonneg: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_collision_curve_degree_budget: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ordinaryCurveParameters_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_ordinaryCurveCandidates_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.pinnedCurveParameters_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_pinnedCurveCandidates_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ordinary_curve_certificate_mem: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.pinned_curve_certificate_mem: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: CurveCounts; 11 public theorems

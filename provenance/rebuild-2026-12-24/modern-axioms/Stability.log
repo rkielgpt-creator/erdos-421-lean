@@ -1,0 +1,3 @@
+AXIOMS Erdos421.stable_below_cutoff: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.low_endpoints_permanent: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: Stability; 2 public theorems

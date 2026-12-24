@@ -1,5 +1,10 @@
-import Erdos421.BuchstabSieve
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import Erdos421.BuchstabSieve
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+
+@[expose] public section
 
 /-! Cofactor and twice-iterated forms of the exact finite Buchstab identity.
 These are the combinatorial identities underlying Jia's equation (18). -/

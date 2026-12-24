@@ -1,4 +1,9 @@
-import Erdos421.PinnedCounts
+module
+
+public import Erdos421.PinnedCounts
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

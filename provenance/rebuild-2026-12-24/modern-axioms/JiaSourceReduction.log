@@ -1,0 +1,4 @@
+AXIOMS Erdos421.dyadicExceptions_subset_jiaOpen: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.jiaDyadicBound_of_short_intervals: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.jiaBound_of_short_intervals: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: JiaSourceReduction; 3 public theorems

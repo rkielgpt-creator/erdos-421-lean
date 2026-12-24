@@ -1,5 +1,10 @@
-import Erdos421.NilpotentBivariateGenerators
-import Erdos421.PrimePowerLocalDeterminants
+module
+
+public import Erdos421.NilpotentBivariateGenerators
+public import Erdos421.PrimePowerLocalDeterminants
+
+
+@[expose] public section
 
 /-! Local determinants governed by the order of the reduced equation on a
 vertical line. The coefficient above that order may have arbitrary degree;
@@ -51,7 +56,7 @@ theorem nilpotent_vertical_order_determinant {R ι : Type*} [CommRing R]
   let B : Matrix (Fin μ × Fin N) ι R := fun uv j => c j uv
   have hAB : A * B = (fun i j => (G j).evalEval (x i) (y i) : Matrix ι ι R) := by
     ext i j
-    rw [mul_apply]
+    rw [Matrix.mul_apply]
     have h := congrFun (hc j) i
     simp only [Finset.sum_apply, Pi.smul_apply, Pi.pow_apply, Pi.mul_apply, smul_eq_mul,
       bivariate_aeval_pi_apply] at h
@@ -85,10 +90,12 @@ theorem integer_vertical_order_determinant {ι : Type*} [Fintype ι] [DecidableE
   have hpzero : (f p) ^ E = 0 := by
     rw [map_natCast, ← Nat.cast_pow, ZMod.natCast_self]
   have hlow' (j : ℕ) (hj : j < μ) : f p ∣ ((F.map g).coeff j).coeff 0 := by
-    simpa only [g, coeff_map, coe_mapRingHom] using f.map_dvd (hlow j hj)
+    rw [show ((F.map g).coeff j).coeff 0 = f ((F.coeff j).coeff 0) by simp [g, coeff_map]]
+    exact f.map_dvd (hlow j hj)
   have hunit' : IsUnit (((F.map g).coeff μ).coeff 0) := by
-    simpa only [g, coeff_map, coe_mapRingHom] using
-      integer_unit_mod_prime_power p hp ((F.coeff μ).coeff 0) hunit E
+    rw [show ((F.map g).coeff μ).coeff 0 = f ((F.coeff μ).coeff 0) by simp [g, coeff_map]]
+    change IsUnit (((F.coeff μ).coeff 0 : ℤ) : ZMod (p^E))
+    exact integer_unit_mod_prime_power p hp ((F.coeff μ).coeff 0) hunit E
   have hdiv := nilpotent_vertical_order_determinant (F.map g) (fun j => (G j).map g)
     (f p) ⟨E, hpzero⟩ (fun i => f (x i)) (fun i => f (y i))
     (fun i => f.map_dvd (hx i)) (fun i => f.map_dvd (hy i)) μ hμ hlow' hunit'
@@ -96,10 +103,13 @@ theorem integer_vertical_order_determinant {ι : Type*} [Fintype ι] [DecidableE
   rw [hpzero, zero_dvd_iff] at hdiv
   rw [← Nat.cast_pow]
   apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ (p ^ E)).mp
-  rw [Int.cast_det]
+  let M : Matrix ι ι ℤ := fun i j => (G j).evalEval (x i) (y i)
+  change f M.det = 0
+  rw [f.map_det M]
   convert hdiv using 1
   congr 1
   ext i j
+  change f ((G j).evalEval (x i) (y i)) = ((G j).map g).evalEval (f (x i)) (f (y i))
   exact (map_mapRingHom_evalEval f (G j) (x i) (y i)).symm
 
 def bivariateShift {R : Type*} [CommRing R] (F : Polynomial (Polynomial R)) (a b : R) :

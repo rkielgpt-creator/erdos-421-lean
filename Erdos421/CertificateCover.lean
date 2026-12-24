@@ -1,6 +1,11 @@
-import Erdos421.CertificateShapes
-import Erdos421.CurveCounts
-import Erdos421.SmallBlockCounts
+module
+
+public import Erdos421.CertificateShapes
+public import Erdos421.CurveCounts
+public import Erdos421.SmallBlockCounts
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter
@@ -94,7 +99,8 @@ theorem pinned_certificate_mem_cover (P : SweepParameters) {B : Finset ℕ} {R :
       exact mem_filter.mpr ⟨(mem_boundedPrimeRegions N R).mpr hrightN, hperm, by omega⟩
     have hu : (c, d + 1 - c) ∈ pinnedIntervalCandidates (largePermanentRegions P N T) N K := by
       have hupp : c + (d + 1 - c) - 1 = d := by omega
-      rw [pinnedIntervalCandidates, mem_filter]
+      unfold pinnedIntervalCandidates
+      apply (@mem_filter _ _ (fun _ => Classical.propDecidable _) _ _).mpr
       refine ⟨mem_product.mpr ⟨mem_Icc.mpr ⟨hc, hcd.trans hdN⟩,
         mem_Icc.mpr ⟨by omega, by omega⟩⟩, (R, (k₁, k₂)), ?_, ?_⟩
       · exact mem_product.mpr ⟨hR, mem_product.mpr ⟨mem_Icc.mpr ⟨hk₁, hk₁K⟩,

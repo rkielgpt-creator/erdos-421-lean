@@ -1,6 +1,11 @@
-import Erdos421.FinalCollisions
-import Erdos421.Statement
-import Mathlib.Data.Nat.Nth
+module
+
+public import Erdos421.FinalCollisions
+public import Erdos421.Statement
+public import Mathlib.Data.Nat.Nth
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology

@@ -1,0 +1,5 @@
+AXIOMS Erdos421.certificate_prime_crossing_separation: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.certificate_prime_crossing_strong: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.certificate_max_half_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_typeTwo_certificate_localized: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: CertificateStructure; 4 public theorems

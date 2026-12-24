@@ -1,0 +1,10 @@
+AXIOMS Erdos421.planeTranslation_comp: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeTranslation_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeTranslation_ne_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeResiduePolynomial_ne_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.residueLift_cast: #[propext, Quot.sound]
+AXIOMS Erdos421.residueLift_dvd_sub: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_eval_cast_congr: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.weightedResidueCount_pos_of_point: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_determinant_divisibility_weighted_residues: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: ResidueMultiplicityCount; 9 public theorems

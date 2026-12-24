@@ -1,0 +1,4 @@
+AXIOMS Erdos421.real_kernel_of_left_factor: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exists_real_kernel_basis: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.realKernelBasis_apply: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: RealKernelBasis; 3 public theorems

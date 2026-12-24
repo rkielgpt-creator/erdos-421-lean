@@ -1,0 +1,3 @@
+'Polynomial.finset_sum_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polynomial.eval_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nat.Ico_succ_right' depends on axioms: [propext, Classical.choice, Quot.sound]

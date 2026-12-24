@@ -1,5 +1,10 @@
-import Erdos421.ResidueMultiplicityCount
-import Erdos421.PlaneSingularPoints
+module
+
+public import Erdos421.ResidueMultiplicityCount
+public import Erdos421.PlaneSingularPoints
+
+
+@[expose] public section
 
 /-! Local multiplicity is zero off the curve and one at a nonsingular
 point. Summation reduces the weighted point estimate to an ordinary point
@@ -24,14 +29,14 @@ theorem planeTranslation_pderiv (a : Fin 2 → K) (F : MvPolynomial (Fin 2) K)
     · simp [planeTranslation, pderiv_C, h]
 
 theorem plane_pderiv_constant (F : MvPolynomial (Fin 2) K) (j : Fin 2) :
-    coeff 0 (pderiv j F) = coeff (Finsupp.single j 1) F := by
+    (pderiv j F).coeff 0 = F.coeff (Finsupp.single j 1) := by
   have h := plane_coeff_X_mul_pderiv F j (Finsupp.single j 1)
   have hx := coeff_X_mul 0 j (pderiv j F)
   rw [add_zero] at hx
   simpa only [hx, Finsupp.single_eq_same, Nat.cast_one, one_mul] using h
 
 theorem planeTranslation_linear_coeff (a : Fin 2 → K) (F : MvPolynomial (Fin 2) K)
-    (j : Fin 2) : coeff (Finsupp.single j 1) (planeTranslation a F) = eval a (pderiv j F) := by
+    (j : Fin 2) : (planeTranslation a F).coeff (Finsupp.single j 1) = eval a (pderiv j F) := by
   rw [← plane_pderiv_constant, planeTranslation_pderiv, planeTranslation_constant]
 
 def planePointMultiplicity (F : MvPolynomial (Fin 2) K) (a : Fin 2 → K) : ℕ :=

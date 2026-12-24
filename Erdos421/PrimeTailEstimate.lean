@@ -1,7 +1,12 @@
-import Erdos421.PrimeLogSums
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Erdos421.PrimeLogSums
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Algebra.BigOperators.Field
+
+
+@[expose] public section
 
 /-! The prime logarithm tail estimate used in CCDN Lemma 3.2.5. We use
 fourfold intervals and the elementary Chebyshev bound. No prime number theorem

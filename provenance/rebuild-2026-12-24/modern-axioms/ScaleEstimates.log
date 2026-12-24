@@ -1,0 +1,10 @@
+AXIOMS Erdos421.log_pow_div_rpow_tendsto_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.power_log_ratio_tendsto_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.lambdaReal_div_rpow_tendsto_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.lambdaReal_double_div_rpow_tendsto_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.ellReal_double_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.manuscriptBuffer_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_manuscriptBuffer_bounds: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.connector_ceiling_power_saving: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.natLog_le_realLog: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: ScaleEstimates; 9 public theorems

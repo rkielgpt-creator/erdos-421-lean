@@ -1,6 +1,11 @@
-import Erdos421.DeterminantKernel
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Data.Int.GCD
+module
+
+public import Erdos421.DeterminantKernel
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Data.Int.GCD
+
+
+@[expose] public section
 
 /-! The gcd of maximal minors, including its invariance under integer
 changes of generators. All column selections are included; selections

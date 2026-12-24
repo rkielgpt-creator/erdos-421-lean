@@ -1,5 +1,10 @@
-import Erdos421.Scales
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Erdos421.Scales
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology
@@ -15,8 +20,7 @@ theorem power_log_ratio_tendsto_zero (k : ℕ) {a b : ℝ} (hab : a < b) :
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
   rw [show b = a + (b - a) by ring, Real.rpow_add hx]
   have ha := (Real.rpow_pos_of_pos hx a).ne'
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem lambdaReal_div_rpow_tendsto_zero {s : ℝ} (hs : 0 < s) :
     Tendsto (fun x : ℝ => lambdaReal x / x ^ s) atTop (𝓝 0) := by
@@ -37,8 +41,7 @@ theorem lambdaReal_double_div_rpow_tendsto_zero {s : ℝ} (hs : 0 < s) :
   dsimp only [Function.comp_def]
   rw [Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) hx.le]
   have htwo := (Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 2) s).ne'
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem ellReal_double_le {x : ℝ} (hx : 0 ≤ x) : ellReal (2 * x) ≤ 2 * ellReal x := by
   have htwo : (2 : ℝ) ^ manuscriptTheta ≤ 2 := by
@@ -75,7 +78,12 @@ theorem eventually_manuscriptBuffer_bounds :
   have hdouble := ellReal_double_le hy.le
   have hupper : (manuscriptBuffer Y : ℝ) ≤ (Y : ℝ) + ellReal (2 * Y) + lambdaReal (2 * Y) + 1 := by
     exact (Nat.cast_le.mpr (Nat.ceil_le_floor_add_one _)).trans
-      (by push_cast; exact add_le_add_right (Nat.floor_le (by have hla := lambdaReal_nonneg (2 * Y); unfold ellReal; positivity)) _)
+      (by
+        push_cast
+        have he : 0 ≤ ellReal (2 * (Y : ℝ)) := by unfold ellReal; positivity
+        have hla := lambdaReal_nonneg (2 * (Y : ℝ))
+        have hpos : 0 ≤ (Y : ℝ) + ellReal (2 * Y) + lambdaReal (2 * Y) := by linarith
+        linarith [Nat.floor_le hpos])
   have hlower := manuscriptBuffer_lower Y
   have hel : 0 ≤ ellReal (2 * (Y : ℝ)) := by unfold ellReal; positivity
   have hla := lambdaReal_nonneg (2 * Y)
@@ -102,8 +110,8 @@ theorem connector_ceiling_power_saving {s : ℝ} (hs : 0 < s) :
   filter_upwards [eventually_ge_atTop 1] with Y hY
   have hceil : (⌈lambdaReal (2 * (Y : ℝ))⌉₊ : ℝ) ≤ lambdaReal (2 * Y) + 1 := by
     exact (Nat.cast_le.mpr (Nat.ceil_le_floor_add_one _)).trans
-      (by push_cast; exact add_le_add_right (Nat.floor_le (lambdaReal_nonneg _)) _)
-  simpa only [add_div] using div_le_div_of_nonneg_right hceil (Real.rpow_nonneg (Nat.cast_nonneg Y) s)
+      (by push_cast; linarith [Nat.floor_le (lambdaReal_nonneg (2 * (Y : ℝ)))])
+  simpa only [add_div, Function.comp_apply] using div_le_div_of_nonneg_right hceil (Real.rpow_nonneg (Nat.cast_nonneg Y) s)
 
 theorem natLog_le_realLog (N : ℕ) : (Nat.log 2 N : ℝ) ≤ Real.log N / Real.log 2 := by
   simpa only [Real.logb, Nat.cast_ofNat] using Real.natLog_le_logb N 2

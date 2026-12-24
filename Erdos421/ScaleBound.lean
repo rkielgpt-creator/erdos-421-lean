@@ -1,4 +1,9 @@
-import Erdos421.CertificateStructure
+module
+
+public import Erdos421.CertificateStructure
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology

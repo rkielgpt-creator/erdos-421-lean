@@ -1,0 +1,3 @@
+AXIOMS Erdos421.integer_unit_mod_prime_power: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.local_curve_determinant_at_unit_leading_residue: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PrimePowerLocalDeterminants; 2 public theorems

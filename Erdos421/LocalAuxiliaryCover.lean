@@ -1,4 +1,9 @@
-import Erdos421.PlaneResidueClasses
+module
+
+public import Erdos421.PlaneResidueClasses
+
+
+@[expose] public section
 
 /-! A finite auxiliary-polynomial cover at one prime. Singular residue points
 are permitted, using the full vertical-degree determinant estimate. The explicit

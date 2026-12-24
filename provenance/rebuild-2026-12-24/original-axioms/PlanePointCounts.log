@@ -1,0 +1,6 @@
+AXIOMS Erdos421.planeNatPoints_card_le_int: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeNatPoints_factor_cover: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeNatPoints_card_le_factor_sum: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.rational_eval_map: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.curvePointCount_eq_planeNatPoints: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlanePointCounts; 5 public theorems

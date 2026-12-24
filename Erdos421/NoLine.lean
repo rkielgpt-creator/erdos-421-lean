@@ -1,5 +1,10 @@
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Tactic.Linarith
+
+
+@[expose] public section
 
 /-!
 The no-affine-line argument, expressed by arbitrary nonconstant affine

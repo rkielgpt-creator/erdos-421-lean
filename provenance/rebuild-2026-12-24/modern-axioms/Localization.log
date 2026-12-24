@@ -1,0 +1,5 @@
+AXIOMS Erdos421.collision_lower_card_log_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_block_prime_supply_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.localization_of_prime_surplus: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.localization_of_buffered_primary_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: Localization; 4 public theorems

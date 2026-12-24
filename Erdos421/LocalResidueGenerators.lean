@@ -1,4 +1,9 @@
-import Erdos421.PlaneMultiplicityDeterminants
+module
+
+public import Erdos421.PlaneMultiplicityDeterminants
+
+
+@[expose] public section
 
 /-! Explicit common generators modulo a prime power for all polynomial
 functions on one residue class. Their number per weight is controlled by the
@@ -26,16 +31,20 @@ theorem integer_vertical_order_expansion {ι : Type*}
   have hxE : x' ^ E = 0 := by
     ext i
     have h := pow_dvd_pow_of_dvd (f.map_dvd (hx i)) E
+    change (f (p : ℤ)) ^ E ∣ (f (x i)) ^ E at h
     rwa [hpzero, zero_dvd_iff] at h
   have hyE : y' ^ E = 0 := by
     ext i
     have h := pow_dvd_pow_of_dvd (f.map_dvd (hy i)) E
+    change (f (p : ℤ)) ^ E ∣ (f (y i)) ^ E at h
     rwa [hpzero, zero_dvd_iff] at h
   have hlow' (j : ℕ) (hj : j < μ) : f p ∣ ((F.map g).coeff j).coeff 0 := by
-    simpa only [g, coeff_map, coe_mapRingHom] using f.map_dvd (hlow j hj)
+    rw [show ((F.map g).coeff j).coeff 0 = f ((F.coeff j).coeff 0) by simp [g, coeff_map]]
+    exact f.map_dvd (hlow j hj)
   have hunit' : IsUnit (((F.map g).coeff μ).coeff 0) := by
-    simpa only [g, coeff_map, coe_mapRingHom] using
-      integer_unit_mod_prime_power p hp ((F.coeff μ).coeff 0) hunit E
+    rw [show ((F.map g).coeff μ).coeff 0 = f ((F.coeff μ).coeff 0) by simp [g, coeff_map]]
+    change IsUnit (((F.coeff μ).coeff 0 : ℤ) : ZMod (p^E))
+    exact integer_unit_mod_prime_power p hp ((F.coeff μ).coeff 0) hunit E
   have hroot' : aevalTower (aeval x') y' (F.map g) = 0 := by
     ext i
     rw [bivariate_aeval_pi_apply, map_mapRingHom_evalEval, hroot i, map_zero]
@@ -46,6 +55,7 @@ theorem integer_vertical_order_expansion {ι : Type*}
   have h := congrFun hc i
   simp only [Finset.sum_apply, Pi.smul_apply, Pi.pow_apply, Pi.mul_apply, smul_eq_mul,
     bivariate_aeval_pi_apply, map_mapRingHom_evalEval] at h
+  change (∑ uv, c uv * ((f (x i)) ^ uv.2.val * (f (y i)) ^ uv.1.val)) = f (G.evalEval (x i) (y i))
   simpa only [x', y', g, map_mapRingHom_evalEval] using h
 
 theorem plane_local_multiplicity_generators {ι : Type*}

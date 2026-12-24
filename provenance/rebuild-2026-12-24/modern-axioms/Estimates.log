@@ -1,0 +1,9 @@
+AXIOMS Erdos421.theta_range: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.at_most_one_region: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.one_region_length_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.interior_exponents: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.certificate_exponents: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.long_gap_exponent: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buffered_seed: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.dyadic_step: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: Estimates; 8 public theorems

@@ -1,0 +1,5 @@
+AXIOMS Erdos421.matrixJoinColumns_gram: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.matrix_gram_det_mul_left: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.matrix_gram_column_reindex: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.matrix_complementary_graph_gram: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: GramMatrixAlgebra; 4 public theorems

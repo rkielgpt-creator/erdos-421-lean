@@ -1,5 +1,10 @@
-import Erdos421.PlanePointMultiplicity
-import Erdos421.GlobalCurveDeterminant
+module
+
+public import Erdos421.PlanePointMultiplicity
+public import Erdos421.GlobalCurveDeterminant
+
+
+@[expose] public section
 
 /-! The weighted local estimate needed for the global determinant follows
 from an ordinary finite-field point estimate. The singular contribution and

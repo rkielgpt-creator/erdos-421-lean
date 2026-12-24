@@ -1,7 +1,14 @@
-import Mathlib.RingTheory.Polynomial.Nilpotent
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Adjoin.Polynomial
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import Mathlib.RingTheory.Polynomial.Nilpotent
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+public import Mathlib.RingTheory.Adjoin.Polynomial.Bivariate
+public import Mathlib.RingTheory.Adjoin.Polynomial.Transcendental
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+
+@[expose] public section
 
 /-! Finite nilpotent lifting for local curve generators. If a polynomial
 has first nonzero coefficient in degree μ modulo a nilpotent coefficient ideal,
@@ -134,7 +141,8 @@ theorem nilpotent_aeval_expansion {R S : Type*} [CommRing R] [CommRing S]
     (aeval yA G)
   refine ⟨c, ?_⟩
   have h := congrArg A.val hc
-  simpa only [map_sum, map_smul, map_pow, ← aeval_algHom_apply] using h
+  have hyAy : A.val yA = y := rfl
+  simpa only [map_sum, map_smul, map_pow, ← aeval_algHom_apply, hyAy] using h
 
 end
 end Erdos421

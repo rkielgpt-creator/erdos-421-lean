@@ -1,4 +1,9 @@
-import Erdos421.ResidueFamilyDeterminants
+module
+
+public import Erdos421.ResidueFamilyDeterminants
+
+
+@[expose] public section
 
 /-! The sum of multiplicities over the whole affine residue plane, and its
 determinant consequence for any integer point set with nonzero reduction. -/

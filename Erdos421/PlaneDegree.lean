@@ -1,8 +1,13 @@
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.Polynomial.Degree.Units
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Polynomial.Degree.Units
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.Tactic.FinCases
+
+
+@[expose] public section
 
 /-! Degree accounting for the irreducible factors of a plane collision curve.
 The sum of the two coordinate degrees is additive on nonzero products.  This

@@ -1,0 +1,989 @@
+[
+  {
+    "module": "Core",
+    "expected": 11,
+    "checked": 11,
+    "exit_code": 0,
+    "seconds": 3.16
+  },
+  {
+    "module": "Cancellation",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 3.33
+  },
+  {
+    "module": "NoLine",
+    "expected": 9,
+    "checked": 9,
+    "exit_code": 0,
+    "seconds": 5.25
+  },
+  {
+    "module": "BinarySurplus",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 3.38
+  },
+  {
+    "module": "Estimates",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 8.69
+  },
+  {
+    "module": "Stability",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 2.48
+  },
+  {
+    "module": "Statement",
+    "expected": 1,
+    "checked": 1,
+    "exit_code": 0,
+    "seconds": 5.56
+  },
+  {
+    "module": "Regions",
+    "expected": 14,
+    "checked": 14,
+    "exit_code": 0,
+    "seconds": 4.05
+  },
+  {
+    "module": "Closure",
+    "expected": 14,
+    "checked": 14,
+    "exit_code": 0,
+    "seconds": 3.7
+  },
+  {
+    "module": "Sweep",
+    "expected": 17,
+    "checked": 17,
+    "exit_code": 0,
+    "seconds": 3.52
+  },
+  {
+    "module": "FinalCollisions",
+    "expected": 9,
+    "checked": 9,
+    "exit_code": 0,
+    "seconds": 3.64
+  },
+  {
+    "module": "Enumeration",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 2.62
+  },
+  {
+    "module": "Scales",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 2.71
+  },
+  {
+    "module": "Paper",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 2.71
+  },
+  {
+    "module": "PermanentRegions",
+    "expected": 11,
+    "checked": 11,
+    "exit_code": 0,
+    "seconds": 2.54
+  },
+  {
+    "module": "BlockRegions",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 2.49
+  },
+  {
+    "module": "BlockSurplus",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 2.63
+  },
+  {
+    "module": "PrimeAccounting",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 2.67
+  },
+  {
+    "module": "LongGaps",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.51
+  },
+  {
+    "module": "LongGapEstimates",
+    "expected": 9,
+    "checked": 9,
+    "exit_code": 0,
+    "seconds": 3.67
+  },
+  {
+    "module": "LongGapLimits",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.1
+  },
+  {
+    "module": "GapFamilies",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 2.7
+  },
+  {
+    "module": "PrimarySelections",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 2.61
+  },
+  {
+    "module": "PrimaryLocations",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 2.75
+  },
+  {
+    "module": "BufferedPrimeAccounting",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 2.95
+  },
+  {
+    "module": "DyadicDensity",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 2.6
+  },
+  {
+    "module": "PrimeSupply",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.71
+  },
+  {
+    "module": "Localization",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 4.43
+  },
+  {
+    "module": "AffineFactors",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 2.61
+  },
+  {
+    "module": "ScaleEstimates",
+    "expected": 9,
+    "checked": 9,
+    "exit_code": 0,
+    "seconds": 4.29
+  },
+  {
+    "module": "UniformLocalization",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 4.42
+  },
+  {
+    "module": "CertificateStructure",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 3.43
+  },
+  {
+    "module": "ScaleBound",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.09
+  },
+  {
+    "module": "RegionSeparation",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 2.71
+  },
+  {
+    "module": "OneRegion",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.36
+  },
+  {
+    "module": "PolynomialForms",
+    "expected": 9,
+    "checked": 9,
+    "exit_code": 0,
+    "seconds": 2.48
+  },
+  {
+    "module": "CertificateShapes",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 3.07
+  },
+  {
+    "module": "ElementaryCounts",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 2.75
+  },
+  {
+    "module": "PinnedCounts",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 2.88
+  },
+  {
+    "module": "CurveCounts",
+    "expected": 11,
+    "checked": 11,
+    "exit_code": 0,
+    "seconds": 2.81
+  },
+  {
+    "module": "SmallBlockCounts",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 2.75
+  },
+  {
+    "module": "CertificateCover",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 2.87
+  },
+  {
+    "module": "SelectionCounts",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 2.98
+  },
+  {
+    "module": "CurveAsymptotics",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 3.75
+  },
+  {
+    "module": "ElementaryAsymptotics",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 4.05
+  },
+  {
+    "module": "CertificateMajorant",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 4.12
+  },
+  {
+    "module": "DeletedMass",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.88
+  },
+  {
+    "module": "PrimaryBootstrap",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 2.97
+  },
+  {
+    "module": "DensityConclusion",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 3.78
+  },
+  {
+    "module": "PlaneDegree",
+    "expected": 12,
+    "checked": 12,
+    "exit_code": 0,
+    "seconds": 3.0
+  },
+  {
+    "module": "PlaneNoLine",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 3.72
+  },
+  {
+    "module": "PlaneFactors",
+    "expected": 11,
+    "checked": 11,
+    "exit_code": 0,
+    "seconds": 3.15
+  },
+  {
+    "module": "PlanePointCounts",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.73
+  },
+  {
+    "module": "CurveDegreeEndpoints",
+    "expected": 1,
+    "checked": 1,
+    "exit_code": 0,
+    "seconds": 3.05
+  },
+  {
+    "module": "CCDNUniformDegree",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.15
+  },
+  {
+    "module": "CCDNReduction",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.23
+  },
+  {
+    "module": "JiaRate",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.94
+  },
+  {
+    "module": "JiaDyadicReduction",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.39
+  },
+  {
+    "module": "JiaSourceReduction",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 4.09
+  },
+  {
+    "module": "SourceConclusion",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 3.9
+  },
+  {
+    "module": "DeterminantBounds",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.87
+  },
+  {
+    "module": "DeterminantKernel",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 4.93
+  },
+  {
+    "module": "DeterminantInterpolation",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 3.43
+  },
+  {
+    "module": "LocalDeterminants",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.76
+  },
+  {
+    "module": "PlaneHilbertFunction",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 2.77
+  },
+  {
+    "module": "HilbertWeights",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.61
+  },
+  {
+    "module": "StandardMonomialAuxiliary",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 4.83
+  },
+  {
+    "module": "IntegerImplicitFunction",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 6.15
+  },
+  {
+    "module": "SmoothLocalDeterminants",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 4.16
+  },
+  {
+    "module": "MonicLocalDeterminants",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 5.26
+  },
+  {
+    "module": "PrimePowerLocalDeterminants",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 31.16
+  },
+  {
+    "module": "PlaneLocalDeterminants",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 29.86
+  },
+  {
+    "module": "PlaneResidueClasses",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 28.41
+  },
+  {
+    "module": "LocalAuxiliaryCover",
+    "expected": 1,
+    "checked": 1,
+    "exit_code": 0,
+    "seconds": 3.06
+  },
+  {
+    "module": "BivariateDegreeBounds",
+    "expected": 9,
+    "checked": 9,
+    "exit_code": 0,
+    "seconds": 3.04
+  },
+  {
+    "module": "IntersectionNormDegree",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.25
+  },
+  {
+    "module": "MonicCurveIntersection",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 2.96
+  },
+  {
+    "module": "PlanePolynomialEquivalence",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.07
+  },
+  {
+    "module": "PlaneShear",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.17
+  },
+  {
+    "module": "PlaneLeadingDirection",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 3.46
+  },
+  {
+    "module": "PlaneCoordinatePreparation",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.33
+  },
+  {
+    "module": "PlaneIntersectionBound",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.84
+  },
+  {
+    "module": "AuxiliaryCoverPointCount",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 3.02
+  },
+  {
+    "module": "PlaneDerivatives",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 2.94
+  },
+  {
+    "module": "PlaneSingularPoints",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 2.52
+  },
+  {
+    "module": "PrimeLogSums",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 3.17
+  },
+  {
+    "module": "PrimePowerCorrection",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.63
+  },
+  {
+    "module": "MertensFirst",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 3.19
+  },
+  {
+    "module": "PrimeTailEstimate",
+    "expected": 11,
+    "checked": 11,
+    "exit_code": 0,
+    "seconds": 4.42
+  },
+  {
+    "module": "GlobalPrimeSum",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 4.2
+  },
+  {
+    "module": "GlobalDivisorBound",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 4.08
+  },
+  {
+    "module": "BadPrimeWeight",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 2.69
+  },
+  {
+    "module": "NilpotentPolynomialLifting",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 2.49
+  },
+  {
+    "module": "NilpotentBivariateGenerators",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 2.53
+  },
+  {
+    "module": "LocalOrderDeterminants",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.05
+  },
+  {
+    "module": "PlaneLocalOrder",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 3.01
+  },
+  {
+    "module": "PlaneLocalCoordinates",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 3.0
+  },
+  {
+    "module": "PlaneMultiplicityDeterminants",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.42
+  },
+  {
+    "module": "ResidueFamilyWeights",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 3.33
+  },
+  {
+    "module": "LocalResidueGenerators",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 3.38
+  },
+  {
+    "module": "ResidueFamilyDeterminants",
+    "expected": 1,
+    "checked": 1,
+    "exit_code": 0,
+    "seconds": 3.44
+  },
+  {
+    "module": "ResidueMultiplicityCount",
+    "expected": 9,
+    "checked": 9,
+    "exit_code": 0,
+    "seconds": 3.7
+  },
+  {
+    "module": "ResidueDeterminantExponent",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 4.17
+  },
+  {
+    "module": "GlobalCurveDeterminant",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 3.39
+  },
+  {
+    "module": "PlanePointMultiplicity",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 2.88
+  },
+  {
+    "module": "WeightedResidueEstimate",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 3.13
+  },
+  {
+    "module": "BuchstabConstruction",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 4.9
+  },
+  {
+    "module": "BuchstabSieve",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 1.98
+  },
+  {
+    "module": "BuchstabBounds",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.54
+  },
+  {
+    "module": "BuchstabCofactors",
+    "expected": 8,
+    "checked": 8,
+    "exit_code": 0,
+    "seconds": 3.86
+  },
+  {
+    "module": "BuchstabPrimeSieve",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.6
+  },
+  {
+    "module": "BuchstabDifferential",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 4.1
+  },
+  {
+    "module": "BuchstabFirstNumerics",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 3.47
+  },
+  {
+    "module": "BuchstabUpperBound",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 3.52
+  },
+  {
+    "module": "BuchstabIntegralEstimates",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 3.1
+  },
+  {
+    "module": "BuchstabGridData0",
+    "expected": 32,
+    "checked": 32,
+    "exit_code": 0,
+    "seconds": 3.12
+  },
+  {
+    "module": "BuchstabGridData1",
+    "expected": 32,
+    "checked": 32,
+    "exit_code": 0,
+    "seconds": 3.36
+  },
+  {
+    "module": "BuchstabGridData2",
+    "expected": 32,
+    "checked": 32,
+    "exit_code": 0,
+    "seconds": 4.01
+  },
+  {
+    "module": "BuchstabGridData3",
+    "expected": 32,
+    "checked": 32,
+    "exit_code": 0,
+    "seconds": 3.79
+  },
+  {
+    "module": "BuchstabLogEndpoints",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 3.41
+  },
+  {
+    "module": "BuchstabGridSums",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 2.8
+  },
+  {
+    "module": "BuchstabCertifiedValues",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 2.87
+  },
+  {
+    "module": "BuchstabLowerBound",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 2.88
+  },
+  {
+    "module": "BuchstabSharpBounds",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 2.81
+  },
+  {
+    "module": "BuchstabUniqueness",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.46
+  },
+  {
+    "module": "GramMatrixAlgebra",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 3.13
+  },
+  {
+    "module": "LatticeGramCovolume",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 4.13
+  },
+  {
+    "module": "MaximalMinorGCD",
+    "expected": 13,
+    "checked": 13,
+    "exit_code": 0,
+    "seconds": 3.31
+  },
+  {
+    "module": "ComplementaryGramDeterminants",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 3.9
+  },
+  {
+    "module": "IntegerColumnLattice",
+    "expected": 10,
+    "checked": 10,
+    "exit_code": 0,
+    "seconds": 3.13
+  },
+  {
+    "module": "IntegerMatrixNormalization",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.17
+  },
+  {
+    "module": "IntegerKernelSplitting",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.12
+  },
+  {
+    "module": "IntegerKernelGram",
+    "expected": 2,
+    "checked": 2,
+    "exit_code": 0,
+    "seconds": 3.45
+  },
+  {
+    "module": "IntegerKernelDeterminant",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.53
+  },
+  {
+    "module": "IntegerKernelRetraction",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 3.58
+  },
+  {
+    "module": "BombieriVaalerNullityOne",
+    "expected": 4,
+    "checked": 4,
+    "exit_code": 0,
+    "seconds": 3.09
+  },
+  {
+    "module": "KernelCoordinates",
+    "expected": 7,
+    "checked": 7,
+    "exit_code": 0,
+    "seconds": 2.96
+  },
+  {
+    "module": "RealKernelBasis",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 3.24
+  },
+  {
+    "module": "EuclideanKernelLattice",
+    "expected": 6,
+    "checked": 6,
+    "exit_code": 0,
+    "seconds": 3.24
+  },
+  {
+    "module": "KernelMinkowski",
+    "expected": 5,
+    "checked": 5,
+    "exit_code": 0,
+    "seconds": 3.84
+  },
+  {
+    "module": "BombieriVaalerReduction",
+    "expected": 3,
+    "checked": 3,
+    "exit_code": 0,
+    "seconds": 2.84
+  }
+]

@@ -1,5 +1,11 @@
-import Erdos421.MonicLocalDeterminants
-import Mathlib.Algebra.Polynomial.BigOperators
+module
+public import Erdos421.PortCompat
+
+public import Erdos421.MonicLocalDeterminants
+public import Mathlib.Algebra.Polynomial.BigOperators
+
+
+@[expose] public section
 
 /-! Total-degree bounds in an iterated polynomial ring. Monic division in the
 second variable preserves the bound when the equation's total degree is at most
@@ -57,9 +63,9 @@ theorem bivariateDegreeLE_monomial (i j : ℕ) (a : K) :
   intro k hk
   by_cases hjk : j = k
   · subst k
-    simpa only [coeff_monomial, if_pos rfl] using
+    simpa only [coeff_monomial_same] using
       Nat.add_le_add_right (natDegree_monomial_le (m := i) a) j
-  · simp [coeff_monomial, hjk] at hk
+  · simp [coeff_monomial_apply, hjk, Ne.symm hjk] at hk
 
 theorem bivariateDegreeLE_sub {F G : Polynomial (Polynomial K)} {D : ℕ}
     (hF : BivariateDegreeLE F D) (hG : BivariateDegreeLE G D) :

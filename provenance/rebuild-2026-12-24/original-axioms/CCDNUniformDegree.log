@@ -1,0 +1,4 @@
+AXIOMS Erdos421.ccdnCubicConstant_pos: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_ccdn_cubic_degree_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ccdn_quartic_degree_bound: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: CCDNUniformDegree; 3 public theorems

@@ -1,6 +1,11 @@
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Algebra.Polynomial.Identities
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.Algebra.Polynomial.Identities
+public import Lean.Elab.Tactic.Omega
+
+
+@[expose] public section
 
 /-! A finite-order implicit function at an integer residue class with invertible
 vertical derivative. One integer polynomial works simultaneously for all the
@@ -26,7 +31,7 @@ theorem bivariate_eval_congruence (F : Polynomial (Polynomial ℤ))
 
 theorem bivariate_substitution_eval (F : Polynomial (Polynomial ℤ))
     (g : Polynomial ℤ) (x : ℤ) : (F.eval g).eval x = F.evalEval x (g.eval x) := by
-  simpa only [eval₂_evalRingHom] using
+  simpa only [eval₂_evalRingHom, coe_evalRingHom] using
     (eval₂_at_apply (p := F) (evalRingHom x) g).symm
 
 theorem integer_newton_error_step (F : Polynomial ℤ) (p u y z : ℤ)

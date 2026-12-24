@@ -1,6 +1,11 @@
-import Erdos421.PrimePowerLocalDeterminants
-import Erdos421.StandardMonomialAuxiliary
-import Mathlib.Tactic.FinCases
+module
+
+public import Erdos421.PrimePowerLocalDeterminants
+public import Erdos421.StandardMonomialAuxiliary
+public import Mathlib.Tactic.FinCases
+
+
+@[expose] public section
 
 /-! Local determinant and auxiliary-polynomial theorems for actual integer
 plane curves, in the same multivariate representation as the global counting
@@ -45,7 +50,6 @@ theorem plane_mod_ne_zero_of_constant_leading (F : MvPolynomial (Fin 2) ℤ)
   intro hzero
   have h := congrArg (fun P : MvPolynomial (Fin 2) (ZMod p) =>
     (planeAsBivariate P).coeff (planeAsBivariate F).natDegree) hzero
-  dsimp only at h
   rw [planeAsBivariate_map] at h
   simp only [Polynomial.coeff_map, Polynomial.coeff_natDegree, hlead,
     Polynomial.coe_mapRingHom, Polynomial.map_C, map_zero, Polynomial.coeff_zero] at h

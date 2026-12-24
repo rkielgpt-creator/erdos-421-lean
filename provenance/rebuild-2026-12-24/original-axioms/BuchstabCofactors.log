@@ -1,0 +1,9 @@
+AXIOMS Erdos421.mem_sieveCofactors: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.minFac_mul_prime_iff_rough: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.leastPrimeSlice_eq_cofactor_image: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.leastPrimeSlice_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_sieve_identity: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.sieveCofactors_comp: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_sieve_identity_twice: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_sieve_lower_bound_twice: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BuchstabCofactors; 8 public theorems

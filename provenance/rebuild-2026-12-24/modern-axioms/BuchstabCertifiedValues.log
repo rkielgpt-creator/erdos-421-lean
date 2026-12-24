@@ -1,0 +1,4 @@
+AXIOMS Erdos421.buchstab_anchor_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_thirteen_quarters_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_four_certified: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabCertifiedValues; 3 public theorems

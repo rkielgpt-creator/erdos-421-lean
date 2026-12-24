@@ -1,0 +1,5 @@
+AXIOMS Erdos421.ordinary_certificate_candidates: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ordinary_certificate_mem_cover: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.pinned_certificate_mem_cover: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_short_certificate_cover: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: CertificateCover; 4 public theorems

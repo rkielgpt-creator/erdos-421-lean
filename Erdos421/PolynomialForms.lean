@@ -1,6 +1,12 @@
-import Erdos421.NoLine
-import Erdos421.BlockRegions
-import Erdos421.BinarySurplus
+module
+public import Erdos421.PortCompat
+
+public import Erdos421.NoLine
+public import Erdos421.BlockRegions
+public import Erdos421.BinarySurplus
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Polynomial
@@ -32,7 +38,7 @@ theorem risingProduct_strictMono {m : ℕ} (hm : 0 < m) :
   intro a ha b hb hab
   change 1 ≤ a at ha
   unfold risingProduct
-  apply prod_lt_prod_of_nonempty
+  apply prod_lt_prod_of_nonempty₀
   · intro i _
     change 0 < a + i
     omega

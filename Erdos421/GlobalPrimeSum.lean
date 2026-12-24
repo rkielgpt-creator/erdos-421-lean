@@ -1,5 +1,10 @@
-import Erdos421.MertensFirst
-import Erdos421.PrimeTailEstimate
+module
+
+public import Erdos421.MertensFirst
+public import Erdos421.PrimeTailEstimate
+
+
+@[expose] public section
 
 /-! The prime-sum part of CCDN Proposition 3.2.6. The denominator correction
 and removal of exceptional primes are proved explicitly. The geometric

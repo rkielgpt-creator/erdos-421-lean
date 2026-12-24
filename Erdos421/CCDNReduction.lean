@@ -1,5 +1,10 @@
-import Erdos421.PlanePointCounts
-import Erdos421.CCDNUniformDegree
+module
+
+public import Erdos421.PlanePointCounts
+public import Erdos421.CCDNUniformDegree
+
+
+@[expose] public section
 
 namespace Erdos421
 noncomputable section

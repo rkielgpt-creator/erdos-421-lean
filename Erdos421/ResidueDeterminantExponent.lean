@@ -1,5 +1,10 @@
-import Erdos421.ResidueMultiplicityCount
-import Erdos421.GlobalDivisorBound
+module
+
+public import Erdos421.ResidueMultiplicityCount
+public import Erdos421.GlobalDivisorBound
+
+
+@[expose] public section
 
 /-! An explicit integer exponent and the resulting global determinant bound.
 The local valuation premise is derived from actual integer curve points.

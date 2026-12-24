@@ -1,0 +1,2 @@
+AXIOMS Erdos421.plane_auxiliary_cover_at_prime: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: LocalAuxiliaryCover; 1 public theorems

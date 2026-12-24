@@ -1,4 +1,9 @@
-import Erdos421.BuchstabLowerBound
+module
+
+public import Erdos421.BuchstabLowerBound
+
+
+@[expose] public section
 
 /-! Jia Lemma 20(iii), and the full statement of Lemma 20 for the
 constructed Buchstab function. No numerical or analytic hypotheses remain. -/

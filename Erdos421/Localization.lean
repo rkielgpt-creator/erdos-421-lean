@@ -1,7 +1,12 @@
-import Erdos421.BufferedPrimeAccounting
-import Erdos421.PrimeSupply
-import Erdos421.FinalCollisions
-import Mathlib.Data.Nat.Log
+module
+
+public import Erdos421.BufferedPrimeAccounting
+public import Erdos421.PrimeSupply
+public import Erdos421.FinalCollisions
+public import Mathlib.Data.Nat.Log
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

@@ -1,7 +1,13 @@
-import Erdos421.Sweep
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Erdos421.Sweep
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology
@@ -57,8 +63,10 @@ theorem windowReal_hasDerivAt {x : ℝ} (hx : 0 < x) :
   have he := (Real.hasDerivAt_rpow_const (p := manuscriptTheta) (Or.inl hx.ne')).const_mul 2
   have hl := (((Real.hasDerivAt_log hx.ne').pow 2).const_mul 4000).div_const (Real.log 2)
   convert he.add (hl.const_mul 10) using 1
-  simp only [windowReal, ellReal, lambdaReal, windowDerivative, pow_one]
-  ring
+  · funext y
+    simp only [windowReal, ellReal, lambdaReal, Pi.add_apply, Pi.pow_apply, Pi.mul_apply] <;> ring
+  · simp only [windowDerivative, pow_one]
+    ring
 
 theorem rpowTheta_div_tendsto_zero :
     Tendsto (fun x : ℝ => x ^ manuscriptTheta / x) atTop (𝓝 0) := by
@@ -87,7 +95,10 @@ theorem windowDerivative_tendsto_zero : Tendsto windowDerivative atTop (𝓝 0) 
   have hl := Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero
   have h := (he.const_mul (2 * manuscriptTheta)).add
     ((hl.const_mul 80000).div_const (Real.log 2))
-  simpa only [windowDerivative, id, mul_zero, zero_div, add_zero] using h
+  convert h using 1
+  · ext x
+    simp [windowDerivative, id_eq]
+  · simp
 
 /-- All sufficiently large prime cutoffs satisfy every elementary condition used
 by the checked sweep and collision-elimination proofs. -/
@@ -122,8 +133,10 @@ theorem eventually_manuscript_localScales :
     · intro x hx
       have hx' : (N₀ : ℝ) ≤ x := interior_subset hx
       have hc := (hasDerivAt_id x).sub (windowReal_hasDerivAt (hxpos x hx'))
-      dsimp only [id] at hc
-      rw [hc.deriv]
+      have hc' : HasDerivAt (fun y : ℝ => y - windowReal y) (1 - windowDerivative x) x := by
+        convert hc using 1
+        funext y; rfl
+      rw [hc'.deriv]
       have := (hB x (hNB.le.trans hx')).2
       linarith
   refine ⟨N₀, hN3, ?_⟩

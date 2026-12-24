@@ -1,0 +1,4 @@
+AXIOMS Erdos421.integer_kernel_determinant_formula: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_kernel_determinant_basis_independent: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_kernel_finrank: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: IntegerKernelDeterminant; 3 public theorems

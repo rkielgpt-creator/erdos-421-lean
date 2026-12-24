@@ -1,0 +1,5 @@
+AXIOMS Erdos421.log_series_enclosure: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.log_lower_tangent: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_integral_bounds: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_integral_enclosure: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BuchstabIntegralEstimates; 4 public theorems

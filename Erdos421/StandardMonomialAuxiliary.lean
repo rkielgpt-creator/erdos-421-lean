@@ -1,5 +1,10 @@
-import Erdos421.DeterminantInterpolation
-import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+module
+
+public import Erdos421.DeterminantInterpolation
+public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+
+
+@[expose] public section
 
 /-! A standard-monomial interpolation space gives an auxiliary polynomial
 which is not divisible by the original rational curve equation. This avoids
@@ -20,7 +25,7 @@ theorem interpolationPolynomial_support (e : ι → σ →₀ ℕ) (c : ι → �
   have he (j : ι) : e j ≠ t := by
     intro hj
     exact h ⟨j, hj⟩
-  exact (mem_support_iff.mp ht) (by simp [interpolationPolynomial, coeff_sum, he])
+  exact (mem_support_iff.mp ht) (by simp [interpolationPolynomial, coeff_sum, he, fun j => Ne.symm (he j)])
 
 omit [Fintype ι] [DecidableEq ι] in
 theorem not_dvd_of_standard_support {R : Type*} [CommRing R] [IsDomain R]

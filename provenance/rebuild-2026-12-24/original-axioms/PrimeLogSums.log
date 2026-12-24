@@ -1,0 +1,9 @@
+AXIOMS Erdos421.mem_primesUpTo: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primeLogSum_eq_log_primorial: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primeLogSum_nonneg: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primeLogSum_le_two_mul: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.log_factorial_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.log_factorial_ge: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.factorial_valuation_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.factorial_valuation_upper: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PrimeLogSums; 8 public theorems

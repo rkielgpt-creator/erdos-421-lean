@@ -3,3 +3,5 @@
 *.ilean
 *.c.o
 __pycache__/
+verification-local.log
+verification-batches/

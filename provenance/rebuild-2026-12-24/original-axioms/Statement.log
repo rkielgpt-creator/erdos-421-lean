@@ -1,0 +1,2 @@
+AXIOMS Erdos421.main_of_sequence: #[Quot.sound, propext, Classical.choice]
+BATCH PASS: Statement; 1 public theorems

@@ -1,4 +1,9 @@
-import Erdos421.PlanePolynomialEquivalence
+module
+
+public import Erdos421.PlanePolynomialEquivalence
+
+
+@[expose] public section
 
 /-! Invertible linear coordinate changes on the affine plane and preservation
 of total-degree upper bounds. -/
@@ -15,7 +20,7 @@ def planeShear (t : K) : MvPolynomial (Fin 2) K →+* MvPolynomial (Fin 2) K :=
 theorem plane_linear_substitution_degree_le (v : Fin 2 → MvPolynomial (Fin 2) K)
     (hv : ∀ i, (v i).totalDegree ≤ 1) (F : MvPolynomial (Fin 2) K) :
     (eval₂Hom C v F).totalDegree ≤ F.totalDegree := by
-  have hsum : eval₂Hom C v F = ∑ s ∈ F.support, eval₂Hom C v (monomial s (coeff s F)) := by
+  have hsum : eval₂Hom C v F = ∑ s ∈ F.support, eval₂Hom C v (monomial s (F.coeff s)) := by
     conv_lhs => rw [as_sum F]
     simp only [map_sum]
   rw [hsum]
@@ -25,7 +30,7 @@ theorem plane_linear_substitution_degree_le (v : Fin 2 → MvPolynomial (Fin 2) 
   · rw [Fin.prod_univ_two]
     have hpow (i : Fin 2) : (v i ^ s i).totalDegree ≤ s i :=
       (totalDegree_pow _ _).trans (by simpa using Nat.mul_le_mul_left (s i) (hv i))
-    have h := (totalDegree_mul (C (coeff s F)) (v 0 ^ s 0 * v 1 ^ s 1)).trans
+    have h := (totalDegree_mul (C (F.coeff s)) (v 0 ^ s 0 * v 1 ^ s 1)).trans
       (Nat.add_le_add_left ((totalDegree_mul _ _).trans (Nat.add_le_add (hpow 0) (hpow 1))) _)
     simp only [totalDegree_C, zero_add] at h
     apply h.trans

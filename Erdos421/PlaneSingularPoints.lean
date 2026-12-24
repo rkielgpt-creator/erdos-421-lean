@@ -1,6 +1,11 @@
-import Erdos421.PlaneDerivatives
-import Erdos421.PlaneIntersectionBound
-import Erdos421.PlaneFactors
+module
+
+public import Erdos421.PlaneDerivatives
+public import Erdos421.PlaneIntersectionBound
+public import Erdos421.PlaneFactors
+
+
+@[expose] public section
 
 /-! A degree-product bound on singular points of an irreducible plane curve.
 The characteristic and field-size conditions are discharged over the rationals
@@ -38,7 +43,7 @@ theorem rational_plane_singular_point_bound {ι : Type*} [Fintype ι]
     Fintype.card ι ≤ F.totalDegree * (F.totalDegree - 1) := by
   apply plane_singular_point_bound_of_card F hF _ _ x hinj hroot hsingular
   · exact_mod_cast (Nat.ne_of_gt (irreducible_plane_totalDegree_pos hF))
-  · exact (Cardinal.nat_lt_aleph0 F.totalDegree).trans_le (Cardinal.aleph0_le_mk ℚ)
+  · exact (Cardinal.natCast_lt_aleph0).trans_le (Cardinal.aleph0_le_mk ℚ)
 
 theorem prime_field_singular_points_card_le
     (p : ℕ) [Fact p.Prime] (F : MvPolynomial (Fin 2) (ZMod p))
@@ -49,7 +54,7 @@ theorem prime_field_singular_points_card_le
   let S := univ.filter fun x : Fin 2 → ZMod p =>
     eval x F = 0 ∧ ∀ j, eval x (pderiv j F) = 0
   have hdegree : (F.totalDegree : ZMod p) ≠ 0 := by
-    rw [Ne, ZMod.natCast_zmod_eq_zero_iff_dvd]
+    rw [Ne, ZMod.natCast_eq_zero_iff]
     exact Nat.not_dvd_of_pos_of_lt (irreducible_plane_totalDegree_pos hF) hp
   have hcard : (F.totalDegree : Cardinal) < Cardinal.mk (ZMod p) := by
     simpa only [Cardinal.mk_fintype, ZMod.card, Nat.cast_lt] using hp

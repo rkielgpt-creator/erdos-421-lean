@@ -1,5 +1,10 @@
-import Erdos421.CertificateCover
-import Erdos421.GapFamilies
+module
+
+public import Erdos421.CertificateCover
+public import Erdos421.GapFamilies
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter
@@ -80,14 +85,15 @@ theorem primary_shell_count (n₀ N : ℕ) (h3 : 3 ≤ n₀) :
       have hstart : P.start = n₀ := rfl
       rw [hstart] at htime
       exact ⟨G, hmem, by omega⟩
-    · have hstage : n₀ + u ≤ N := by simpa only [associatedLocation, if_neg hlong] using hloc
+    · have hstart : P.start = n₀ := rfl
+      have hstage : n₀ + u ≤ N := by simpa only [associatedLocation, if_neg hlong, hstart] using hloc
       apply mem_union_right
       apply mem_filter.mpr
       exact ⟨mem_range.mpr (by omega), hstage, G, hG, lt_of_not_ge hlong⟩
   have hc := (card_le_card hsub).trans (card_union_le L (shortPrimaryEventsThrough P N))
   have hL : L.card ≤ (longGapsLocated manuscriptTheta N).card := card_image_le
   have hsd : S.card = primaryCount P N - primaryCount P (N / 2) :=
-    card_sdiff (primaryEventsThrough_mono P h3 (Nat.div_le_self N 2))
+    card_sdiff_of_subset (primaryEventsThrough_mono P h3 (Nat.div_le_self N 2))
   rw [hsd] at hc
   exact hc.trans (Nat.add_le_add_right hL _)
 

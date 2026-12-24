@@ -1,5 +1,10 @@
-import Erdos421.BuchstabGridSums
-import Erdos421.BuchstabLogEndpoints
+module
+
+public import Erdos421.BuchstabGridSums
+public import Erdos421.BuchstabLogEndpoints
+
+
+@[expose] public section
 
 /-! The three finite numerical enclosures used to prove all of Jia's
 Buchstab bounds. They follow from the proved integral certificates. -/

@@ -1,5 +1,10 @@
-import Erdos421.Localization
-import Erdos421.ScaleEstimates
+module
+
+public import Erdos421.Localization
+public import Erdos421.ScaleEstimates
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology
@@ -121,7 +126,8 @@ theorem eventually_uniform_localization_inequality (M : ℝ) (hM : 0 ≤ M)
     linarith [hbuf.2.1]
   have hdelx := hdel n₀ hP (hseed _ hZ1 hZN)
   have hlog : (Nat.log 2 d : ℝ) + 1 ≤ (Nat.log 2 N : ℝ) + 1 :=
-    add_le_add_right (Nat.cast_le.mpr (Nat.log_mono_right hdN)) 1
+    by have h : (Nat.log 2 d : ℝ) ≤ (Nat.log 2 N : ℝ) := by exact_mod_cast Nat.log_mono_right hdN
+       linarith
   have hmB : (m : ℝ) * ((Nat.log 2 d : ℝ) + 1) ≤ (N : ℝ) ^ (3 / 16 : ℝ) / 64 := by
     apply le_trans _ hbudget
     exact mul_le_mul hm hlog (by positivity) (ellReal_pos hnp).le

@@ -1,5 +1,10 @@
-import Erdos421.PlaneNoLine
-import Mathlib.Algebra.Order.BigOperators.Group.List
+module
+
+public import Erdos421.PlaneNoLine
+public import Mathlib.Algebra.Order.BigOperators.Group.List
+
+
+@[expose] public section
 
 namespace Erdos421
 noncomputable section

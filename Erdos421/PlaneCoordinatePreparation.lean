@@ -1,4 +1,9 @@
-import Erdos421.PlaneLeadingDirection
+module
+
+public import Erdos421.PlaneLeadingDirection
+
+
+@[expose] public section
 
 /-! A shear puts any nonzero plane polynomial over an infinite field in
 coordinates with full vertical degree and a nonzero constant leading coefficient.

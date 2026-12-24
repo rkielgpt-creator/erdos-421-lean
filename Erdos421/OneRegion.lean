@@ -1,5 +1,10 @@
-import Erdos421.ScaleBound
-import Erdos421.RegionSeparation
+module
+
+public import Erdos421.ScaleBound
+public import Erdos421.RegionSeparation
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology
@@ -83,7 +88,9 @@ theorem certificate_length_by_regions (P : SweepParameters) (hP : LocalScales P)
     have hz' : (B.card : ℝ) - ((d + 1 - c : ℕ) : ℝ) ≤
         ((S.card : ℝ) + 2) * ((Nat.log 2 d : ℝ) + 1) := by exact_mod_cast hz
     exact hz'.trans (mul_le_mul_of_nonneg_left
-      (add_le_add_right (Nat.cast_le.mpr (Nat.log_mono_right hdN)) 1) (by positivity))
+      (by
+        have h : (Nat.log 2 d : ℝ) ≤ (Nat.log 2 N : ℝ) := by exact_mod_cast Nat.log_mono_right hdN
+        linarith) (by positivity))
   have hsurplus := surplus_sign hB.1 (nonempty_Icc.mpr hcd) hbelow heq
   simp only [Nat.card_Icc] at hsurplus
   have hτ0 : 0 ≤ (B.card : ℝ) - ((d + 1 - c : ℕ) : ℝ) := by

@@ -1,4 +1,9 @@
-import Erdos421.CertificateMajorant
+module
+
+public import Erdos421.CertificateMajorant
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology
@@ -31,7 +36,7 @@ theorem eventually_primaryCount_bound (hJ : JiaBound (1 / 16 : ℝ))
   filter_upwards [eventually_ge_atTop N₀] with n₀ hn₀
   intro hP N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     by_cases hNstart : N < n₀
     · rw [primaryCount_below_start (manuscriptParameters n₀) hP.start_three hNstart, Nat.cast_zero]
       exact Real.rpow_nonneg (Nat.cast_nonneg N) _

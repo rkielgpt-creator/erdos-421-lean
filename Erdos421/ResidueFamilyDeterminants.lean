@@ -1,5 +1,10 @@
-import Erdos421.LocalResidueGenerators
-import Erdos421.ResidueFamilyWeights
+module
+
+public import Erdos421.LocalResidueGenerators
+public import Erdos421.ResidueFamilyWeights
+
+
+@[expose] public section
 
 /-! Combining every residue class in a single evaluation determinant.
 The exponent depends on the sum of the actual local multiplicities. -/
@@ -39,7 +44,7 @@ theorem plane_determinant_over_residue_family {ι κ : Type*}
   have hAB : A * B = (fun i j => f (MvPolynomial.eval (x i) (G j)) :
       Matrix ι ι (ZMod (p ^ E))) := by
     ext i j
-    rw [mul_apply, Fintype.sum_prod_type, Fintype.sum_sigma, sum_eq_single (label i)]
+    rw [Matrix.mul_apply, Fintype.sum_prod_type, Fintype.sum_sigma, sum_eq_single (label i)]
     · have h := hc (label i) j ⟨i, rfl⟩
       rw [Fintype.sum_prod_type] at h
       simpa only [A, B, f, Int.coe_castRingHom, if_pos rfl, mul_comm] using h
@@ -63,7 +68,9 @@ theorem plane_determinant_over_residue_family {ι κ : Type*}
   rw [hAB, hpzero, zero_dvd_iff] at hdiv
   rw [← Nat.cast_pow]
   apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ (p ^ E)).mp
-  rw [Int.cast_det]
+  let M : Matrix ι ι ℤ := fun i j => MvPolynomial.eval (x i) (G j)
+  change f M.det = 0
+  rw [f.map_det M]
   exact hdiv
 
 end

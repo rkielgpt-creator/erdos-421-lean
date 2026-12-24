@@ -1,0 +1,5 @@
+AXIOMS Erdos421.primitive_integer_kernel_retraction: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_kernel_basis_annihilated: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_kernel_basis_right_inverse: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_kernel_basis_maximalMinorGcd: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: IntegerKernelRetraction; 4 public theorems

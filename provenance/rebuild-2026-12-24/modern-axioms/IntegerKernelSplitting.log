@@ -1,0 +1,6 @@
+AXIOMS Erdos421.integerKernelSplit_apply: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integerKernelSplit_symm_fst: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integerKernelCompletionBasis_inr: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integerKernelCompletionBasis_inl: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integerKernelCompletionBasis_repr_inl: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: IntegerKernelSplitting; 5 public theorems

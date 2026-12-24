@@ -1,4 +1,9 @@
-import Erdos421.LongGapLimits
+module
+
+public import Erdos421.LongGapLimits
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology
@@ -168,11 +173,12 @@ theorem long_gap_shell_bounds_of_jia {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ 1 
           (longGapsLocated θ N).card + (longGapsMeeting θ N).card ≤
             2 * (longShellGaps θ N).card by omega)
     have hmul := mul_le_mul_of_nonneg_right hsum (Real.rpow_nonneg hNpos.le θ)
-    apply (mul_le_mul_right (Real.rpow_pos_of_pos hNpos θ)).mp
+    apply (mul_le_mul_iff_right₀ (Real.rpow_pos_of_pos hNpos θ)).mp
     have hid : (64 * C * (N : ℝ) ^ (1 - θ) * L) * (N : ℝ) ^ θ = 64 * C * N * L := by
       calc
         _ = 64 * C * ((N : ℝ) ^ (1 - θ) * (N : ℝ) ^ θ) * L := by ring
         _ = 64 * C * N * L := by rw [← Real.rpow_add hNpos, sub_add_cancel, Real.rpow_one]
+    rw [mul_comm ((N : ℝ)^θ), mul_comm ((N : ℝ)^θ)]
     change _ ≤ (64 * C * (N : ℝ) ^ (1 - θ) * L) * (N : ℝ) ^ θ
     rw [hid]
     nlinarith

@@ -1,6 +1,11 @@
-import Erdos421.MonicCurveIntersection
-import Erdos421.PlaneCoordinatePreparation
-import Erdos421.PlaneResidueClasses
+module
+
+public import Erdos421.MonicCurveIntersection
+public import Erdos421.PlaneCoordinatePreparation
+public import Erdos421.PlaneResidueClasses
+
+
+@[expose] public section
 
 /-! The affine degree-product intersection bound over any field.
 An irreducible equation and a polynomial not divisible by it have at most the

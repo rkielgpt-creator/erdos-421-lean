@@ -1,0 +1,8 @@
+AXIOMS Erdos421.planeAsBivariate_eval: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planeAsBivariate_map: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_mod_ne_zero_of_constant_leading: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_local_determinant_at_nonsingular_residue: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_local_determinant_at_unit_leading_residue: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_auxiliary_at_nonsingular_residue: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_auxiliary_at_unit_leading_residue: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlaneLocalDeterminants; 7 public theorems

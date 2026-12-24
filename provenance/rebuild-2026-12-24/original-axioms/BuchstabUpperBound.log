@@ -1,0 +1,8 @@
+AXIOMS Erdos421.buchstab_window_upper: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_three_seven_halves_upper: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_seven_halves_upper: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_seven_halves_four_upper: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_three_four_upper: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_jia_lemma20_ii: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_deriv_le_00224: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BuchstabUpperBound; 7 public theorems

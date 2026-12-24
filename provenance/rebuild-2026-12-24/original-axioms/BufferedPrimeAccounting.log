@@ -1,0 +1,4 @@
+AXIOMS Erdos421.finally_deleted_has_first_step: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.newly_deleted_primes_uniform_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.final_deleted_primes_buffered_bound: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BufferedPrimeAccounting; 3 public theorems

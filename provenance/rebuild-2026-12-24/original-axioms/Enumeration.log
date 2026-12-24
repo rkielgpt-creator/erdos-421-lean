@@ -1,0 +1,7 @@
+AXIOMS Erdos421.densityOne_infinite: #[Quot.sound, propext, Classical.choice]
+AXIOMS Erdos421.sequence_interval_is_block: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.sequence_interval_product: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.sequence_intervals_below: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.no_disjoint_collisions_of_blocks: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.main_of_sweep_density: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: Enumeration; 6 public theorems

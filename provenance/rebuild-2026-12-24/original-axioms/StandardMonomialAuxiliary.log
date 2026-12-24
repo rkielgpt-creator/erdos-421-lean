@@ -1,0 +1,6 @@
+AXIOMS Erdos421.interpolationPolynomial_support: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.not_dvd_of_standard_support: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.standard_interpolation_not_dvd: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.standard_auxiliary_polynomial_of_vanishing_minors: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.standard_auxiliary_polynomial_of_large_divisors: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: StandardMonomialAuxiliary; 5 public theorems

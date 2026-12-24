@@ -1,0 +1,8 @@
+AXIOMS Erdos421.segment_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.segment_gt_one: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.segment_one_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.segment_append: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.segment_strict_containment: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.cancellation_to_disjoint: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.consecutive_products_injective: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: Cancellation; 7 public theorems

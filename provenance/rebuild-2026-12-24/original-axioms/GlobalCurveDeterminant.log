@@ -1,0 +1,3 @@
+AXIOMS Erdos421.curveDeterminantExponent_prime: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.global_curve_determinant_bound: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: GlobalCurveDeterminant; 2 public theorems

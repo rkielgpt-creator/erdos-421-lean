@@ -1,0 +1,13 @@
+AXIOMS Erdos421.plane_exponent_sum: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.totalDegree_le_planeDegree: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeDegree_le_twice_totalDegree: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_degreeOf_zero_mul: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_degreeOf_one_mul: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeDegree_mul: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_degreeOf_zero_isUnit: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeDegree_isUnit: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeDegree_associated: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.totalDegree_toMvPolynomial_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeCollision_totalDegree_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeCollision_planeDegree_le: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlaneDegree; 12 public theorems

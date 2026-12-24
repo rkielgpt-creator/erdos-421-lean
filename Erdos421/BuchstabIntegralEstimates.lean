@@ -1,4 +1,9 @@
-import Erdos421.BuchstabUpperBound
+module
+
+public import Erdos421.BuchstabUpperBound
+
+
+@[expose] public section
 
 /-! Explicit lower and upper integrals on each subinterval of [2,3].
 The formulas use elementary lower and upper bounds for the logarithm. -/
@@ -56,16 +61,14 @@ theorem buchstab_integral_bounds (a b : ℝ) (ha : 2 ≤ a) (hab : a ≤ b) (hb 
       have ht0 : 0 < t := by linarith [ht.1]
       have ht1 : 0 < t - 1 := by linarith [ht.1]
       convert div_le_div_of_nonneg_right (add_le_add_left h 1) ht0.le using 1
-      field_simp
-      ring)
+      all_goals (field_simp [ht0.ne', ha1.ne']; ring))
   have hupp := intervalIntegral.integral_mono_on hab
     (continuous_buchstab.intervalIntegrable a b) huintegrable (fun t ht => by
       rw [buchstab_two_three t (ha.trans ht.1) (ht.2.trans hb)]
       have h := log_tangent_bound (a - 1) (t - 1) ha1 (by linarith [ht.1])
       have ht0 : 0 < t := by linarith [ht.1]
       convert div_le_div_of_nonneg_right (add_le_add_left h 1) ht0.le using 1
-      field_simp
-      ring)
+      all_goals (field_simp [ht0.ne', ha1.ne']; ring))
   have heq : (∫ t in a..b, 1 / (t - 1)) = Real.log ((b - 1) / (a - 1)) := by
     rw [intervalIntegral.integral_comp_sub_right (fun t : ℝ => 1 / t) 1,
       integral_one_div_of_pos ha1 hb1]
@@ -88,7 +91,7 @@ theorem buchstab_integral_enclosure (a b l u al au rl ru sl su : ℝ)
   have hlogA : 0 ≤ Real.log (a - 1) := hal.trans hA.1
   have hlogR : 0 ≤ Real.log (b / a) := hrl.trans hR.1
   have hp₁ := mul_le_mul (add_le_add_left hA.1 (a + 1)) hR.1 hrl
-    (show 0 ≤ a + 1 + Real.log (a - 1) by linarith)
+    (show 0 ≤ Real.log (a - 1) + (a + 1) by linarith)
   have hp₂ := mul_le_mul_of_nonneg_left hS.2 (show 0 ≤ a - 1 by linarith)
   have hp₃ := mul_le_mul hA.2 hR.2 hlogR (hlogA.trans hA.2)
   have hp₄ := mul_le_mul_of_nonneg_left hR.1

@@ -1,0 +1,6 @@
+AXIOMS Erdos421.closed_pair_orientation: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.permanent_pair_orientation: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.permanent_left_injective: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.permanent_separated_of_left_lt: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_block_region_separation_budget: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: RegionSeparation; 5 public theorems

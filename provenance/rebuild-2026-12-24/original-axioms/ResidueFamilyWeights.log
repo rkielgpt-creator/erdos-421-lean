@@ -1,0 +1,3 @@
+AXIOMS Erdos421.residue_family_weight_lower_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.residue_family_generator_divisibility: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: ResidueFamilyWeights; 2 public theorems

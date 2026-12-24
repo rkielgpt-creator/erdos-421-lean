@@ -1,4 +1,9 @@
-import Erdos421.ResidueDeterminantExponent
+module
+
+public import Erdos421.ResidueDeterminantExponent
+
+
+@[expose] public section
 
 /-! The geometric local determinant estimate and elementary prime sums
 combined. The only local counting assumption is the displayed weighted

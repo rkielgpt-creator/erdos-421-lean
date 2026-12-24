@@ -1,4 +1,9 @@
-import Erdos421.IntegerKernelDeterminant
+module
+
+public import Erdos421.IntegerKernelDeterminant
+
+
+@[expose] public section
 
 /-! The sharp Bombieri–Vaaler bound when the kernel has rank one.
 The vector is a generator of the actual integer kernel. Its Euclidean
@@ -7,7 +12,7 @@ bound. No geometry-of-numbers hypothesis is used in this special case. -/
 
 namespace Erdos421
 noncomputable section
-open Matrix Finset
+open Matrix Finset Module
 open scoped Classical
 
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]

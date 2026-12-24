@@ -1,4 +1,10 @@
-import Erdos421.IntegerKernelRetraction
+module
+
+public import Erdos421.IntegerKernelRetraction
+public import Mathlib.Data.Real.Basic
+
+
+@[expose] public section
 
 /-! Kernel coordinates from split matrix identities, over an arbitrary
 commutative ring. These identities can be transported from integers to
@@ -6,7 +12,7 @@ reals without a denominator-clearing assumption. -/
 
 namespace Erdos421
 noncomputable section
-open Matrix
+open Matrix Module
 
 variable {R ι κ τ : Type*} [CommRing R]
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]

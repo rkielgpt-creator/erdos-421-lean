@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Kielhorn421Challenge",
+  "solution_module": "Kielhorn421Solution",
+  "theorem_names": ["Kielhorn421.main_of_cited_analytic_inputs"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

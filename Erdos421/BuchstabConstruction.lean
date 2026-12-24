@@ -1,9 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Log
+public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Lean.Elab.Tactic.Omega
+
+
+@[expose] public section
 
 /-! Construction of Buchstab's function by finite steps. This is the
 function used in Jia, Section 7. The integral equation is proved from the
@@ -25,7 +32,7 @@ theorem continuous_buchstabStep (f : ℝ → ℝ) (hf : Continuous f) :
     Continuous (buchstabStep f) := by
   have hi : Continuous (fun u => ∫ t in (1 : ℝ)..u, f t) := by
     exact continuous_iff_continuousAt.mpr
-      (fun u => (hf.integral_hasStrictDerivAt 1 u).continuousAt)
+      (fun u => (hf.integral_hasStrictDerivAt 1 u).hasDerivAt.continuousAt)
   apply Continuous.div
     (continuous_const.add (hi.comp (continuous_const.max (continuous_id.sub continuous_const))))
     (continuous_const.max continuous_id)

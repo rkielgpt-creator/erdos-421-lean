@@ -1,5 +1,10 @@
-import Erdos421.SelectionCounts
-import Erdos421.CurveAsymptotics
+module
+
+public import Erdos421.SelectionCounts
+public import Erdos421.CurveAsymptotics
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology Finset

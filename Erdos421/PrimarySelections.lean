@@ -1,5 +1,10 @@
-import Erdos421.PrimeAccounting
-import Erdos421.GapFamilies
+module
+
+public import Erdos421.PrimeAccounting
+public import Erdos421.GapFamilies
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

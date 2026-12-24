@@ -1,0 +1,7 @@
+AXIOMS Erdos421.jiaRate_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_jiaRate_large: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.half_log_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_half_log_close: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_jiaRate_half_contraction: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.jiaRate_initial_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: JiaRate; 6 public theorems

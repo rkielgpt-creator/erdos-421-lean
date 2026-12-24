@@ -1,4 +1,6 @@
-# Lean 4 formalization of *Distinct consecutive products in a density-one set via prime-gap deletions*
+# Erdős Problem 421: Ryan Kielhorn’s July 2026 proof and September Lean formalization
+
+**Archival provenance, not a new December proof:** the [July 10, 2026 manuscript](https://doi.org/10.5281/zenodo.21287065) and [September 12, 2026 Lean deposit](https://doi.org/10.5281/zenodo.22730203) precede this repository. The July manuscript preceded the credited gap-greedy proof’s publication; the September Lean certification followed that publication and its acknowledged exposition. The archival import commit preserves the deposited source. The December 2026 changes port the existing proof to a currently supported Lean version; see [PROVENANCE.md](PROVENANCE.md) and [REVIEW.md](REVIEW.md).
 
 This directory contains a Lean 4 / Mathlib formalization of the proof of Theorem 1 of the paper
 *Distinct consecutive products in a density-one set via prime-gap deletions* (Erdős Problem 421).
@@ -66,137 +68,32 @@ theorem eventually_manuscript_no_block_collision :
 
 ## Reproducing the check
 
-The project pins Lean `leanprover/lean4:v4.19.0` (`lean-toolchain`) and Mathlib commit
-`c44e0c8ee63ca166450922a373c7409c5d26b00b` (`lake-manifest.json`, `lakefile.lean`).
+The historical deposit pins Lean 4.19.0 and Mathlib commit
+`c44e0c8ee63ca166450922a373c7409c5d26b00b`. Its original sources, log and
+documentation are available from the September Zenodo DOI and the
+archive-import Git commit. Its report is preserved at
+[provenance/VERIFICATION.txt](provenance/VERIFICATION.txt).
+
+The modern port pins Lean 4.37.1 and Mathlib commit
+`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` in the Lake manifest.
 
 ```bash
-lake exe cache get      # Mathlib build cache
-lake build              # compiles the 142 library modules and the root module (143 total)
-lake env lean Audit.lean
+lake exe cache get      # pinned Mathlib dependency cache
+python3 verify.py       # build, batch axiom audit, and solution audit
+# An isolated statement/proof comparison; a clean checkout and bubblewrap are required:
+lake comparator --config comparator.json
 ```
 
-`Audit.lean` runs `Lean.collectAxioms` on every public theorem of the library (927 declarations) and
-fails unless each depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
-The one private lemma (`cancellation_ordered` in `Cancellation`) is covered through
-`cancellation_to_disjoint`.
-On success it prints `AUDIT PASS: 927 public theorems; only standard Lean axioms.`
+The original audit checks 927 named public theorems; only `propext`,
+`Classical.choice` and `Quot.sound` are allowed. These are standard Lean axioms.
+The standalone Challenge deliberately leaves the compared statement without
+proof; the Solution must contain neither a proof hole nor an extra axiom.
+The pinned historical build completed 2,751 jobs; the modern build completed
+6,697 jobs. Both completed all 927 original theorem-level axiom checks
+in 141 module batches. The Solution endpoint and historical endpoints use
+only standard Lean axioms. See the [fresh build evidence](provenance/rebuild-2026-12-24/).
 
-An equivalent check that elaborates every module in a fresh process with Lean's unmodified frontend
-and kernel at trust level 0 (`autoImplicit := false`), in dependency order, followed by the same audit:
-
-```bash
-python3 verify.py       # or: lake run verify
-```
-
-The revised drivers report success as:
-
-```text
-PASS: all included modules and the axiom audit passed; main theorem verified conditional on JiaShortIntervalBound and CCDNPlaneBound.
-```
-
-`verification.log` is the author's original supplied log, preserved byte for byte. Its final phrase
-"the main theorem is still unproved" is obsolete status wording: the theorem is proved conditional on
-the two stated inputs. A new `python3 verify.py` run replaces that log and uses the corrected message.
-
-`../VERIFICATION.txt` contains the completed independent check of the original submission: all 143
-source modules passed, and every one of the 927 public theorems passed the axiom audit. In that
-environment the combined audit did not finish; the full set of identical checks was completed in 141
-batches. The report includes the logs, batch exit statuses, and the runner used. Its execution paths
-describe that verification environment. The current revision changes documentation and driver status
-reporting; every proof source and `Audit.lean` is byte-identical to the independently checked version.
-
-The sources contain no `sorry`, no `axiom` declarations, no `native_decide`, and no `unsafe` or
-`implemented_by` declarations. The only non-default option is a raised `maxHeartbeats` in five modules.
-The `unsafe` annotation on the `checkModule` script in `lakefile.lean` enables runtime initializers for
-the Lake driver and is not part of any proof.
-
-## Layout
-
-All declarations live in the namespace `Erdos421`. The library has 142 modules in `Erdos421/`, the root
-module `Erdos421.lean`, and `Audit.lean`.
-
-### The proof of Theorem 1 (59 modules)
-
-The transitive project import closure of `SourceConclusion.lean`, including that module itself,
-consists of these 59 modules:
-
-`AnalyticObligations`, `BinarySurplus`, `BlockRegions`, `BlockSurplus`, `BufferedPrimeAccounting`,
-`CCDNReduction`, `CCDNUniformDegree`, `Cancellation`, `CertificateCover`, `CertificateMajorant`,
-`CertificateShapes`, `CertificateStructure`, `Closure`, `Core`, `CurveAsymptotics`, `CurveCounts`,
-`CurveDegreeEndpoints`, `DeletedMass`, `DensityConclusion`, `DyadicDensity`, `ElementaryAsymptotics`,
-`ElementaryCounts`, `Enumeration`, `FinalCollisions`, `GapFamilies`, `JiaDyadicReduction`, `JiaRate`,
-`JiaSourceReduction`, `Localization`, `LongGapEstimates`, `LongGapLimits`, `LongGaps`, `NoLine`,
-`OneRegion`, `Paper`, `PermanentRegions`, `PinnedCounts`, `PlaneDegree`, `PlaneFactors`, `PlaneNoLine`,
-`PlanePointCounts`, `PolynomialForms`, `PrimaryBootstrap`, `PrimaryLocations`, `PrimarySelections`,
-`PrimeAccounting`, `PrimeSupply`, `RegionSeparation`, `Regions`, `ScaleBound`, `ScaleEstimates`,
-`Scales`, `SelectionCounts`, `SmallBlockCounts`, `SourceConclusion`, `Stability`, `Statement`, `Sweep`,
-`UniformLocalization`.
-
-Reading order for the construction: `Core` (products, blocks), `Regions` (prime gaps and regions),
-`Closure` (local closure), `Sweep` (the deletion algorithm and the final kept set `sweepFinal`),
-`Scales` (the concrete scales `ℓ`, `Λ`, `W` with `ε = 1/1000`), `FinalCollisions` (collision
-elimination), `Paper`, `DensityConclusion`, `SourceConclusion`.
-
-### Further verified material (83 modules)
-
-The remaining modules contain verified results in the direction of the two hypotheses. None of them is
-imported by the proof of Theorem 1, and none of them proves `JiaShortIntervalBound` or
-`CCDNPlaneBound`; the final theorem keeps both as hypotheses.
-
-* Determinant method and plane-curve geometry: `AuxiliaryCoverPointCount`, `BivariateDegreeBounds`,
-  `DeterminantBounds`, `DeterminantInterpolation`, `DeterminantKernel`, `GlobalCurveDeterminant`,
-  `HilbertWeights`, `IntegerImplicitFunction`, `IntersectionNormDegree`, `LocalAuxiliaryCover`,
-  `LocalDeterminants`, `LocalOrderDeterminants`, `LocalResidueGenerators`, `MonicCurveIntersection`,
-  `MonicLocalDeterminants`, `NilpotentBivariateGenerators`, `NilpotentPolynomialLifting`,
-  `PlaneCoordinatePreparation`, `PlaneDerivatives`, `PlaneHilbertFunction`, `PlaneIntersectionBound`,
-  `PlaneLeadingDirection`, `PlaneLocalCoordinates`, `PlaneLocalDeterminants`, `PlaneLocalOrder`,
-  `PlaneMultiplicityDeterminants`, `PlanePointMultiplicity`, `PlanePolynomialEquivalence`,
-  `PlaneResidueClasses`, `PlaneShear`, `PlaneSingularPoints`, `ResidueDeterminantExponent`,
-  `ResidueFamilyDeterminants`, `ResidueFamilyWeights`, `ResidueMultiplicityCount`,
-  `SmoothLocalDeterminants`, `StandardMonomialAuxiliary`, `WeightedResidueEstimate`.
-* Prime sums and global arithmetic (Chebyshev's bound, Mertens' first theorem, prime tails):
-  `BadPrimeWeight`, `GlobalDivisorBound`, `GlobalPrimeSum`, `MertensFirst`, `PrimeLogSums`,
-  `PrimePowerCorrection`, `PrimePowerLocalDeterminants`, `PrimeTailEstimate`.
-* Integer kernel lattices and the Bombieri–Vaaler small-vector reduction: `BombieriVaalerNullityOne`,
-  `BombieriVaalerReduction`, `ComplementaryGramDeterminants`, `EuclideanKernelLattice`,
-  `GramMatrixAlgebra`, `IntegerColumnLattice`, `IntegerKernelDeterminant`, `IntegerKernelGram`,
-  `IntegerKernelRetraction`, `IntegerKernelSplitting`, `IntegerMatrixNormalization`,
-  `KernelCoordinates`, `KernelMinkowski`, `LatticeGramCovolume`, `MaximalMinorGCD`, `RealKernelBasis`.
-* Buchstab's function (construction, differential equation, uniqueness, and the three bounds of Jia's
-  Lemma 20 with exact rational certificates) and finite Buchstab sieve identities: `BuchstabBounds`,
-  `BuchstabCertifiedValues`, `BuchstabCofactors`, `BuchstabConstruction`, `BuchstabDifferential`,
-  `BuchstabFirstNumerics`, `BuchstabGridData0`–`BuchstabGridData3`, `BuchstabGridSums`,
-  `BuchstabIntegralEstimates`, `BuchstabLogEndpoints`, `BuchstabLowerBound`, `BuchstabPrimeSieve`,
-  `BuchstabSharpBounds`, `BuchstabSieve`, `BuchstabUniqueness`, `BuchstabUpperBound`.
-* Parametric forms of two auxiliary estimates: `AffineFactors`, `Estimates`.
-
-Section 6 of the supplement lists the results contained in these modules and the hypotheses that
-their frontier theorems still carry.
-
-## Parameters and conventions
-
-* The construction is instantiated with `ε = 1/1000`, so `θ = 101/1000`, `ℓ(n) = 2 n^θ`,
-  `Λ(n) = 4000 (log n)² / log 2` and `W(n) = ℓ(n) + 10 Λ(n)` (`Erdos421/Scales.lean`). Theorem 1 is an
-  existence statement, and this admissible value suffices for it.
-* `sweepFinal (manuscriptParameters n₀)` is the set `A` of the paper for the prime cutoff `n₀`.
-  `eventually_manuscript_localScales` shows that every sufficiently large prime `n₀` satisfies the
-  elementary conditions on the scales that the structural proofs use (`LocalScales`).
-* Density is taken along integer cutoffs, counting the integers in `[1, N]`, as in Section 1 of the
-  paper.
-
-## Source manuscript
-
-The formalization refers to the version of the paper with the following hash.
-
-| File | SHA-256 |
-|---|---|
-| `Erdos421_submission_named.pdf` | `73864de6837128a295fd4ba868e6adf679e861d4e0d38a9f311e2f2e30fcae8a` |
-
-The manuscript's LaTeX source was not supplied and is not included. The supplement's LaTeX source
-is included in the parent directory.
-
-`SHA256SUMS` lists every packaged file in this project directory except the checksum file itself.
-`../SHA256SUMS` covers the complete submission set, including both PDFs, the supplement source,
-the project, the verification report, and the change log; it excludes only itself. From the submission
-root, run `sha256sum -c SHA256SUMS` to check the delivered files before rebuilding or rerunning the
-verification, which can replace `verification.log`.
+No Palomar registration is asserted here. Registration is a separate
+external review and publication decision. This proof is conditional on the
+two stated unformalized literature hypotheses, not a claim that they have
+been proved in Lean.

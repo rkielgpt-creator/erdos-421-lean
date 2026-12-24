@@ -1,0 +1,4 @@
+AXIOMS Erdos421.ccdn_per_factor_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_collision_count_of_uniform_factor_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.collisionCurveBound_of_ccdn: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: CCDNReduction; 3 public theorems

@@ -1,4 +1,9 @@
-import Erdos421.HilbertWeights
+module
+
+public import Erdos421.HilbertWeights
+
+
+@[expose] public section
 
 /-! Degree weights for a finite family of residue classes. A class of
 multiplicity μ contributes at most μ generators at each weight. The total

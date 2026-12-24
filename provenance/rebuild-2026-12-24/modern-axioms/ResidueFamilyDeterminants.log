@@ -1,0 +1,2 @@
+AXIOMS Erdos421.plane_determinant_over_residue_family: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: ResidueFamilyDeterminants; 1 public theorems

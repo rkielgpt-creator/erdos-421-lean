@@ -1,0 +1,4 @@
+AXIOMS Erdos421.bounded_weight_sum_lower_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.standard_plane_weight_sum_lower_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.standard_plane_generator_divisibility: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: HilbertWeights; 3 public theorems

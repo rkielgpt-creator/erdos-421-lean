@@ -1,6 +1,11 @@
-import Erdos421.IntegerKernelGram
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic.Positivity
+module
+
+public import Erdos421.IntegerKernelGram
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Positivity
+
+
+@[expose] public section
 
 /-! The Gram definition of kernel-lattice determinant and its normalized
 maximal-minor formula. This is an arithmetic determinant identity; no
@@ -8,7 +13,7 @@ geometric small-vector assertion is assumed. -/
 
 namespace Erdos421
 noncomputable section
-open Matrix
+open Matrix Module
 open scoped Classical
 
 variable {ι κ τ σ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]

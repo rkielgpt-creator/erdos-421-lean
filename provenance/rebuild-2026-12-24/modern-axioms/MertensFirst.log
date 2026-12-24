@@ -1,0 +1,8 @@
+AXIOMS Erdos421.primeFactors_factorial: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.log_factorial_eq_prime_sum: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.factorial_valuation_real_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeReciprocalLogSum_upper: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primeReciprocalLogSum_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.mertensFirstConstant_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.mertens_first_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: MertensFirst; 7 public theorems

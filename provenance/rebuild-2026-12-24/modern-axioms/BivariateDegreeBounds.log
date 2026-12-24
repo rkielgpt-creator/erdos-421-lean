@@ -1,0 +1,10 @@
+AXIOMS Erdos421.polynomial_sum_degree_offset_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateDegreeLE_mono: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateDegreeLE_natDegree: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateDegreeLE_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateDegreeLE_sum: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateDegreeLE_monomial: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateDegreeLE_sub: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateDegreeLE_mul_C_X_pow: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateDegreeLE_modByMonic: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BivariateDegreeBounds; 9 public theorems

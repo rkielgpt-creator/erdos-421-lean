@@ -1,5 +1,10 @@
-import Erdos421.Cancellation
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
+module
+
+public import Erdos421.Cancellation
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset
@@ -15,15 +20,15 @@ theorem binaryDigitSum_le_log (n : ℕ) : binaryDigitSum n ≤ Nat.log 2 n + 1 :
   by_cases hn : n = 0
   · subst n
     simp [binaryDigitSum]
-  · simpa [binaryDigitSum, Nat.digits_len 2 n (by decide) hn] using hsum
+  · simpa [binaryDigitSum, Nat.length_digits 2 n (by decide) hn] using hsum
 
 theorem binaryDigitSum_le_log_of_le {n N : ℕ} (hn : n ≤ N) :
     binaryDigitSum n ≤ Nat.log 2 N + 1 :=
   (binaryDigitSum_le_log n).trans (Nat.add_le_add_right (Nat.log_mono_right hn) 1)
 
 theorem legendre_two (n : ℕ) :
-    (padicValNat 2 n.factorial : ℤ) = (n : ℤ) - (binaryDigitSum n : ℤ) := by
-  have h := sub_one_mul_padicValNat_factorial (p := 2) n
+    (multiplicity 2 n.factorial : ℤ) = (n : ℤ) - (binaryDigitSum n : ℤ) := by
+  have h := Nat.Prime.sub_one_mul_multiplicity_factorial (n := n) (by decide : Nat.Prime 2)
   have hle := Nat.digit_sum_le 2 n
   norm_num at h
   rw [h, Nat.cast_sub hle]
@@ -48,12 +53,11 @@ theorem interval_product_pos {a b : ℕ} (ha : 1 ≤ a) :
 
 /-- Exact valuation of a half-open ordinary interval. -/
 theorem interval_valuation_two {a b : ℕ} (ha : 1 ≤ a) (hab : a ≤ b) :
-    (padicValNat 2 (segment id a b) : ℤ) =
+    (multiplicity 2 (segment id a b) : ℤ) =
       ((b - a : ℕ) : ℤ) - (binaryDigitSum (b - 1) : ℤ) +
         (binaryDigitSum (a - 1) : ℤ) := by
-  have heq := congrArg (fun n => (padicValNat 2 n : ℤ)) (interval_factorial ha hab)
-  dsimp only at heq
-  rw [padicValNat.mul (Nat.factorial_ne_zero _) (Nat.ne_of_gt (interval_product_pos (b := b) ha)),
+  have heq := congrArg (fun n => (multiplicity 2 n : ℤ)) (interval_factorial ha hab)
+  rw [Nat.multiplicity_mul (Nat.factorial_ne_zero _) (Nat.ne_of_gt (interval_product_pos (b := b) ha)),
     Nat.cast_add, legendre_two, legendre_two] at heq
   simp only [Nat.cast_sub ha, Nat.cast_sub (ha.trans hab), Nat.cast_one] at heq
   rw [Nat.cast_sub hab]
@@ -61,14 +65,14 @@ theorem interval_valuation_two {a b : ℕ} (ha : 1 ≤ a) (hab : a ≤ b) :
 
 theorem valuation_two_prod {ι : Type*} (s : Finset ι) (f : ι → ℕ)
     (hpos : ∀ i ∈ s, 0 < f i) :
-    (padicValNat 2 (∏ i ∈ s, f i) : ℤ) = ∑ i ∈ s, (padicValNat 2 (f i) : ℤ) := by
+    (multiplicity 2 (∏ i ∈ s, f i) : ℤ) = ∑ i ∈ s, (multiplicity 2 (f i) : ℤ) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
   | @insert a s ha ih =>
     have hfa : f a ≠ 0 := (hpos a (by simp)).ne'
     have hs : ∀ i ∈ s, 0 < f i := fun i hi => hpos i (by simp [hi])
-    rw [Finset.prod_insert ha, padicValNat.mul hfa (Finset.prod_pos hs).ne',
+    rw [Finset.prod_insert ha, Nat.multiplicity_mul hfa (Finset.prod_pos hs).ne',
       Nat.cast_add, ih hs, Finset.sum_insert ha]
 
 /-- Manuscript: binary surplus identity for an arbitrary finite family of ordinary runs.
@@ -81,12 +85,11 @@ theorem binary_surplus_identity {ι : Type*} (s : Finset ι) (a b : ι → ℕ)
       (∑ i ∈ s, (binaryDigitSum (b i - 1) : ℤ)) -
       (∑ i ∈ s, (binaryDigitSum (a i - 1) : ℤ)) -
       (binaryDigitSum (d - 1) : ℤ) + (binaryDigitSum (c - 1) : ℤ) := by
-  have hv := congrArg (fun n => (padicValNat 2 n : ℤ)) heq
-  dsimp only at hv
+  have hv := congrArg (fun n => (multiplicity 2 n : ℤ)) heq
   rw [valuation_two_prod s (fun i => segment id (a i) (b i))
       (fun i hi => interval_product_pos (b := b i) (ha i hi)),
     interval_valuation_two hc hcd] at hv
-  have hs : (∑ i ∈ s, (padicValNat 2 (segment id (a i) (b i)) : ℤ)) =
+  have hs : (∑ i ∈ s, (multiplicity 2 (segment id (a i) (b i)) : ℤ)) =
       ∑ i ∈ s, (((b i - a i : ℕ) : ℤ) - (binaryDigitSum (b i - 1) : ℤ) +
         (binaryDigitSum (a i - 1) : ℤ)) := by
     apply Finset.sum_congr rfl

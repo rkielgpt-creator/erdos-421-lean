@@ -1,6 +1,11 @@
-import Erdos421.Regions
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.List.Pairwise
+module
+
+public import Erdos421.Regions
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.List.Pairwise
+
+
+@[expose] public section
 
 namespace Erdos421
 

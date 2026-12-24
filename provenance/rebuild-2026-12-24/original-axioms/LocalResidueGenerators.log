@@ -1,0 +1,3 @@
+AXIOMS Erdos421.integer_vertical_order_expansion: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_local_multiplicity_generators: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: LocalResidueGenerators; 2 public theorems

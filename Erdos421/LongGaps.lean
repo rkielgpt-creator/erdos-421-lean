@@ -1,8 +1,13 @@
-import Erdos421.Regions
-import Erdos421.AnalyticObligations
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Finset.Union
-import Mathlib.Data.Finset.Prod
+module
+
+public import Erdos421.Regions
+public import Erdos421.AnalyticObligations
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Data.Finset.Prod
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

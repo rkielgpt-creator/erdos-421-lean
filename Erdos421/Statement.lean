@@ -1,5 +1,10 @@
-import Erdos421.Cancellation
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Erdos421.Cancellation
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology

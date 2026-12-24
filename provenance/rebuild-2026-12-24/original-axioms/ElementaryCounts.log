@@ -1,0 +1,5 @@
+AXIOMS Erdos421.interval_product_parameter_bounds: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ordinaryUnitValues_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ordinary_unit_certificate_mem: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.unit_pinned_left_sqrt: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: ElementaryCounts; 4 public theorems

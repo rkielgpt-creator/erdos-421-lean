@@ -1,0 +1,6 @@
+AXIOMS Erdos421.bivariateAsPlane_planeAsBivariate: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeAsBivariate_toMvPolynomial_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeAsBivariate_bivariateAsPlane: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeAsBivariate_monomial: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeAsBivariate_degreeLE: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlanePolynomialEquivalence; 5 public theorems

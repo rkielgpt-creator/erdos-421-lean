@@ -1,0 +1,7 @@
+AXIOMS Erdos421.mem_sievePrimeRange: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sieveRough_iff_prime_factors: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.siftedSet_mono: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sieve_difference_minFac: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sieve_difference_fiber: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_sieve_identity_slices: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabSieve; 6 public theorems

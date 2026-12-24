@@ -1,0 +1,12 @@
+AXIOMS Erdos421.planeFactors_prod_associated: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeFactors_irreducible: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeFactors_dvd: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeDegree_list_prod: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeFactors_degree_sum: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.irreducible_plane_totalDegree_pos: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.collision_factor_degree_ge_two: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.collision_factor_degree_sum: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.collision_factor_count: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.collision_factor_degree_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeFactors_zero_cover: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlaneFactors; 11 public theorems

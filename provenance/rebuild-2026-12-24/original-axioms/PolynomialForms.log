@@ -1,0 +1,10 @@
+AXIOMS Erdos421.list_range_product: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interval_product_rising: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interval_product_falling: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.risingProduct_strictMono: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interval_product_start_unique: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eval_upperOffsets: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eval_lowerOffsets: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.pinned_product_polynomial_equation: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interval_product_polynomial_equation: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PolynomialForms; 9 public theorems

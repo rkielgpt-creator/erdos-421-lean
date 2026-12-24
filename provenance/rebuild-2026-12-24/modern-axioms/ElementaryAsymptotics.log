@@ -1,0 +1,4 @@
+AXIOMS Erdos421.elementary_certificate_budget_power_saving: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.nat_sqrt_le_rpow: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_elementary_certificate_budget: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: ElementaryAsymptotics; 3 public theorems

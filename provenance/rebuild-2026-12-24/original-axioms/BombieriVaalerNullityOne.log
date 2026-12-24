@@ -1,0 +1,5 @@
+AXIOMS Erdos421.integer_kernel_rank_one: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_kernel_rank_one_gram: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.coordinate_abs_le_sqrt_sum_sq: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.bombieri_vaaler_nullity_one: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BombieriVaalerNullityOne; 4 public theorems

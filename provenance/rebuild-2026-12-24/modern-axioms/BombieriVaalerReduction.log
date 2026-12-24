@@ -1,0 +1,4 @@
+AXIOMS Erdos421.normalized_gram_determinant_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_row_gram_determinant_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bombieri_vaaler_of_cube_section_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BombieriVaalerReduction; 3 public theorems

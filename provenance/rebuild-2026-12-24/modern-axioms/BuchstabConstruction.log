@@ -1,0 +1,11 @@
+AXIOMS Erdos421.continuous_buchstabStep: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.continuous_buchstabApprox: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstabApprox_step_stable: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstabApprox_stable: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_eq_approx: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.continuous_buchstab: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_initial: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_integral_equation: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_two: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_mul_integral_equation: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabConstruction; 10 public theorems

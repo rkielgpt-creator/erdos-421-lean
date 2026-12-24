@@ -1,4 +1,9 @@
-import Erdos421.PrimaryLocations
+module
+
+public import Erdos421.PrimaryLocations
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

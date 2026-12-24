@@ -1,6 +1,11 @@
-import Erdos421.BivariateDegreeBounds
-import Erdos421.PlaneLocalDeterminants
-import Erdos421.PlaneDegree
+module
+
+public import Erdos421.BivariateDegreeBounds
+public import Erdos421.PlaneLocalDeterminants
+public import Erdos421.PlaneDegree
+
+
+@[expose] public section
 
 /-! The multivariate and iterated-univariate descriptions of the plane are
 isomorphic, with the first coordinate corresponding to the inner variable.
@@ -36,8 +41,9 @@ theorem planeAsBivariate_bivariateAsPlane (F : Polynomial (Polynomial K)) :
     planeAsBivariate (bivariateAsPlane F) = F := by
   induction F using Polynomial.induction_on with
   | C c =>
-    simpa only [bivariateAsPlane, coe_eval₂RingHom, eval₂_C] using
-      planeAsBivariate_toMvPolynomial_zero c
+    rw [bivariateAsPlane, coe_eval₂RingHom, eval₂_C]
+    change planeAsBivariate ((toMvPolynomial 0) c) = C c
+    exact planeAsBivariate_toMvPolynomial_zero c
   | add F G hF hG => simp only [map_add, hF, hG]
   | monomial n a =>
     simp only [map_mul, map_pow, bivariateAsPlane, coe_eval₂RingHom, eval₂_C, eval₂_X,
@@ -64,7 +70,7 @@ theorem planeAsBivariate_monomial (s : Fin 2 →₀ ℕ) (a : K) :
 theorem planeAsBivariate_degreeLE (F : MvPolynomial (Fin 2) K) :
     BivariateDegreeLE (planeAsBivariate F) F.totalDegree := by
   have hsum : planeAsBivariate F =
-      ∑ s ∈ F.support, planeAsBivariate (MvPolynomial.monomial s (MvPolynomial.coeff s F)) := by
+      ∑ s ∈ F.support, planeAsBivariate (MvPolynomial.monomial s (F.coeff s)) := by
     conv_lhs => rw [MvPolynomial.as_sum F]
     simp only [map_sum]
   rw [hsum]

@@ -1,4 +1,9 @@
-import Erdos421.ElementaryAsymptotics
+module
+
+public import Erdos421.ElementaryAsymptotics
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology Finset
@@ -47,10 +52,13 @@ theorem certificateMajorant_interior_mass_saving (hcurve : CollisionCurveBound m
     rw [← Real.rpow_add hn, sub_add_cancel, Real.rpow_one]
   have hne := (Real.rpow_pos_of_pos hn (1 - manuscriptTheta)).ne'
   unfold ellReal
-  field_simp
   calc
-    _ = 2 * certificateMajorant N * ((N : ℝ) ^ (1 - manuscriptTheta) * (N : ℝ) ^ manuscriptTheta) := by rw [hp]
-    _ = _ := by ring
+    2 * (certificateMajorant N / (N : ℝ) ^ (1 - manuscriptTheta)) =
+        (2 * (N : ℝ) ^ manuscriptTheta * certificateMajorant N) /
+          ((N : ℝ) ^ (1 - manuscriptTheta) * (N : ℝ) ^ manuscriptTheta) := by
+      have htheta := (Real.rpow_pos_of_pos hn manuscriptTheta).ne'
+      field_simp [hne, htheta] <;> ring
+    _ = _ := by rw [hp]
 
 theorem eventually_short_selections_majorant (M : ℝ) (hM : 0 ≤ M)
     (hJ : JiaBound (1 / 16 : ℝ)) :

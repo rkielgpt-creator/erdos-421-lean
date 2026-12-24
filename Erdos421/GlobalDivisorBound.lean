@@ -1,4 +1,9 @@
-import Erdos421.GlobalPrimeSum
+module
+
+public import Erdos421.GlobalPrimeSum
+
+
+@[expose] public section
 
 /-! Accumulation of local prime-power divisibility into a logarithmic lower
 bound. The final statement has the degree dependence of CCDN Proposition 3.2.6.
@@ -24,7 +29,7 @@ theorem sum_prime_power_divisors_le_log (S : Finset ℕ) (E : ℕ → ℕ) (D : 
   symm
   apply sum_subset subset_union_right
   intro p _ hp
-  simp [Finsupp.not_mem_support_iff.mp hp]
+  simp [Finsupp.notMem_support_iff.mp hp]
 
 theorem sum_int_prime_power_divisors_le_log (S : Finset ℕ) (E : ℕ → ℕ) (D : ℤ)
     (hD : D ≠ 0) (hprime : ∀ p ∈ S, p.Prime) (hdiv : ∀ p ∈ S, (p : ℤ) ^ E p ∣ D) :

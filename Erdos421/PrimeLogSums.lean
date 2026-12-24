@@ -1,9 +1,14 @@
-import Mathlib.NumberTheory.Primorial
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.NumberTheory.Primorial
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+
+
+@[expose] public section
 
 /-! Elementary prime and factorial estimates for the global determinant method.
 In particular, the prime logarithm sum is at most twice its endpoint, the
@@ -38,7 +43,7 @@ theorem primeLogSum_nonneg (N : ℕ) : 0 ≤ primeLogSum N := by
 
 theorem primeLogSum_le_two_mul (N : ℕ) : primeLogSum N ≤ 2 * N := by
   have h := Real.log_le_log (by exact_mod_cast primorial_pos N)
-    (show (primorial N : ℝ) ≤ 4 ^ N by exact_mod_cast primorial_le_4_pow N)
+    (show (primorial N : ℝ) ≤ 4 ^ N by exact_mod_cast primorial_le_four_pow N)
   rw [← primeLogSum_eq_log_primorial, Real.log_pow] at h
   have hlog2 := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
   have hlog4 : Real.log 4 ≤ 2 := by
@@ -74,7 +79,7 @@ theorem log_factorial_ge (N : ℕ) :
     have hlog := Real.log_le_sub_one_of_pos (div_pos (by positivity : (0 : ℝ) < N + 1) hnpos)
     rw [Real.log_div (by positivity) hnpos.ne'] at hlog
     have hmul := mul_le_mul_of_nonneg_left hlog hnpos.le
-    have heq : (N : ℝ) * ((N + 1) / N - 1) = 1 := by field_simp
+    have heq : (N : ℝ) * ((N + 1) / N - 1) = 1 := by field_simp <;> ring
     rw [heq] at hmul
     rw [Nat.factorial_succ, Nat.cast_mul,
       Real.log_mul (by positivity) (by exact_mod_cast Nat.factorial_ne_zero N)]
@@ -82,16 +87,16 @@ theorem log_factorial_ge (N : ℕ) :
     nlinarith
 
 theorem factorial_valuation_lower (N p : ℕ) (hp : p.Prime) :
-    N / p ≤ padicValNat p N.factorial := by
+    N / p ≤ multiplicity p N.factorial := by
   letI : Fact p.Prime := ⟨hp⟩
   rw [← padicValNat_mul_div_factorial N, padicValNat_factorial_mul]
   omega
 
 theorem factorial_valuation_upper (N p : ℕ) (hp : p.Prime) :
-    (padicValNat p N.factorial : ℝ) ≤ (N : ℝ) / (p - 1 : ℝ) := by
+    (multiplicity p N.factorial : ℝ) ≤ (N : ℝ) / (p - 1 : ℝ) := by
   letI : Fact p.Prime := ⟨hp⟩
-  have h := sub_one_mul_padicValNat_factorial (p := p) N
-  have hle : (p - 1) * padicValNat p N.factorial ≤ N := by omega
+  have h := hp.sub_one_mul_multiplicity_factorial (n := N)
+  have hle : (p - 1) * multiplicity p N.factorial ≤ N := by omega
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
   apply (le_div_iff₀ (sub_pos.mpr hp1)).mpr
   have hc : ((p - 1 : ℕ) : ℝ) = (p : ℝ) - 1 := by

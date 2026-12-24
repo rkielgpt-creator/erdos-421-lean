@@ -1,0 +1,8 @@
+AXIOMS Erdos421.eligible_times_equal: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.mem_primaryGapsBefore: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primaryGapsBefore_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primaryGapsBefore_mono: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.selected_short_gap_has_certificate: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.selected_long_gap_first_visit: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.final_deleted_primes_gap_budget: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PrimarySelections; 7 public theorems

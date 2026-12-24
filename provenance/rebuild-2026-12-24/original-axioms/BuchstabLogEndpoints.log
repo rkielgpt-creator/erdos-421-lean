@@ -1,0 +1,11 @@
+AXIOMS Erdos421.log_two_lower: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.log_fortyseven_thirtytwo_bounds: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.log_seventeen_ten_lower: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.log_thirtyseven_twenty_lower: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.log_eleven_eighths_upper: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.log_lower_segment: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_two_anchor_upper: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_two_nineteen_eighths_upper: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_anchor_three_lower: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_five_halves_three_lower: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BuchstabLogEndpoints; 10 public theorems

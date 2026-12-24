@@ -1,0 +1,4 @@
+Erdos421.main_of_cited_analytic_inputs (hJ : Erdos421.JiaShortIntervalBound) (hCCDN : Erdos421.CCDNPlaneBound) :
+  Erdos421.MainStatement
+'Erdos421.main_of_cited_analytic_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos421.density_of_cited_analytic_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+AXIOMS Erdos421.planeResidueMultiplicity_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_map_degree_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planeResidueMultiplicity_le_degree: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_residue_prepared_coeff: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exists_plane_residue_preparation: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_local_determinant_at_multiplicity: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlaneMultiplicityDeterminants; 6 public theorems

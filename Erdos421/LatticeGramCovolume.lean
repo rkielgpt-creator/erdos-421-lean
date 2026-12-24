@@ -1,5 +1,11 @@
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.Data.Real.Sqrt
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Real.Sqrt
+
+
+@[expose] public section
 
 /-! The Euclidean covolume of a lattice is the square root of the Gram
 determinant of any integer basis. This identifies an algebraic determinant
@@ -30,7 +36,7 @@ theorem lattice_covolume_eq_sqrt_gram (L : Submodule ℤ E)
   let o := (stdOrthonormalBasis ℝ E).reindex (Fintype.equivOfCardEq hcard)
   have hvol : volume.real (ZSpan.fundamentalDomain o.toBasis) = 1 := by
     rw [measureReal_congr (ZSpan.fundamentalDomain_ae_parallelepiped o.toBasis volume)]
-    change (volume (parallelepiped o)).toReal = 1
+    change (volume (parallelepiped ℝ o)).toReal = 1
     rw [o.volume_parallelepiped, ENNReal.toReal_one]
   rw [ZLattice.covolume_eq_det_mul_measureReal L volume b o.toBasis, hvol, mul_one,
     orthonormal_coordinates_gram o, Matrix.det_mul, Matrix.det_transpose,

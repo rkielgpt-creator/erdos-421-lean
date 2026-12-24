@@ -1,0 +1,7 @@
+AXIOMS Erdos421.buchstabApprox_bounds: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_bounds: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_window_integral: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_window_bounds_step: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_bounds_propagate: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabBounds; 6 public theorems

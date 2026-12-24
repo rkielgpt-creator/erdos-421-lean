@@ -1,4 +1,9 @@
-import Erdos421.PermanentRegions
+module
+
+public import Erdos421.PermanentRegions
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

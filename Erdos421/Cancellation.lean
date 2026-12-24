@@ -1,4 +1,9 @@
-import Erdos421.Core
+module
+
+public import Erdos421.Core
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset
@@ -11,7 +16,7 @@ theorem segment_pos {d : ℕ → ℕ} (hd : ∀ i, 0 < d i) (u v : ℕ) :
 
 theorem segment_gt_one {d : ℕ → ℕ} (hd : ∀ i, 2 ≤ d i)
     {u v : ℕ} (huv : u < v) : 1 < segment d u v := by
-  have := Finset.prod_lt_prod_of_nonempty
+  have := Finset.prod_lt_prod_of_nonempty₀
     (f := fun _ : ℕ => (1 : ℕ)) (g := d)
     (fun _ _ => Nat.zero_lt_one) (fun i _ => by change 1 < d i; have := hd i; omega)
     (Finset.nonempty_Ico.mpr huv)
@@ -112,7 +117,8 @@ theorem consecutive_products_injective {d : ℕ → ℕ} (hd : ∀ i, 2 ≤ d i)
     simp only [Prod.mk.injEq] at *
     constructor <;> omega
   have heq' : segment d u (v + 1) = segment d a (b + 1) := by
-    simpa [segment, Nat.Ico_succ_right] using heq
+    have hI (u v : ℕ) : Ico u (v+1) = Icc u v := by ext n; simp
+    simpa only [segment, hI] using heq
   obtain ⟨r, s, t, w, hrs, hst, htw, hprod⟩ :=
     cancellation_to_disjoint hd (by omega) (by omega) hne' heq'
   exact hfree r s t w hrs hst htw hprod

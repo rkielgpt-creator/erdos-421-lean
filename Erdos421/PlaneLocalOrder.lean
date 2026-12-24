@@ -1,4 +1,10 @@
-import Erdos421.PlaneCoordinatePreparation
+module
+public import Erdos421.PortCompat
+
+public import Erdos421.PlaneCoordinatePreparation
+
+
+@[expose] public section
 
 /-! The order at the origin is the least total degree of a nonzero
 coefficient. Over a field with more than that many elements, a direction
@@ -34,7 +40,7 @@ theorem planeOrder_le_totalDegree {R : Type*} [CommRing R]
     exact le_totalDegree hs
 
 theorem planeOrder_pos_of_constant_zero {R : Type*} [CommRing R]
-    (F : MvPolynomial (Fin 2) R) (hF : F ≠ 0) (hzero : coeff 0 F = 0) :
+    (F : MvPolynomial (Fin 2) R) (hF : F ≠ 0) (hzero : F.coeff 0 = 0) :
     0 < planeOrder F := by
   obtain ⟨s, hs, h⟩ := planeOrder_attained F hF
   rw [← h]
@@ -51,11 +57,11 @@ theorem planeOrder_pos_of_constant_zero {R : Type*} [CommRing R]
 variable {K : Type*} [Field K]
 
 def slopeOrderPolynomial (F : MvPolynomial (Fin 2) K) (μ : ℕ) : Polynomial K :=
-  ∑ s ∈ F.support, if s 0 + s 1 = μ then Polynomial.monomial (s 0) (coeff s F) else 0
+  ∑ s ∈ F.support, if s 0 + s 1 = μ then Polynomial.monomial (s 0) (F.coeff s) else 0
 
 theorem slopeOrderPolynomial_coeff (F : MvPolynomial (Fin 2) K) (μ : ℕ)
     (s : Fin 2 →₀ ℕ) (hs : s ∈ F.support) (hμ : s 0 + s 1 = μ) :
-    (slopeOrderPolynomial F μ).coeff (s 0) = coeff s F := by
+    (slopeOrderPolynomial F μ).coeff (s 0) = F.coeff s := by
   rw [slopeOrderPolynomial, Polynomial.finset_sum_coeff, sum_eq_single s]
   · simp [hμ]
   · intro q hq hqs
@@ -68,7 +74,7 @@ theorem slopeOrderPolynomial_coeff (F : MvPolynomial (Fin 2) K) (μ : ℕ)
         · exact h
         · change q 1 = s 1
           omega
-      simp [hqμ, hq0, Polynomial.coeff_monomial]
+      simp [hqμ, hq0, Polynomial.coeff_monomial_apply]
     · simp [hqμ]
   · exact fun h => (h hs).elim
 
@@ -90,14 +96,16 @@ theorem slopeOrderPolynomial_natDegree_le (F : MvPolynomial (Fin 2) K) (μ : ℕ
 
 theorem rayPolynomial_coeff_order (t : K) (F : MvPolynomial (Fin 2) K) (μ : ℕ) :
     (rayPolynomial t F).coeff μ = (slopeOrderPolynomial F μ).eval t := by
-  have hsum : rayPolynomial t F = ∑ s ∈ F.support, rayPolynomial t (monomial s (coeff s F)) := by
+  have hsum : rayPolynomial t F = ∑ s ∈ F.support, rayPolynomial t (monomial s (F.coeff s)) := by
     conv_lhs => rw [as_sum F]
     simp only [map_sum]
   rw [hsum, Polynomial.finset_sum_coeff, slopeOrderPolynomial, Polynomial.eval_finset_sum]
   apply sum_congr rfl
   intro s _
-  rw [rayPolynomial_monomial, Polynomial.coeff_monomial]
-  split_ifs <;> simp
+  rw [rayPolynomial_monomial, Polynomial.coeff_monomial_apply]
+  by_cases h : s 0 + s 1 = μ
+  · rw [if_pos h.symm, if_pos h, Polynomial.eval_monomial]
+  · rw [if_neg (Ne.symm h), if_neg h, Polynomial.eval_zero]
 
 theorem rayPolynomial_coeff_below_order (t : K) (F : MvPolynomial (Fin 2) K)
     (j : ℕ) (hj : j < planeOrder F) : (rayPolynomial t F).coeff j = 0 := by

@@ -1,0 +1,10 @@
+AXIOMS Erdos421.final_kept_above_start: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_prime_free_block: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.block_card_lt_gap_width: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_prime_free_block_short: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_upper_block: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.tail_after_last_prime: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_prime_crossing_separation: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_prime_crossing_strong: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sweepFinal_no_block_collision: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: FinalCollisions; 9 public theorems

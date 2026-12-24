@@ -1,4 +1,9 @@
-import Erdos421.BuchstabSharpBounds
+module
+
+public import Erdos421.BuchstabSharpBounds
+
+
+@[expose] public section
 
 /-! Uniqueness identifies the constructed function with the continuous
 solution of the equations used to define it in Jia's source paper. -/
@@ -45,6 +50,7 @@ theorem buchstab_unique_differential (f : ℝ → ℝ) (hf : Continuous f)
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hu
     (continuous_id.mul hf).continuousOn (fun t ht => hderiv t ht.1)
     ((hf.comp (continuous_id.sub continuous_const)).intervalIntegrable (μ := volume) 2 u)
+  simp only [Pi.mul_apply, id_eq] at h
   rw [intervalIntegral.integral_comp_sub_right f 1, hinit 2 (by norm_num) le_rfl] at h
   norm_num at h
   apply (eq_div_iff (by linarith : u ≠ 0)).mpr

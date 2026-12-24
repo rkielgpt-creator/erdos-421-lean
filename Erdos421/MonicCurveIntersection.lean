@@ -1,7 +1,12 @@
-import Erdos421.IntersectionNormDegree
-import Mathlib.LinearAlgebra.FreeModule.Norm
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
+module
+
+public import Erdos421.IntersectionNormDegree
+public import Mathlib.LinearAlgebra.FreeModule.Norm
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+
+
+@[expose] public section
 
 /-! Intersection bounds for a monic irreducible plane curve and a polynomial
 not divisible by its equation. Distinct intersection points give distinct
@@ -41,7 +46,9 @@ theorem intersectionPointHom_apply (F G H : Polynomial (Polynomial K)) (x y : K)
     (hF : F.evalEval x y = 0) (hG : G.evalEval x y = 0) :
     intersectionPointHom F G x y hF hG
       (Ideal.Quotient.mk _ (AdjoinRoot.mk F H)) = H.evalEval x y := by
-  rw [intersectionPointHom, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk]
+  unfold intersectionPointHom
+  rw [Ideal.Quotient.liftₐ_apply]
+  refine (Ideal.Quotient.lift_mk _ _ _).trans ?_
   exact adjoinRootPlaneEval_mk F H x y hF
 
 theorem bivariate_intersection_card_le_norm {ι : Type*} [Fintype ι]

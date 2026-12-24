@@ -1,0 +1,6 @@
+AXIOMS Erdos421.kernelCube_symmetric: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.kernelCube_convex: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.kernelCube_compact: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.euclidean_kernel_finrank: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.kernel_small_vector_of_section_measure: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: KernelMinkowski; 5 public theorems

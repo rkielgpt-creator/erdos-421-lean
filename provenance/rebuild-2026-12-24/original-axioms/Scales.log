@@ -1,0 +1,11 @@
+AXIOMS Erdos421.manuscriptTheta_range: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.lambdaReal_nonneg: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ellReal_pos: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ellReal_nat_mono: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.lambdaReal_nat_mono: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.windowReal_hasDerivAt: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.rpowTheta_div_tendsto_zero: #[Quot.sound, propext, Classical.choice]
+AXIOMS Erdos421.windowReal_div_tendsto_zero: #[Quot.sound, propext, Classical.choice]
+AXIOMS Erdos421.windowDerivative_tendsto_zero: #[Quot.sound, propext, Classical.choice]
+AXIOMS Erdos421.eventually_manuscript_localScales: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: Scales; 10 public theorems

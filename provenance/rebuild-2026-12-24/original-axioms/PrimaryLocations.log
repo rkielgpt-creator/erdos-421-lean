@@ -1,0 +1,8 @@
+AXIOMS Erdos421.associatedLocation_at_stage: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.mem_primaryEventsThrough: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primaryEventsThrough_mono: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primaryCount_mono: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primaryCount_below_start: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primaryCount_local_increment: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.deleted_prime_parent_location: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PrimaryLocations; 7 public theorems

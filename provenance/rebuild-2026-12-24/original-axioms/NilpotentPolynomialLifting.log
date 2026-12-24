@@ -1,0 +1,7 @@
+AXIOMS Erdos421.submodule_top_of_nilpotent_lift: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.nilpotent_root_order_power: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.nilpotent_root_order_mod_ideal: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.nilpotent_root_span: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.nilpotent_root_expansion: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.nilpotent_aeval_expansion: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: NilpotentPolynomialLifting; 6 public theorems

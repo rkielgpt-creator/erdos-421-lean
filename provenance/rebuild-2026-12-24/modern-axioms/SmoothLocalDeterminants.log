@@ -1,0 +1,4 @@
+AXIOMS Erdos421.local_curve_determinant_of_inverse: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_inverse_mod_prime: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.local_curve_determinant_at_nonsingular_residue: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: SmoothLocalDeterminants; 3 public theorems

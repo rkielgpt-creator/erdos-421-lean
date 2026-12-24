@@ -1,5 +1,10 @@
-import Erdos421.CurveCounts
-import Erdos421.ScaleEstimates
+module
+
+public import Erdos421.CurveCounts
+public import Erdos421.ScaleEstimates
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology
@@ -91,7 +96,7 @@ theorem curveDegreeBudget_mono {N : ℕ} (hN : 1 ≤ N) :
   have hpow := pow_le_pow_left₀ hA hAB 5
   unfold curveDegreeBudget
   exact add_le_add
-    (add_le_add_right (mul_le_mul_of_nonneg_right
+    (add_le_add_left (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hAB (Real.rpow_nonneg (Nat.cast_nonneg N) _)) hl) _)
     (mul_le_mul_of_nonneg_right hpow (Real.rpow_nonneg (Nat.cast_nonneg N) _))
 

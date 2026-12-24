@@ -1,4 +1,9 @@
-import Erdos421.BuchstabIntegralEstimates
+module
+
+public import Erdos421.BuchstabIntegralEstimates
+
+
+@[expose] public section
 
 /-! Rational certificates for eight explicit Buchstab integration cells.
 The numerical conditions are checked by Lean kernel proof terms. -/

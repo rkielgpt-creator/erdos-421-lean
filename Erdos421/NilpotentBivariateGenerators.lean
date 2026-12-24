@@ -1,5 +1,10 @@
-import Erdos421.NilpotentPolynomialLifting
-import Mathlib.Algebra.Polynomial.Bivariate
+module
+
+public import Erdos421.NilpotentPolynomialLifting
+public import Mathlib.Algebra.Polynomial.Bivariate
+
+
+@[expose] public section
 
 /-! Bivariate local generators over nilpotent coefficient rings. A single
 nonzero coefficient on the vertical residue line controls the number of

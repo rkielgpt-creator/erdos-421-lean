@@ -1,6 +1,11 @@
-import Erdos421.DensityConclusion
-import Erdos421.CCDNReduction
-import Erdos421.JiaSourceReduction
+module
+
+public import Erdos421.DensityConclusion
+public import Erdos421.CCDNReduction
+public import Erdos421.JiaSourceReduction
+
+
+@[expose] public section
 
 namespace Erdos421
 

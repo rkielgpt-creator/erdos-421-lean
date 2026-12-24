@@ -1,0 +1,5 @@
+AXIOMS Erdos421.final_block_region_description: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_block_no_regions_interval: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_block_one_region_runs: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_block_one_region_pinned: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BlockRegions; 4 public theorems

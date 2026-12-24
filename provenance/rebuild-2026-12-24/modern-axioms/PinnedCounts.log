@@ -1,0 +1,11 @@
+AXIOMS Erdos421.finset_product_card: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.mem_boundedPrimeRegions: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.largePermanentRegions_budget: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.smallPinnedUnitCandidates_card: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.small_pinned_unit_mem: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.pinnedUnitCandidates_card: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.large_pinned_unit_budget: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.upper_interval_solutions_count: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.pinnedIntervalCandidates_card: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.large_pinned_interval_budget: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PinnedCounts; 10 public theorems

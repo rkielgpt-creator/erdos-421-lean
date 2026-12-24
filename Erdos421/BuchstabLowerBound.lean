@@ -1,4 +1,9 @@
-import Erdos421.BuchstabCertifiedValues
+module
+
+public import Erdos421.BuchstabCertifiedValues
+
+
+@[expose] public section
 
 /-! Jia Lemma 20(i). A certified value and integral inequalities give
 the lower bound on a full unit interval; the proved induction propagates it. -/

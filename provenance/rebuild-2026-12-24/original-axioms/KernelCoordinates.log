@@ -1,0 +1,8 @@
+AXIOMS Erdos421.matrixKernelCoordinates_apply: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.realMatrix_mul: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.realMatrix_one: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.realMatrix_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.realMatrix_add: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.realMatrix_transpose: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primitiveRealKernelBasis_apply: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: KernelCoordinates; 7 public theorems

@@ -1,4 +1,9 @@
-import Erdos421.PrimarySelections
+module
+
+public import Erdos421.PrimarySelections
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset
@@ -48,7 +53,7 @@ theorem primaryCount_mono (P : SweepParameters) (h3 : 3 ≤ P.start) : Monotone 
 theorem primaryCount_below_start (P : SweepParameters) (h3 : 3 ≤ P.start) {Y : ℕ}
     (hY : Y < P.start) : primaryCount P Y = 0 := by
   have hempty : primaryEventsThrough P Y = ∅ := by
-    apply eq_empty_iff_forall_not_mem.mpr
+    apply eq_empty_iff_forall_notMem.mpr
     intro u hu
     obtain ⟨G, hG, hloc⟩ := (mem_primaryEventsThrough P h3 Y u).mp hu
     have hstart : P.start ≤ associatedLocation P u G := by
@@ -81,7 +86,7 @@ theorem primaryCount_local_increment (P : SweepParameters) (h3 : 3 ≤ P.start)
   have h1 := card_image_le (s := Ioc Y Z) (f := fun t => t - P.start)
   have h2 := card_image_le (s := Ioc Y Z) (f := fun t => t + 1 - P.start)
   have hdiff : S.card = primaryCount P Z - primaryCount P Y :=
-    card_sdiff (primaryEventsThrough_mono P h3 hYZ)
+    card_sdiff_of_subset (primaryEventsThrough_mono P h3 hYZ)
   rw [hdiff] at hc
   simp only [Nat.card_Ioc] at h1 h2
   omega

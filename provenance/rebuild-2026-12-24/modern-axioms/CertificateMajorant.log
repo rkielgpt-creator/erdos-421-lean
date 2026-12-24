@@ -1,0 +1,9 @@
+AXIOMS Erdos421.manuscriptRunConstant_pos: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.manuscript_runCap_eq: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.certificateMajorant_power_saving: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.certificateMajorant_seed_power_saving: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.certificateMajorant_interior_mass_saving: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_short_selections_majorant: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primaryShellMajorant_power_saving: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_primary_shell_majorant: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: CertificateMajorant; 8 public theorems

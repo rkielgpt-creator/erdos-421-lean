@@ -1,0 +1,8 @@
+AXIOMS Erdos421.badPrimeWeight_split: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.badPrimeWeight_low: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.badPrimeWeight_high: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.badPrimeWeight_cutoff_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.exp_max_log_ratio: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.badPrimeWeight_exp_cutoff: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.badPrimeWeight_exp_bound: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BadPrimeWeight; 7 public theorems

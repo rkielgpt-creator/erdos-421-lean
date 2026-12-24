@@ -1,4 +1,9 @@
-import Erdos421.LongGapLimits
+module
+
+public import Erdos421.LongGapLimits
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology
@@ -9,7 +14,8 @@ theorem exceptional_exponent_antitone {γ θ : ℝ} (hγθ : γ ≤ θ) {n : ℕ
   obtain ⟨p, hp, hnp, hpn⟩ := hγ
   apply hθ
   refine ⟨p, hp, hnp, hpn.trans ?_⟩
-  exact add_le_add_left (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hn) hγθ) _
+  have hpow := Real.rpow_le_rpow_of_exponent_le (show (1 : ℝ) ≤ (n : ℝ) by exact_mod_cast hn) hγθ
+  linarith
 
 theorem exceptionalCount_exponent_antitone {γ θ : ℝ} (hγθ : γ ≤ θ) (N : ℕ) :
     exceptionalCount θ N ≤ exceptionalCount γ N := by
@@ -76,7 +82,10 @@ theorem prime_supply_lower_bound {θ : ℝ} (hθ : 0 ≤ θ) {N : ℕ} (hN : 16 
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hpowpos := Real.rpow_pos_of_pos hNpos θ
   have hpowone : (1 : ℝ) ≤ (N : ℝ) ^ θ := Real.one_le_rpow (by exact_mod_cast (show 1 ≤ N by omega)) hθ
-  have hceil : (⌈(N : ℝ) ^ θ⌉₊ : ℝ) ≤ 2 * (N : ℝ) ^ θ := Nat.ceil_le_two_mul (by linarith)
+  have hceil : (⌈(N : ℝ) ^ θ⌉₊ : ℝ) ≤ 2 * (N : ℝ) ^ θ := (by
+    have h : (⌈(N : ℝ)^θ⌉₊ : ℝ) ≤ (N : ℝ)^θ + 1 := by
+      exact (Nat.cast_le.mpr (Nat.ceil_le_floor_add_one _)).trans (by push_cast; linarith [Nat.floor_le hpowpos.le])
+    linarith)
   have hcover := prime_supply_cover hθ hsmall (Nat.le_ceil ((N : ℝ) ^ θ))
   have hlen : N ≤ 4 * (Ioc (N / 2) (3 * N / 4)).card + 4 := by
     simp only [Nat.card_Ioc]
@@ -90,7 +99,7 @@ theorem prime_supply_lower_bound {θ : ℝ} (hθ : 0 ≤ θ) {N : ℕ} (hN : 16 
   have hmass : (N : ℝ) / 16 ≤ (primesUpperHalf N).card * (N : ℝ) ^ θ := by nlinarith
   have hrpow : (N : ℝ) ^ (1 - θ) * (N : ℝ) ^ θ = N := by
     rw [← Real.rpow_add hNpos, sub_add_cancel, Real.rpow_one]
-  apply (mul_le_mul_right hpowpos).mp
+  apply (mul_le_mul_iff_right₀ hpowpos).mp
   nlinarith
 
 /-- Jia at any exponent strictly between zero and one gives enough prime supply
@@ -99,8 +108,10 @@ theorem eventually_prime_supply_of_jia {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ <
     (hJ : JiaBound θ) :
     ∀ᶠ N : ℕ in atTop, (N : ℝ) ^ (1 - θ) / 16 ≤ (primesUpperHalf N).card := by
   have hpower : Tendsto (fun N : ℕ => (N : ℝ) ^ (θ - 1)) atTop (𝓝 0) := by
-    simpa only [neg_sub] using
-      (tendsto_rpow_neg_atTop (show 0 < 1 - θ by linarith)).comp (tendsto_natCast_atTop_atTop (R := ℝ))
+    have h := (tendsto_rpow_neg_atTop (show 0 < 1 - θ by linarith)).comp (tendsto_natCast_atTop_atTop (R := ℝ))
+    convert h using 1
+    funext N
+    simp only [Function.comp_apply, neg_sub]
   have hsmall := hpower.eventually (eventually_lt_nhds (by norm_num : (0 : ℝ) < 1 / 4))
   have hE := (exceptional_density_zero_of_jia hJ).eventually
     (eventually_lt_nhds (by norm_num : (0 : ℝ) < 1 / 16))

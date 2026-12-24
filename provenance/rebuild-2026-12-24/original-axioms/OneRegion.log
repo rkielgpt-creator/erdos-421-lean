@@ -1,0 +1,6 @@
+AXIOMS Erdos421.logScale_nonneg: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.length_coefficient_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.localized_connector_floor: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.certificate_length_by_regions: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.localized_certificate_one_region: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: OneRegion; 5 public theorems

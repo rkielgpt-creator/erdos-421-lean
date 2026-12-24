@@ -1,5 +1,10 @@
-import Erdos421.JiaDyadicReduction
-import Erdos421.PrimeSupply
+module
+
+public import Erdos421.JiaDyadicReduction
+public import Erdos421.PrimeSupply
+
+
+@[expose] public section
 
 namespace Erdos421
 noncomputable section
@@ -32,9 +37,9 @@ theorem dyadicExceptions_subset_jiaOpen {γ θ : ℝ} (hγθ : γ ≤ θ) (N : �
   obtain ⟨p, hprime, hnp, hpn⟩ := hp
   apply he
   refine ⟨p, hprime, hnp, hpn.le.trans ?_⟩
-  apply add_le_add_left
-  exact Real.rpow_le_rpow_of_exponent_le
-    (by exact_mod_cast (show 1 ≤ n by have := (mem_Ioo.mp hbox).1; omega)) hγθ
+  have hx := Real.rpow_le_rpow_of_exponent_le
+    (show (1 : ℝ) ≤ (n : ℝ) by exact_mod_cast (show 1 ≤ n by have := (mem_Ioo.mp hbox).1; omega)) hγθ
+  linarith
 
 /-- Choose a permitted short-interval exponent below 1/16, weaken the source's
 logarithmic exponent to twelve, and preserve the exceptional-set direction. -/

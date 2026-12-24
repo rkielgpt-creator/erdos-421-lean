@@ -1,0 +1,5 @@
+AXIOMS Erdos421.weightedResidueCount_eq_sum: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.weightedResidueCount_le_point_count: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.weightedResidueCount_sharp_of_point_count: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.global_curve_determinant_of_point_count: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: WeightedResidueEstimate; 4 public theorems

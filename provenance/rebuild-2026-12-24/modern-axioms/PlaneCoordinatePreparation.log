@@ -1,0 +1,6 @@
+AXIOMS Erdos421.rayPolynomial_eq_shear_specialization: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.full_degree_shear: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.constant_leading_shear_of_full_direction: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exists_constant_leading_shear: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exists_constant_leading_shear_of_card: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlaneCoordinatePreparation; 5 public theorems

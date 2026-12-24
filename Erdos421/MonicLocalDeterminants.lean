@@ -1,6 +1,11 @@
-import Erdos421.HilbertWeights
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Algebra.Polynomial.Div
+module
+
+public import Erdos421.HilbertWeights
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.Algebra.Polynomial.Div
+
+
+@[expose] public section
 
 /-! Local determinant estimates by monic polynomial division. No smoothness
 hypothesis is imposed. The exponent uses the full vertical degree, not the
@@ -35,7 +40,7 @@ theorem monic_bivariate_remainder_eval (F G : Polynomial (Polynomial R))
     (hF : F.Monic) (x y : R) (hroot : F.evalEval x y = 0) :
     (G %ₘ F).evalEval x y = G.evalEval x y := by
   simpa only [eval₂_evalRingHom] using
-    (eval₂_modByMonic_eq_self_of_root (f := evalRingHom x) (p := G) hF
+    (eval₂_modByMonic_eq_self_of_root (f := evalRingHom x) (p := G)
       (by simpa only [eval₂_evalRingHom] using hroot))
 
 theorem monic_local_curve_determinant {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -62,7 +67,7 @@ theorem monic_local_curve_determinant {ι : Type*} [Fintype ι] [DecidableEq ι]
   let B : Matrix (Fin m × Fin D) ι R := fun uv j => (T j uv.1).coeff uv.2.val
   have hAB : A * B = (fun i j => (G j).evalEval (x i) (y i) : Matrix ι ι R) := by
     ext i j
-    rw [mul_apply, Fintype.sum_prod_type]
+    rw [Matrix.mul_apply, Fintype.sum_prod_type]
     rw [← monic_bivariate_remainder_eval F (G j) hF (x i) (y i) (hroot i)]
     rw [bivariate_rectangular_taylor_expansion (H j) a b (x i) (y i) m D (hH j) (hD j)]
     apply sum_congr rfl

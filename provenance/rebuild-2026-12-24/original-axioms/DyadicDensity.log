@@ -1,0 +1,8 @@
+AXIOMS Erdos421.dyadic_ratio_zero_of_shells: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ratio_zero_of_dyadic: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ratio_zero_of_dyadic_shells: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.countingFunction_mono: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.countingFunction_add_complement: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.densityOne_of_complement_zero: #[Quot.sound, propext, Classical.choice]
+AXIOMS Erdos421.densityOne_of_deleted_shells: #[Quot.sound, propext, Classical.choice]
+BATCH PASS: DyadicDensity; 7 public theorems

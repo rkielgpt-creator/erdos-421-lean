@@ -1,4 +1,9 @@
-import Erdos421.BuchstabSieve
+module
+
+public import Erdos421.BuchstabSieve
+
+
+@[expose] public section
 
 /-! Identification with the coprimality sieve, and the precise finite
 condition under which sieving leaves exactly the primes. -/

@@ -1,0 +1,9 @@
+AXIOMS Erdos421.ordinary_curve_budget_power_saving: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ordinary_curve_budget_density_power_saving: #[Quot.sound, propext, Classical.choice]
+AXIOMS Erdos421.pinned_curve_budget_power_saving: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.pinned_curve_budget_density_power_saving: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.curveDegreeBudget_mono: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.ordinaryCurveCandidates_power_saving: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_runCap_small: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.pinnedCurveCandidates_power_saving: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: CurveAsymptotics; 8 public theorems

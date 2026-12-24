@@ -1,7 +1,12 @@
-import Erdos421.Sweep
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Real.Archimedean
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Erdos421.Sweep
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset
@@ -68,7 +73,7 @@ theorem newly_deleted_primes_bound (P : SweepParameters) (hmono : Monotone P.con
     · simp only [not_nonempty_iff_eq_empty.mp hempty, card_empty, Nat.zero_le]
   · rw [if_neg hsel]
     have hempty : newlyDeletedPrimes P u N = ∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro p hp
       obtain ⟨_, _, hkept, hdel⟩ := mem_filter.mp hp
       apply hdel
@@ -99,7 +104,7 @@ theorem deleted_primes_primary_budget (P : SweepParameters) (hmono : Monotone P.
   induction U with
   | zero =>
     have hempty : deletedPrimesAt P 0 N = ∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro p hp
       obtain ⟨hpI, _, hdel⟩ := mem_filter.mp hp
       apply hdel

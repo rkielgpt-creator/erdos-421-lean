@@ -1,5 +1,10 @@
-import Erdos421.UniformLocalization
-import Erdos421.BlockSurplus
+module
+
+public import Erdos421.UniformLocalization
+public import Erdos421.BlockSurplus
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology

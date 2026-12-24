@@ -1,0 +1,4 @@
+AXIOMS Erdos421.log_199_over_100_lower: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.collision_scale_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.certificate_scale_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: ScaleBound; 3 public theorems

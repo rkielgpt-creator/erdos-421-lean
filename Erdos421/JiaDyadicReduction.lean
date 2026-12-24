@@ -1,5 +1,10 @@
-import Erdos421.JiaRate
-import Erdos421.LongGapLimits
+module
+
+public import Erdos421.JiaRate
+public import Erdos421.LongGapLimits
+
+
+@[expose] public section
 
 namespace Erdos421
 noncomputable section
@@ -91,7 +96,7 @@ theorem jiaBound_of_dyadic {θ : ℝ} (hJ : JiaDyadicBound θ) : JiaBound θ := 
   have hbound : ∀ N : ℕ, 2 ≤ N → (exceptionalCount θ N : ℝ) ≤ M * jiaRate N := by
     intro N
     induction N using Nat.strong_induction_on with
-    | h N ih =>
+    | ind N ih =>
       intro hN2
       by_cases hsmall : N < N₀
       · exact (Nat.cast_le.mpr (exceptionalCount_le θ N)).trans

@@ -1,0 +1,4 @@
+AXIOMS Erdos421.exceptionalCount_half_recurrence: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_dyadic_error_small: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.jiaBound_of_dyadic: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: JiaDyadicReduction; 3 public theorems

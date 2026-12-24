@@ -1,7 +1,13 @@
-import Erdos421.PrimaryBootstrap
-import Erdos421.DeletedMass
-import Erdos421.DyadicDensity
-import Erdos421.Paper
+module
+public import Mathlib.Algebra.Order.Floor.Semifield
+
+public import Erdos421.PrimaryBootstrap
+public import Erdos421.DeletedMass
+public import Erdos421.DyadicDensity
+public import Erdos421.Paper
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter Topology Finset
@@ -20,8 +26,7 @@ theorem scaled_mass_density_zero (f : ℕ → ℝ)
   have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
   dsimp only [Function.comp_def]
   push_cast
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- The connector mass allowed by the proved primary-count estimate is o(N). -/
 theorem connector_mass_density_zero :
@@ -39,11 +44,13 @@ theorem connector_mass_density_zero :
   have hne := (Real.rpow_pos_of_pos hn (1 / 10 : ℝ)).ne'
   push_cast
   rw [Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) hn.le]
-  field_simp
   calc
-    _ = (2 : ℝ) ^ (9 / 10 : ℝ) * (⌈lambdaReal (2 * (N : ℝ))⌉₊ : ℝ) *
-        ((N : ℝ) ^ (9 / 10 : ℝ) * (N : ℝ) ^ (1 / 10 : ℝ)) := by rw [hid]
-    _ = _ := by ring
+    (2 : ℝ) ^ (9 / 10 : ℝ) * ((⌈lambdaReal (2 * (N : ℝ))⌉₊ : ℝ) / (N : ℝ) ^ (1 / 10 : ℝ)) =
+        ((2 : ℝ) ^ (9 / 10 : ℝ) * (N : ℝ) ^ (9 / 10 : ℝ) * (⌈lambdaReal (2 * (N : ℝ))⌉₊ : ℝ)) /
+          ((N : ℝ) ^ (9 / 10 : ℝ) * (N : ℝ) ^ (1 / 10 : ℝ)) := by
+      have h90 := (Real.rpow_pos_of_pos hn (9 / 10 : ℝ)).ne'
+      field_simp [hne, h90] <;> ring
+    _ = _ := by rw [hid]
 
 /-- Conditional on the two analytic source estimates, all final deletion types
 have zero normalized shell mass. No geometric or counting assumptions remain. -/

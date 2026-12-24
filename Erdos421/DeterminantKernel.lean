@@ -1,5 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.Matrix.DotProduct
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+
+@[expose] public section
 
 /-! A rectangular integer matrix whose maximal minors vanish has a nonzero
 integer kernel vector. The proof expands a Gram determinant and uses positivity
@@ -18,7 +23,7 @@ theorem determinant_rectangular_product {R : Type*} [CommRing R]
   calc
     (A * B).det = ∑ f : ι → κ, ∑ σ : Perm ι,
         (↑(Perm.sign σ) : R) * ∏ i, A (σ i) (f i) * B (f i) i := by
-      simp only [det_apply', mul_apply, prod_univ_sum, mul_sum, Fintype.piFinset_univ]
+      simp only [det_apply', Matrix.mul_apply, prod_univ_sum, mul_sum, Fintype.piFinset_univ]
       rw [sum_comm]
     _ = ∑ f : ι → κ, (A.submatrix id f).det * ∏ i, B (f i) i := by
       simp only [det_apply', submatrix_apply, id_eq, sum_mul, prod_mul_distrib, mul_assoc]

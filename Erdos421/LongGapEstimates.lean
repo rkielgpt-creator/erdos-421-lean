@@ -1,6 +1,11 @@
-import Erdos421.LongGaps
-import Erdos421.Scales
-import Mathlib.NumberTheory.Bertrand
+module
+
+public import Erdos421.LongGaps
+public import Erdos421.Scales
+public import Mathlib.NumberTheory.Bertrand
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology

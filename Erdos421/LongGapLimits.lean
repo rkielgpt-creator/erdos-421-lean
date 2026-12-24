@@ -1,4 +1,9 @@
-import Erdos421.LongGapEstimates
+module
+
+public import Erdos421.LongGapEstimates
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology
@@ -20,7 +25,7 @@ theorem exceptional_density_zero_of_jia {θ : ℝ} (hJ : JiaBound θ) :
   have hlog : Tendsto (fun N : ℕ => Real.log (N : ℝ)) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   have hzero : Tendsto (fun N : ℕ => C * (Real.log N) ^ (-B)) atTop (𝓝 0) := by
-    simpa only [mul_zero] using
+    simpa only [mul_zero, Function.comp_apply] using
       ((tendsto_rpow_neg_atTop (show 0 < B by linarith)).comp hlog).const_mul C
   apply squeeze_zero' (Eventually.of_forall (fun N => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))) _ hzero
   filter_upwards [eventually_ge_atTop (max N₀ 1)] with N hN
@@ -42,8 +47,8 @@ theorem exceptional_scaled_density_zero_of_jia {θ : ℝ} (hJ : JiaBound θ)
     by_cases hN : N = 0
     · subst N; simp
     · have hN0 : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN
-      field_simp
-      ring
+      simp only [Function.comp_apply, Nat.cast_mul]
+      field_simp <;> ring
   · simp
 
 theorem eventually_large_rpow {θ : ℝ} (hθ : 0 < θ) :
@@ -75,7 +80,7 @@ theorem long_gap_count_power_saving {θ α : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ 
   have hz : Tendsto (fun N : ℕ => 24 * (N : ℝ) ^ (1 - θ - α)) atTop (𝓝 0) := by
     have h := (tendsto_rpow_neg_atTop (show 0 < θ + α - 1 by linarith)).comp
       (tendsto_natCast_atTop_atTop (R := ℝ))
-    simpa only [show -(θ + α - 1) = 1 - θ - α by ring, mul_zero] using h.const_mul 24
+    simpa only [show -(θ + α - 1) = 1 - θ - α by ring, mul_zero, Function.comp_apply] using h.const_mul 24
   apply squeeze_zero' (Eventually.of_forall (fun N => div_nonneg (Nat.cast_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _))) _ hz
   filter_upwards [eventually_ge_atTop 1, eventually_large_rpow hθ0] with N hN hlarge
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
@@ -86,13 +91,13 @@ theorem long_gap_count_power_saving {θ α : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ 
     by exact_mod_cast exceptionalCount_le θ (3 * N)
   have hb' : ((S N).card : ℝ) * (N : ℝ) ^ θ ≤ 24 * (N : ℝ) := by linarith
   apply (div_le_iff₀ (Real.rpow_pos_of_pos hNpos α)).mpr
-  apply (mul_le_mul_right (Real.rpow_pos_of_pos hNpos θ)).mp
+  apply (mul_le_mul_iff_right₀ (Real.rpow_pos_of_pos hNpos θ)).mp
   have hid : (24 * (N : ℝ) ^ (1 - θ - α) * (N : ℝ) ^ α) * (N : ℝ) ^ θ = 24 * N := by
     calc
       _ = 24 * ((N : ℝ) ^ (1 - θ - α) * (N : ℝ) ^ α * (N : ℝ) ^ θ) := by ring
       _ = 24 * N := by
         rw [← Real.rpow_add hNpos, ← Real.rpow_add hNpos,
           show 1 - θ - α + α + θ = 1 by ring, Real.rpow_one]
-  exact hb'.trans_eq hid.symm
+  simpa only [mul_comm ((N : ℝ) ^ θ)] using hb'.trans_eq hid.symm
 
 end Erdos421

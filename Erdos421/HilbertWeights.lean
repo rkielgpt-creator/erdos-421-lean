@@ -1,7 +1,12 @@
-import Erdos421.LocalDeterminants
-import Erdos421.PlaneHilbertFunction
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Erdos421.LocalDeterminants
+public import Erdos421.PlaneHilbertFunction
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+
+@[expose] public section
 
 /-! Degree-weight lower bounds with bounded multiplicity, and their use in
 local determinant divisibility. The standard plane monomials of an ideal

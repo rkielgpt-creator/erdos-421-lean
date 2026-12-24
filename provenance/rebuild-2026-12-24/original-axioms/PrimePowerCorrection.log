@@ -1,0 +1,6 @@
+AXIOMS Erdos421.primePowerCorrection_nonneg: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primePowerCorrection_le_rpow: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.summable_primePowerCorrection: #[Quot.sound, propext, Classical.choice]
+AXIOMS Erdos421.primePowerCorrectionConstant_nonneg: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.primePowerCorrection_sum_le: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PrimePowerCorrection; 5 public theorems

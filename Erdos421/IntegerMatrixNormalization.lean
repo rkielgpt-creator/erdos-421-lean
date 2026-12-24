@@ -1,12 +1,17 @@
-import Erdos421.IntegerColumnLattice
-import Erdos421.GramMatrixAlgebra
+module
+
+public import Erdos421.IntegerColumnLattice
+public import Erdos421.GramMatrixAlgebra
+
+
+@[expose] public section
 
 /-! An integer normalization A = H C with C admitting an integer right
 inverse and |det H| equal to the maximal-minor gcd. The kernel is preserved. -/
 
 namespace Erdos421
 noncomputable section
-open Matrix
+open Matrix Module
 open scoped Classical
 
 variable {ι κ τ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]

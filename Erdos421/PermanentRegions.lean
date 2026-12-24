@@ -1,5 +1,10 @@
-import Erdos421.Sweep
-import Mathlib.Data.Finset.Union
+module
+
+public import Erdos421.Sweep
+public import Mathlib.Data.Finset.Union
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset

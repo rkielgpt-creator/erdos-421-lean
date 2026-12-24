@@ -1,5 +1,10 @@
-import Erdos421.PlaneLocalCoordinates
-import Erdos421.LocalOrderDeterminants
+module
+
+public import Erdos421.PlaneLocalCoordinates
+public import Erdos421.LocalOrderDeterminants
+
+
+@[expose] public section
 
 /-! Local determinant divisibility with the actual multiplicity of the
 reduced plane equation at a residue point, for primes larger than its degree.
@@ -63,7 +68,7 @@ theorem exists_plane_residue_preparation
   let μ := planeResidueMultiplicity p F a
   have hμp : μ < p := (planeResidueMultiplicity_le_degree p F a).trans_lt hdegree
   have hcard : (planeOrder P : Cardinal) < Cardinal.mk (ZMod p) := by
-    simpa only [Cardinal.mk_fintype, ZMod.card, Nat.cast_lt] using hμp
+    simpa only [Cardinal.mk_fintype, ZMod.card, Nat.cast_lt, P, μ, planeResidueMultiplicity] using hμp
   obtain ⟨t₀, ht₀, htlow⟩ := exists_local_order_direction_of_card P hred hcard
   let t : ℤ := t₀.val
   have ht : (t : ZMod p) = t₀ := by

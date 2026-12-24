@@ -1,0 +1,5 @@
+AXIOMS Erdos421.short_primary_count_of_cover: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_short_primary_count_cover: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.primary_shell_count: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.certificateCandidates_card_budget: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: SelectionCounts; 4 public theorems

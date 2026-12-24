@@ -1,4 +1,9 @@
-import Erdos421.BlockRegions
+module
+
+public import Erdos421.BlockRegions
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset
@@ -103,7 +108,7 @@ theorem final_block_region_separation_budget (P : SweepParameters) (hP : LocalSc
         omega
       · have := hnQ.1
         omega
-    have hdis : T.toSet.PairwiseDisjoint I := by
+    have hdis : (↑T : Set PrimeRegion).PairwiseDisjoint I := by
       intro R hR Q hQ hne
       have hRS := (mem_erase.mp hR).2
       have hQS := (mem_erase.mp hQ).2

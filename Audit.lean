@@ -1,5 +1,10 @@
-import Erdos421
-import Lean.Util.CollectAxioms
+module
+
+public import Erdos421
+public import Lean.Util.CollectAxioms
+
+
+@[expose] public section
 
 open Lean Elab Command
 

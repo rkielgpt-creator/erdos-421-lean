@@ -1,0 +1,29 @@
+4613404b8d745c5bde12c208d0c41a0e5b79e500
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output":
+   {"proc":
+    {"stdout": "",
+     "stderr": "bwrap: Can't create file /root: Read-only file system\n"}},
+   "judgement": "failure"},
+  "kernel_reports":
+  {"Lean default": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names": ["Kielhorn421.main_of_cited_analytic_inputs"],
+   "solution_module": "Kielhorn421Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": null,
+   "challenge_module": "Kielhorn421Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "failure"}

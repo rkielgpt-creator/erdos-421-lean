@@ -1,5 +1,10 @@
-import Erdos421.BivariateDegreeBounds
-import Mathlib.RingTheory.Norm.Basic
+module
+
+public import Erdos421.BivariateDegreeBounds
+public import Mathlib.RingTheory.Norm.Basic
+
+
+@[expose] public section
 
 /-! A sharp degree bound for the norm of a polynomial on a monic plane curve.
 The determinant uses row/column degree offsets; these cancel for every
@@ -35,8 +40,10 @@ theorem polynomial_determinant_degree_offsets {ι : Type*} [Fintype ι] [Decidab
   rw [hsign, zero_add]
   omega
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.isDefEq.respectTransparency false in
 theorem adjoinRoot_leftMulMatrix_entry (F : Polynomial (Polynomial K)) (hF : F.Monic)
-    (G : Polynomial (Polynomial K)) (i j : Fin F.natDegree) :
+    (G : Polynomial (Polynomial K)) (i j : Fin (AdjoinRoot.powerBasis' hF).dim) :
     Algebra.leftMulMatrix (AdjoinRoot.powerBasis' hF).basis (AdjoinRoot.mk F G) i j =
       ((G * X ^ j.val) %ₘ F).coeff i.val := by
   rw [Algebra.leftMulMatrix_eq_repr_mul, (AdjoinRoot.powerBasis' hF).basis_eq_pow]
@@ -53,7 +60,7 @@ theorem bivariate_intersection_norm_degree_le (F : Polynomial (Polynomial K))
   have h := polynomial_determinant_degree_offsets
     (Algebra.leftMulMatrix (AdjoinRoot.powerBasis' hF).basis (AdjoinRoot.mk F G))
     Fin.val e (fun i j hij => ?_)
-  · simpa only [Fintype.card_fin] using h
+  · simpa only [Fintype.card_fin, AdjoinRoot.powerBasis'_dim] using h
   · rw [adjoinRoot_leftMulMatrix_entry] at hij ⊢
     have hshift : BivariateDegreeLE (G * X ^ j.val) (e + j.val) := by
       simpa using bivariateDegreeLE_mul_C_X_pow hG 1 j.val

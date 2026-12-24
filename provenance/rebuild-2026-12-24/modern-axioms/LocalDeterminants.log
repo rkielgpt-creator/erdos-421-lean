@@ -1,0 +1,6 @@
+AXIOMS Erdos421.determinant_weighted_generators: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.determinant_approximate_weighted_generators: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sum_distinct_naturals_lower_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.polynomial_evaluation_local_divisibility: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.polynomial_evaluation_local_divisibility_explicit: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: LocalDeterminants; 5 public theorems

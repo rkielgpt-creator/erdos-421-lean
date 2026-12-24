@@ -1,0 +1,11 @@
+AXIOMS Erdos421.mem_integerColumnLattice: #[propext, Quot.sound]
+AXIOMS Erdos421.integerColumnLattice_eq_span: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.matrix_col_mem_integerColumnLattice: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_matrix_factorization_of_column_lattice_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.maximalMinorGcd_eq_of_column_lattice_eq: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integerColumnLattice_basisMatrix: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.maximalMinorGcd_eq_basis_det: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integerColumnLattice_finrank_of_minor: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integerColumnBasisMatrix_det_index: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.maximalMinorGcd_eq_column_index: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: IntegerColumnLattice; 10 public theorems

@@ -1,6 +1,11 @@
-import Erdos421.IntegerImplicitFunction
-import Erdos421.LocalDeterminants
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Erdos421.IntegerImplicitFunction
+public import Erdos421.LocalDeterminants
+public import Mathlib.Algebra.Field.ZMod
+
+
+@[expose] public section
 
 /-! Local determinant divisibility for actual curve points when the vertical
 derivative is invertible modulo the prime. This discharges the generator

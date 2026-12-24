@@ -1,5 +1,10 @@
-import Erdos421.KernelMinkowski
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Erdos421.KernelMinkowski
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+
+@[expose] public section
 
 /-! The exact Bombieri–Vaaler small-vector statement follows from the
 cube-section lower bound. All arithmetic, lattice identification, and

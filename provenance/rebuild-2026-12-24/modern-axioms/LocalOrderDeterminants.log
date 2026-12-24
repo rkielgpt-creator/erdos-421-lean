@@ -1,0 +1,7 @@
+AXIOMS Erdos421.bivariate_aeval_pi_apply: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.nilpotent_vertical_order_determinant: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_vertical_order_determinant: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateShift_eval: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariateShift_vertical_coeff: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.local_curve_determinant_at_vertical_order: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: LocalOrderDeterminants; 6 public theorems

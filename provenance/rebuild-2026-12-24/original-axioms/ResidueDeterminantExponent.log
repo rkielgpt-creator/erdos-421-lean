@@ -1,0 +1,5 @@
+AXIOMS Erdos421.residueDeterminantExponent_admissible: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.residueDeterminantExponent_lower: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_determinant_residue_exponent: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.plane_determinant_residue_exponent_lower: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: ResidueDeterminantExponent; 4 public theorems

@@ -1,0 +1,4 @@
+AXIOMS Erdos421.polynomial_determinant_degree_offsets: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.adjoinRoot_leftMulMatrix_entry: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.bivariate_intersection_norm_degree_le: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: IntersectionNormDegree; 3 public theorems

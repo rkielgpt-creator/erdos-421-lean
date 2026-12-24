@@ -1,0 +1,7 @@
+AXIOMS Erdos421.integer_polynomial_eval_congruence: #[propext, Quot.sound]
+AXIOMS Erdos421.bivariate_eval_congruence: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.bivariate_substitution_eval: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_newton_error_step: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_implicit_polynomial_successor: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_implicit_polynomial: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: IntegerImplicitFunction; 6 public theorems

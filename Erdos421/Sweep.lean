@@ -1,5 +1,10 @@
-import Erdos421.Closure
-import Erdos421.Stability
+module
+
+public import Erdos421.Closure
+public import Erdos421.Stability
+
+
+@[expose] public section
 
 /-!
 The deletion algorithm, including both certificate types. The scales remain
@@ -57,10 +62,10 @@ noncomputable def sweepStates (P : SweepParameters) : ℕ → List PrimeRegion
   | 0 => []
   | u + 1 => sweepStep P (P.start + u) (sweepStates P u)
 
-def sweepKept (P : SweepParameters) (u : ℕ) : Set ℕ :=
+noncomputable def sweepKept (P : SweepParameters) (u : ℕ) : Set ℕ :=
   listKept P.start (sweepStates P u)
 
-def sweepFinal (P : SweepParameters) : Set ℕ := finalKept (sweepKept P)
+noncomputable def sweepFinal (P : SweepParameters) : Set ℕ := finalKept (sweepKept P)
 
 theorem sweepStep_antitone (P : SweepParameters) (t : ℕ) (S : List PrimeRegion) :
     listKept P.start (sweepStep P t S) ⊆ listKept P.start S := by
@@ -119,7 +124,7 @@ theorem sweepStates_invariants (P : SweepParameters) (u : ℕ) :
   | succ u ih =>
     exact ⟨sweepStep_closed P ih.1 ih.2.2,
       sweepStep_above_cutoff P ih.2.1,
-      by simpa only [Nat.add_assoc] using sweepStep_starts P ih.2.2⟩
+      by simpa only [sweepStates, Nat.add_assoc] using sweepStep_starts P ih.2.2⟩
 
 theorem sweepStates_endpoints_kept (P : SweepParameters) (u : ℕ) :
     EndpointsKept P.start {R | R ∈ sweepStates P u} :=

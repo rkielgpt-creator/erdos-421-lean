@@ -1,0 +1,9 @@
+AXIOMS Erdos421.interpolationPolynomial_coeff: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interpolationPolynomial_ne_zero: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interpolationPolynomial_eval: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interpolationPolynomial_degree_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.auxiliary_polynomial_of_vanishing_minors: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.monomial_eval_box_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.monomial_evaluation_determinant_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.auxiliary_polynomial_of_large_divisors: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: DeterminantInterpolation; 8 public theorems

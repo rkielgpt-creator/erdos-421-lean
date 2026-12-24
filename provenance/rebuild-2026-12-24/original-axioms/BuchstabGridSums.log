@@ -1,0 +1,4 @@
+AXIOMS Erdos421.buchstab_grid_sum_8: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_grid_sum_15: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.buchstab_grid_sum_32: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BuchstabGridSums; 3 public theorems

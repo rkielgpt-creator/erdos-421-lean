@@ -1,11 +1,16 @@
-import Erdos421.KernelCoordinates
+module
+
+public import Erdos421.KernelCoordinates
+
+
+@[expose] public section
 
 /-! Every integer basis of the kernel of a full-row-rank integer matrix
 extends to a real basis of the real kernel, with the same coordinates. -/
 
 namespace Erdos421
 noncomputable section
-open Matrix
+open Matrix Module
 open scoped Classical
 
 variable {ι κ τ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]

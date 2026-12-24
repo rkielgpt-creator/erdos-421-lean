@@ -1,142 +1,144 @@
-import Erdos421.Core
-import Erdos421.Cancellation
-import Erdos421.NoLine
-import Erdos421.BinarySurplus
-import Erdos421.Estimates
-import Erdos421.Stability
-import Erdos421.Statement
-import Erdos421.AnalyticObligations
-import Erdos421.Regions
-import Erdos421.Closure
-import Erdos421.Sweep
-import Erdos421.FinalCollisions
-import Erdos421.Enumeration
-import Erdos421.Scales
-import Erdos421.Paper
-import Erdos421.PermanentRegions
-import Erdos421.BlockRegions
-import Erdos421.BlockSurplus
-import Erdos421.PrimeAccounting
-import Erdos421.LongGaps
-import Erdos421.LongGapEstimates
-import Erdos421.LongGapLimits
-import Erdos421.GapFamilies
-import Erdos421.PrimarySelections
-import Erdos421.PrimaryLocations
-import Erdos421.BufferedPrimeAccounting
-import Erdos421.DyadicDensity
-import Erdos421.PrimeSupply
-import Erdos421.Localization
-import Erdos421.AffineFactors
-import Erdos421.ScaleEstimates
-import Erdos421.UniformLocalization
-import Erdos421.CertificateStructure
-import Erdos421.ScaleBound
-import Erdos421.RegionSeparation
-import Erdos421.OneRegion
-import Erdos421.PolynomialForms
-import Erdos421.CertificateShapes
-import Erdos421.ElementaryCounts
-import Erdos421.PinnedCounts
-import Erdos421.CurveCounts
-import Erdos421.SmallBlockCounts
-import Erdos421.CertificateCover
-import Erdos421.SelectionCounts
-import Erdos421.CurveAsymptotics
-import Erdos421.ElementaryAsymptotics
-import Erdos421.CertificateMajorant
-import Erdos421.DeletedMass
-import Erdos421.PrimaryBootstrap
-import Erdos421.DensityConclusion
-import Erdos421.PlaneDegree
-import Erdos421.PlaneNoLine
-import Erdos421.PlaneFactors
-import Erdos421.PlanePointCounts
-import Erdos421.CurveDegreeEndpoints
-import Erdos421.CCDNUniformDegree
-import Erdos421.CCDNReduction
-import Erdos421.JiaRate
-import Erdos421.JiaDyadicReduction
-import Erdos421.JiaSourceReduction
-import Erdos421.SourceConclusion
-import Erdos421.DeterminantBounds
-import Erdos421.DeterminantKernel
-import Erdos421.DeterminantInterpolation
-import Erdos421.LocalDeterminants
-import Erdos421.PlaneHilbertFunction
-import Erdos421.HilbertWeights
-import Erdos421.StandardMonomialAuxiliary
-import Erdos421.IntegerImplicitFunction
-import Erdos421.SmoothLocalDeterminants
-import Erdos421.MonicLocalDeterminants
-import Erdos421.PrimePowerLocalDeterminants
-import Erdos421.PlaneLocalDeterminants
-import Erdos421.PlaneResidueClasses
-import Erdos421.LocalAuxiliaryCover
-import Erdos421.BivariateDegreeBounds
-import Erdos421.IntersectionNormDegree
-import Erdos421.MonicCurveIntersection
-import Erdos421.PlanePolynomialEquivalence
-import Erdos421.PlaneShear
-import Erdos421.PlaneLeadingDirection
-import Erdos421.PlaneCoordinatePreparation
-import Erdos421.PlaneIntersectionBound
-import Erdos421.AuxiliaryCoverPointCount
-import Erdos421.PlaneDerivatives
-import Erdos421.PlaneSingularPoints
-import Erdos421.PrimeLogSums
-import Erdos421.PrimePowerCorrection
-import Erdos421.MertensFirst
-import Erdos421.PrimeTailEstimate
-import Erdos421.GlobalPrimeSum
-import Erdos421.GlobalDivisorBound
-import Erdos421.BadPrimeWeight
-import Erdos421.NilpotentPolynomialLifting
-import Erdos421.NilpotentBivariateGenerators
-import Erdos421.LocalOrderDeterminants
-import Erdos421.PlaneLocalOrder
-import Erdos421.PlaneLocalCoordinates
-import Erdos421.PlaneMultiplicityDeterminants
-import Erdos421.ResidueFamilyWeights
-import Erdos421.LocalResidueGenerators
-import Erdos421.ResidueFamilyDeterminants
-import Erdos421.ResidueMultiplicityCount
-import Erdos421.ResidueDeterminantExponent
-import Erdos421.GlobalCurveDeterminant
-import Erdos421.PlanePointMultiplicity
-import Erdos421.WeightedResidueEstimate
-import Erdos421.BuchstabConstruction
-import Erdos421.BuchstabSieve
-import Erdos421.BuchstabBounds
-import Erdos421.BuchstabCofactors
-import Erdos421.BuchstabPrimeSieve
-import Erdos421.BuchstabDifferential
-import Erdos421.BuchstabFirstNumerics
-import Erdos421.BuchstabUpperBound
-import Erdos421.BuchstabIntegralEstimates
-import Erdos421.BuchstabGridData0
-import Erdos421.BuchstabGridData1
-import Erdos421.BuchstabGridData2
-import Erdos421.BuchstabGridData3
-import Erdos421.BuchstabLogEndpoints
-import Erdos421.BuchstabGridSums
-import Erdos421.BuchstabCertifiedValues
-import Erdos421.BuchstabLowerBound
-import Erdos421.BuchstabSharpBounds
-import Erdos421.BuchstabUniqueness
-import Erdos421.GramMatrixAlgebra
-import Erdos421.LatticeGramCovolume
-import Erdos421.MaximalMinorGCD
-import Erdos421.ComplementaryGramDeterminants
-import Erdos421.IntegerColumnLattice
-import Erdos421.IntegerMatrixNormalization
-import Erdos421.IntegerKernelSplitting
-import Erdos421.IntegerKernelGram
-import Erdos421.IntegerKernelDeterminant
-import Erdos421.IntegerKernelRetraction
-import Erdos421.BombieriVaalerNullityOne
-import Erdos421.KernelCoordinates
-import Erdos421.RealKernelBasis
-import Erdos421.EuclideanKernelLattice
-import Erdos421.KernelMinkowski
-import Erdos421.BombieriVaalerReduction
+module
+
+public import Erdos421.Core
+public import Erdos421.Cancellation
+public import Erdos421.NoLine
+public import Erdos421.BinarySurplus
+public import Erdos421.Estimates
+public import Erdos421.Stability
+public import Erdos421.Statement
+public import Erdos421.AnalyticObligations
+public import Erdos421.Regions
+public import Erdos421.Closure
+public import Erdos421.Sweep
+public import Erdos421.FinalCollisions
+public import Erdos421.Enumeration
+public import Erdos421.Scales
+public import Erdos421.Paper
+public import Erdos421.PermanentRegions
+public import Erdos421.BlockRegions
+public import Erdos421.BlockSurplus
+public import Erdos421.PrimeAccounting
+public import Erdos421.LongGaps
+public import Erdos421.LongGapEstimates
+public import Erdos421.LongGapLimits
+public import Erdos421.GapFamilies
+public import Erdos421.PrimarySelections
+public import Erdos421.PrimaryLocations
+public import Erdos421.BufferedPrimeAccounting
+public import Erdos421.DyadicDensity
+public import Erdos421.PrimeSupply
+public import Erdos421.Localization
+public import Erdos421.AffineFactors
+public import Erdos421.ScaleEstimates
+public import Erdos421.UniformLocalization
+public import Erdos421.CertificateStructure
+public import Erdos421.ScaleBound
+public import Erdos421.RegionSeparation
+public import Erdos421.OneRegion
+public import Erdos421.PolynomialForms
+public import Erdos421.CertificateShapes
+public import Erdos421.ElementaryCounts
+public import Erdos421.PinnedCounts
+public import Erdos421.CurveCounts
+public import Erdos421.SmallBlockCounts
+public import Erdos421.CertificateCover
+public import Erdos421.SelectionCounts
+public import Erdos421.CurveAsymptotics
+public import Erdos421.ElementaryAsymptotics
+public import Erdos421.CertificateMajorant
+public import Erdos421.DeletedMass
+public import Erdos421.PrimaryBootstrap
+public import Erdos421.DensityConclusion
+public import Erdos421.PlaneDegree
+public import Erdos421.PlaneNoLine
+public import Erdos421.PlaneFactors
+public import Erdos421.PlanePointCounts
+public import Erdos421.CurveDegreeEndpoints
+public import Erdos421.CCDNUniformDegree
+public import Erdos421.CCDNReduction
+public import Erdos421.JiaRate
+public import Erdos421.JiaDyadicReduction
+public import Erdos421.JiaSourceReduction
+public import Erdos421.SourceConclusion
+public import Erdos421.DeterminantBounds
+public import Erdos421.DeterminantKernel
+public import Erdos421.DeterminantInterpolation
+public import Erdos421.LocalDeterminants
+public import Erdos421.PlaneHilbertFunction
+public import Erdos421.HilbertWeights
+public import Erdos421.StandardMonomialAuxiliary
+public import Erdos421.IntegerImplicitFunction
+public import Erdos421.SmoothLocalDeterminants
+public import Erdos421.MonicLocalDeterminants
+public import Erdos421.PrimePowerLocalDeterminants
+public import Erdos421.PlaneLocalDeterminants
+public import Erdos421.PlaneResidueClasses
+public import Erdos421.LocalAuxiliaryCover
+public import Erdos421.BivariateDegreeBounds
+public import Erdos421.IntersectionNormDegree
+public import Erdos421.MonicCurveIntersection
+public import Erdos421.PlanePolynomialEquivalence
+public import Erdos421.PlaneShear
+public import Erdos421.PlaneLeadingDirection
+public import Erdos421.PlaneCoordinatePreparation
+public import Erdos421.PlaneIntersectionBound
+public import Erdos421.AuxiliaryCoverPointCount
+public import Erdos421.PlaneDerivatives
+public import Erdos421.PlaneSingularPoints
+public import Erdos421.PrimeLogSums
+public import Erdos421.PrimePowerCorrection
+public import Erdos421.MertensFirst
+public import Erdos421.PrimeTailEstimate
+public import Erdos421.GlobalPrimeSum
+public import Erdos421.GlobalDivisorBound
+public import Erdos421.BadPrimeWeight
+public import Erdos421.NilpotentPolynomialLifting
+public import Erdos421.NilpotentBivariateGenerators
+public import Erdos421.LocalOrderDeterminants
+public import Erdos421.PlaneLocalOrder
+public import Erdos421.PlaneLocalCoordinates
+public import Erdos421.PlaneMultiplicityDeterminants
+public import Erdos421.ResidueFamilyWeights
+public import Erdos421.LocalResidueGenerators
+public import Erdos421.ResidueFamilyDeterminants
+public import Erdos421.ResidueMultiplicityCount
+public import Erdos421.ResidueDeterminantExponent
+public import Erdos421.GlobalCurveDeterminant
+public import Erdos421.PlanePointMultiplicity
+public import Erdos421.WeightedResidueEstimate
+public import Erdos421.BuchstabConstruction
+public import Erdos421.BuchstabSieve
+public import Erdos421.BuchstabBounds
+public import Erdos421.BuchstabCofactors
+public import Erdos421.BuchstabPrimeSieve
+public import Erdos421.BuchstabDifferential
+public import Erdos421.BuchstabFirstNumerics
+public import Erdos421.BuchstabUpperBound
+public import Erdos421.BuchstabIntegralEstimates
+public import Erdos421.BuchstabGridData0
+public import Erdos421.BuchstabGridData1
+public import Erdos421.BuchstabGridData2
+public import Erdos421.BuchstabGridData3
+public import Erdos421.BuchstabLogEndpoints
+public import Erdos421.BuchstabGridSums
+public import Erdos421.BuchstabCertifiedValues
+public import Erdos421.BuchstabLowerBound
+public import Erdos421.BuchstabSharpBounds
+public import Erdos421.BuchstabUniqueness
+public import Erdos421.GramMatrixAlgebra
+public import Erdos421.LatticeGramCovolume
+public import Erdos421.MaximalMinorGCD
+public import Erdos421.ComplementaryGramDeterminants
+public import Erdos421.IntegerColumnLattice
+public import Erdos421.IntegerMatrixNormalization
+public import Erdos421.IntegerKernelSplitting
+public import Erdos421.IntegerKernelGram
+public import Erdos421.IntegerKernelDeterminant
+public import Erdos421.IntegerKernelRetraction
+public import Erdos421.BombieriVaalerNullityOne
+public import Erdos421.KernelCoordinates
+public import Erdos421.RealKernelBasis
+public import Erdos421.EuclideanKernelLattice
+public import Erdos421.KernelMinkowski
+public import Erdos421.BombieriVaalerReduction

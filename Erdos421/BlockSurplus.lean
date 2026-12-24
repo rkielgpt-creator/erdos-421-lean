@@ -1,22 +1,28 @@
-import Erdos421.BlockRegions
-import Erdos421.BinarySurplus
+module
+public import Erdos421.PortCompat
+
+public import Erdos421.BlockRegions
+public import Erdos421.BinarySurplus
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset
 
 noncomputable def valuationError (B : Finset ℕ) : ℤ :=
-  (padicValNat 2 (product B) : ℤ) - B.card
+  (multiplicity 2 (product B) : ℤ) - B.card
 
 theorem valuationError_union {B C : Finset ℕ} (hd : Disjoint B C)
     (hB : ∀ n ∈ B, 0 < n) (hC : ∀ n ∈ C, 0 < n) :
     valuationError (B ∪ C) = valuationError B + valuationError C := by
   unfold valuationError product
-  rw [prod_union hd, padicValNat.mul (prod_pos hB).ne' (prod_pos hC).ne',
+  rw [prod_union hd, Nat.multiplicity_mul (prod_pos hB).ne' (prod_pos hC).ne',
     Nat.cast_add, card_union_of_disjoint hd, Nat.cast_add]
   ring
 
 theorem valuationError_biUnion {ι : Type*} (S : Finset ι) (F : ι → Finset ℕ)
-    (hd : S.toSet.PairwiseDisjoint F) (hpos : ∀ i ∈ S, ∀ n ∈ F i, 0 < n) :
+    (hd : (↑S : Set ι).PairwiseDisjoint F) (hpos : ∀ i ∈ S, ∀ n ∈ F i, 0 < n) :
     valuationError (S.biUnion F) = ∑ i ∈ S, valuationError (F i) := by
   classical
   unfold valuationError product
@@ -50,7 +56,7 @@ theorem final_block_hole_union (P : SweepParameters) (hP : LocalScales P)
     ∃ S : Finset PrimeRegion,
       (∀ R, R ∈ S ↔ PermanentRegion P R ∧ Crosses B R) ∧
       (∀ R ∈ S, R.left ∈ B ∧ R.right ∈ B) ∧
-      S.toSet.PairwiseDisjoint (fun R => Ioo R.left R.right) ∧
+      (↑S : Set PrimeRegion).PairwiseDisjoint (fun R => Ioo R.left R.right) ∧
       Disjoint B (S.biUnion (fun R => Ioo R.left R.right)) ∧
       B ∪ S.biUnion (fun R => Ioo R.left R.right) = Icc (B.min' hB.1) (B.max' hB.1) := by
   classical

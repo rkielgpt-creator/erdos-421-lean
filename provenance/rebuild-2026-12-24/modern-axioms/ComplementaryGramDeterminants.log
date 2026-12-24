@@ -1,0 +1,5 @@
+AXIOMS Erdos421.mixedInverseRows_mul: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.mixedInverseRows_mul_transpose: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.complementary_inverse_gram_identity: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_complementary_gram_identity: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: ComplementaryGramDeterminants; 4 public theorems

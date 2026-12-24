@@ -1,0 +1,7 @@
+AXIOMS Erdos421.exceptionalCount_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.exceptional_density_zero_of_jia: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.exceptional_scaled_density_zero_of_jia: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_large_rpow: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.long_gap_mass_density_zero_of_jia: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.long_gap_count_power_saving: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: LongGapLimits; 6 public theorems

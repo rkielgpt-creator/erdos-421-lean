@@ -1,0 +1,3 @@
+AXIOMS Erdos421.eventually_manuscript_no_block_collision: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.main_of_manuscript_density: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: Paper; 2 public theorems

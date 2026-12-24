@@ -1,0 +1,4 @@
+AXIOMS Erdos421.orthonormal_coordinates_gram: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.lattice_covolume_eq_sqrt_gram: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.lattice_gram_determinant_pos: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: LatticeGramCovolume; 3 public theorems

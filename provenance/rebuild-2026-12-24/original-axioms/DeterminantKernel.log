@@ -1,0 +1,4 @@
+AXIOMS Erdos421.determinant_rectangular_product: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.gram_determinant_zero_of_minors: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.integer_kernel_of_vanishing_minors: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: DeterminantKernel; 3 public theorems

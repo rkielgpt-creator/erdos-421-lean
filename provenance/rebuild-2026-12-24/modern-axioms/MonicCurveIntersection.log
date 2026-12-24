@@ -1,0 +1,6 @@
+AXIOMS Erdos421.adjoinRootPlaneEval_mk: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.intersectionPointHom_apply: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.bivariate_intersection_card_le_norm: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.monic_bivariate_intersection_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.constant_leading_bivariate_intersection_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: MonicCurveIntersection; 5 public theorems

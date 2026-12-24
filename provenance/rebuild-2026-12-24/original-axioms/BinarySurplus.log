@@ -1,0 +1,9 @@
+AXIOMS Erdos421.binaryDigitSum_le_log: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.binaryDigitSum_le_log_of_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.legendre_two: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.interval_factorial: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interval_product_pos: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.interval_valuation_two: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.valuation_two_prod: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.binary_surplus_identity: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: BinarySurplus; 8 public theorems

@@ -1,0 +1,5 @@
+AXIOMS Erdos421.eventually_interval_log_budget: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_deleted_primes_under_seed: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_uniform_localization_inequality: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.eventually_localization_under_seed: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: UniformLocalization; 4 public theorems

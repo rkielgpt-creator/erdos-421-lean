@@ -1,0 +1,9 @@
+AXIOMS Erdos421.planeTranslation_pderiv: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.plane_pderiv_constant: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planeTranslation_linear_coeff: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planePointMultiplicity_le_degree: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planePointMultiplicity_off_curve: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.planePointMultiplicity_nonsingular: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.sum_planePointMultiplicity_le: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.prime_field_weighted_point_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PlanePointMultiplicity; 8 public theorems

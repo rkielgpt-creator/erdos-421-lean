@@ -1,0 +1,8 @@
+AXIOMS Erdos421.scaled_mass_density_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.connector_mass_density_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.finalDeletedShell_density_zero: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.finalDeletedShell_counting_difference: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.densityOne_of_finalDeletedShell: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.manuscriptDensity_of_analytic_inputs: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.main_of_analytic_inputs: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: DensityConclusion; 7 public theorems

@@ -1,5 +1,10 @@
-import Erdos421.PrimePowerCorrection
-import Mathlib.Data.Nat.Prime.Factorial
+module
+
+public import Erdos421.PrimePowerCorrection
+public import Mathlib.Data.Nat.Prime.Factorial
+
+
+@[expose] public section
 
 /-! An elementary proof of Mertens' first theorem at integer endpoints.
 No prime number theorem, zeta estimate, Jia theorem, or CCDN bound is assumed. -/
@@ -17,7 +22,7 @@ theorem primeFactors_factorial (N : ℕ) : N.factorial.primeFactors = primesUpTo
 
 theorem log_factorial_eq_prime_sum (N : ℕ) :
     Real.log (N.factorial : ℝ) =
-      ∑ p ∈ primesUpTo N, (padicValNat p N.factorial : ℝ) * Real.log p := by
+      ∑ p ∈ primesUpTo N, (multiplicity p N.factorial : ℝ) * Real.log p := by
   rw [Real.log_nat_eq_sum_factorization, Finsupp.sum, Nat.support_factorization,
     primeFactors_factorial]
   apply sum_congr rfl
@@ -25,12 +30,12 @@ theorem log_factorial_eq_prime_sum (N : ℕ) :
   rw [Nat.factorization_def _ (mem_primesUpTo.mp hp).1]
 
 theorem factorial_valuation_real_lower (N p : ℕ) (hp : p.Prime) :
-    (N : ℝ) / p - 1 ≤ (padicValNat p N.factorial : ℝ) := by
+    (N : ℝ) / p - 1 ≤ (multiplicity p N.factorial : ℝ) := by
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
   have hdiv : (p : ℝ) * (N / p : ℕ) + (N % p : ℕ) = (N : ℝ) := by
     exact_mod_cast Nat.div_add_mod N p
   have hmod : ((N % p : ℕ) : ℝ) < p := by exact_mod_cast Nat.mod_lt N hp.pos
-  have hval : ((N / p : ℕ) : ℝ) ≤ (padicValNat p N.factorial : ℝ) :=
+  have hval : ((N / p : ℕ) : ℝ) ≤ (multiplicity p N.factorial : ℝ) :=
     Nat.cast_le.mpr (factorial_valuation_lower N p hp)
   rw [sub_le_iff_le_add, div_le_iff₀ hp0]
   nlinarith
@@ -39,7 +44,7 @@ theorem primeReciprocalLogSum_upper (N : ℕ) (hN : 1 ≤ N) :
     primeReciprocalLogSum N ≤ Real.log N + 2 := by
   have hlocal (p : ℕ) (hp : p ∈ primesUpTo N) :
       (N : ℝ) * (Real.log p / p) - Real.log p ≤
-        (padicValNat p N.factorial : ℝ) * Real.log p := by
+        (multiplicity p N.factorial : ℝ) * Real.log p := by
     have hlog : 0 ≤ Real.log (p : ℝ) :=
       Real.log_nonneg (by exact_mod_cast (mem_primesUpTo.mp hp).1.one_lt.le)
     have h := mul_le_mul_of_nonneg_right
@@ -56,7 +61,7 @@ theorem primeReciprocalLogSum_upper (N : ℕ) (hN : 1 ≤ N) :
 theorem primeReciprocalLogSum_lower (N : ℕ) (hN : 1 ≤ N) :
     Real.log N - 1 - primePowerCorrectionConstant ≤ primeReciprocalLogSum N := by
   have hlocal (p : ℕ) (hp : p ∈ primesUpTo N) :
-      (padicValNat p N.factorial : ℝ) * Real.log p ≤
+      (multiplicity p N.factorial : ℝ) * Real.log p ≤
         (N : ℝ) * (Real.log p / p) + N * primePowerCorrection p := by
     have hp1 : (1 : ℝ) < p := by exact_mod_cast (mem_primesUpTo.mp hp).1.one_lt
     have hlog : 0 ≤ Real.log (p : ℝ) := Real.log_nonneg hp1.le

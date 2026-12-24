@@ -1,6 +1,11 @@
-import Erdos421.Enumeration
-import Erdos421.Scales
-import Erdos421.AnalyticObligations
+module
+
+public import Erdos421.Enumeration
+public import Erdos421.Scales
+public import Erdos421.AnalyticObligations
+
+
+@[expose] public section
 
 namespace Erdos421
 open Filter

@@ -1,5 +1,10 @@
-import Erdos421.PlaneCoordinatePreparation
-import Mathlib.Algebra.MvPolynomial.PDeriv
+module
+
+public import Erdos421.PlaneCoordinatePreparation
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+
+
+@[expose] public section
 
 /-! Degree and nonvanishing facts for plane partial derivatives. -/
 
@@ -11,7 +16,7 @@ variable {K : Type*} [Field K]
 
 theorem plane_pderiv_totalDegree_le (F : MvPolynomial (Fin 2) K) (i : Fin 2) :
     (pderiv i F).totalDegree ≤ F.totalDegree - 1 := by
-  have hsum : pderiv i F = ∑ s ∈ F.support, pderiv i (monomial s (coeff s F)) := by
+  have hsum : pderiv i F = ∑ s ∈ F.support, pderiv i (monomial s (F.coeff s)) := by
     conv_lhs => rw [as_sum F]
     simp only [map_sum]
   rw [hsum]
@@ -29,9 +34,9 @@ theorem plane_pderiv_totalDegree_le (F : MvPolynomial (Fin 2) K) (i : Fin 2) :
 
 theorem plane_coeff_X_mul_pderiv (F : MvPolynomial (Fin 2) K)
     (i : Fin 2) (s : Fin 2 →₀ ℕ) :
-    coeff s (X i * pderiv i F) = (s i : K) * coeff s F := by
+    (X i * pderiv i F).coeff s = (s i : K) * F.coeff s := by
   have hsum : X i * pderiv i F =
-      ∑ q ∈ F.support, q i • monomial q (coeff q F) := by
+      ∑ q ∈ F.support, q i • monomial q (F.coeff q) := by
     conv_lhs => rw [as_sum F]
     simp only [map_sum, mul_sum, X_mul_pderiv_monomial]
   rw [hsum, coeff_sum]
@@ -40,14 +45,14 @@ theorem plane_coeff_X_mul_pderiv (F : MvPolynomial (Fin 2) K)
   · rw [sum_eq_single s]
     · simp
     · intro q _ hq
-      simp [coeff_monomial, hq]
+      simp [coeff_monomial, Ne.symm hq]
     · exact fun h => (h hs).elim
-  · have hz : coeff s F = 0 := not_mem_support_iff.mp hs
+  · have hz : F.coeff s = 0 := notMem_support_iff.mp hs
     rw [hz, mul_zero]
     apply sum_eq_zero
     intro q hq
     have hqs : q ≠ s := by intro h; exact hs (h ▸ hq)
-    simp [coeff_monomial, hqs]
+    simp [coeff_monomial, Ne.symm hqs]
 
 theorem exists_nonzero_plane_pderiv (F : MvPolynomial (Fin 2) K) (hF : F ≠ 0)
     (hdegree : (F.totalDegree : K) ≠ 0) :
@@ -58,11 +63,12 @@ theorem exists_nonzero_plane_pderiv (F : MvPolynomial (Fin 2) K) (hF : F ≠ 0)
     simpa only [totalDegree, plane_exponent_sum] using hD.symm
   by_contra h
   push_neg at h
-  have hcoeff : coeff s F ≠ 0 := mem_support_iff.mp hs
+  have hcoeff : F.coeff s ≠ 0 := mem_support_iff.mp hs
   have hi (i : Fin 2) : (s i : K) = 0 := by
     have hc := plane_coeff_X_mul_pderiv F i s
-    rw [h i, mul_zero, coeff_zero] at hc
-    exact (mul_eq_zero.mp hc.symm).resolve_right hcoeff
+    rw [h i, mul_zero] at hc
+    simp at hc
+    exact hc.resolve_right hcoeff
   apply hdegree
   rw [← hD', Nat.cast_add, hi 0, hi 1, add_zero]
 

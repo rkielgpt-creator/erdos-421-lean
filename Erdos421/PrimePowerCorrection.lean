@@ -1,5 +1,10 @@
-import Erdos421.PrimeLogSums
-import Mathlib.Analysis.PSeries
+module
+
+public import Erdos421.PrimeLogSums
+public import Mathlib.Analysis.PSeries
+
+
+@[expose] public section
 
 /-! The total correction from higher prime powers in the elementary proof of
 Mertens' first theorem is uniformly bounded by a convergent positive series. -/
@@ -30,12 +35,11 @@ theorem primePowerCorrection_le_rpow (n : ℕ) (hn : 2 ≤ n) :
   have hmul := mul_le_mul_of_nonneg_left hden
     (Real.rpow_nonneg hx0.le (-3 / 2 : ℝ))
   apply (div_le_iff₀ (mul_pos hx0 (by linarith : (0 : ℝ) < n - 1))).mpr
-  dsimp [primePowerCorrection]
   nlinarith
 
 theorem summable_primePowerCorrection : Summable primePowerCorrection := by
   apply Summable.of_norm_bounded_eventually_nat
-    (fun n : ℕ => 4 * (n : ℝ) ^ (-3 / 2 : ℝ))
+    (g := fun n : ℕ => 4 * (n : ℝ) ^ (-3 / 2 : ℝ))
     ((Real.summable_nat_rpow.mpr (by norm_num : (-3 / 2 : ℝ) < -1)).mul_left 4)
   filter_upwards [eventually_ge_atTop 2] with n hn
   rw [Real.norm_eq_abs, abs_of_nonneg (primePowerCorrection_nonneg n)]

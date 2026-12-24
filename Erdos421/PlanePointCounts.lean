@@ -1,6 +1,11 @@
-import Erdos421.PlaneFactors
-import Erdos421.AnalyticObligations
-import Mathlib.Data.Finset.Union
+module
+
+public import Erdos421.PlaneFactors
+public import Erdos421.AnalyticObligations
+public import Mathlib.Data.Finset.Union
+
+
+@[expose] public section
 
 namespace Erdos421
 noncomputable section
@@ -36,10 +41,12 @@ theorem planeNatPoints_card_le_int (P : MvPolynomial (Fin 2) ℚ) (N : ℕ) :
     obtain ⟨hy0, hyN⟩ := mem_Icc.mp hy
     apply mem_filter.mpr
     refine ⟨mem_product.mpr ⟨mem_Icc.mpr ⟨?_, ?_⟩, mem_Icc.mpr ⟨?_, ?_⟩⟩, ?_⟩
-    · omega
+    · change -(N : ℤ) ≤ (xy.1 : ℤ)
+      omega
     · change (xy.1 : ℤ) ≤ (N : ℤ)
       exact_mod_cast hxN
-    · omega
+    · change -(N : ℤ) ≤ (xy.2 : ℤ)
+      omega
     · change (xy.2 : ℤ) ≤ (N : ℤ)
       exact_mod_cast hyN
     · simpa using hz

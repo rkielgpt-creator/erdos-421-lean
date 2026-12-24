@@ -1,0 +1,4 @@
+AXIOMS Erdos421.eventually_seed_buffer_below_scale: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_primaryCount_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_manuscript_primary_bound: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PrimaryBootstrap; 3 public theorems

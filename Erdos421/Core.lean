@@ -1,8 +1,13 @@
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Tactic.Linarith
+
+
+@[expose] public section
 
 /-!
 Elementary product lemmas for Ryan Kielhorn's manuscript on Erdős problem 421.
@@ -25,7 +30,7 @@ theorem product_pos {s : Finset ℕ} (h : ∀ n ∈ s, 0 < n) : 0 < product s :=
 
 theorem product_gt_one {s : Finset ℕ} (hs : s.Nonempty)
     (h : ∀ n ∈ s, 2 ≤ n) : 1 < product s := by
-  have := Finset.prod_lt_prod_of_nonempty
+  have := Finset.prod_lt_prod_of_nonempty₀
     (f := fun _ : ℕ => (1 : ℕ)) (g := fun n => n)
     (fun _ _ => Nat.zero_lt_one)
     (fun n hn => by change 1 < n; have := h n hn; omega) hs
@@ -34,14 +39,14 @@ theorem product_gt_one {s : Finset ℕ} (hs : s.Nonempty)
 theorem product_le_pow {s : Finset ℕ} {x : ℕ} (h : ∀ n ∈ s, n ≤ x) :
     product s ≤ x ^ s.card := by
   calc
-    product s ≤ ∏ _n ∈ s, x := Finset.prod_le_prod (fun _ _ => Nat.zero_le _) h
+    product s ≤ ∏ _n ∈ s, x := Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) h
     _ = x ^ s.card := by simp
 
 theorem pow_le_product {s : Finset ℕ} {x : ℕ} (h : ∀ n ∈ s, x ≤ n) :
     x ^ s.card ≤ product s := by
   calc
     x ^ s.card = ∏ _n ∈ s, x := by simp
-    _ ≤ product s := Finset.prod_le_prod (fun _ _ => Nat.zero_le _) h
+    _ ≤ product s := Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) h
 
 /-- Manuscript: surplus sign. The lower block has more factors. -/
 theorem surplus_sign {s t : Finset ℕ} (hs : s.Nonempty) (ht : t.Nonempty)

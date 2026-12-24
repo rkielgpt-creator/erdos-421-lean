@@ -1,0 +1,7 @@
+AXIOMS Erdos421.nilpotent_principal_ideal: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.nilpotent_pair_ideal: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.aeval_mem_ideal_of_constant: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.aeval_unit_of_nilpotent: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.nilpotent_adjoin_expansion: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.nilpotent_bivariate_expansion: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: NilpotentBivariateGenerators; 6 public theorems

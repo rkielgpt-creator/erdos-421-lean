@@ -1,6 +1,11 @@
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Prime.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Prime.Basic
+
+
+@[expose] public section
 
 /-!
 Intermediate analytic propositions. JiaSourceReduction and CCDNReduction

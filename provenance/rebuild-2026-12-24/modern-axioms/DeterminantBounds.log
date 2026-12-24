@@ -1,0 +1,7 @@
+AXIOMS Erdos421.determinant_column_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.determinant_column_divisibility: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.determinant_congruence: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.integer_zero_of_large_divisor: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.determinant_zero_of_large_divisor: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.determinant_zero_of_coprime_divisors: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: DeterminantBounds; 6 public theorems

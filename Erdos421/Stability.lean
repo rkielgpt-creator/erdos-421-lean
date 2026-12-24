@@ -1,6 +1,11 @@
-import Mathlib.Data.Set.Lattice
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+
+@[expose] public section
 
 namespace Erdos421
 

@@ -1,0 +1,7 @@
+AXIOMS Erdos421.valuationError_union: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.valuationError_biUnion: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.valuationError_interval: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_block_hole_union: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_block_valuation_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.final_collision_binary_surplus: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BlockSurplus; 6 public theorems

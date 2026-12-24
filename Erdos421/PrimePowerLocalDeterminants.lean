@@ -1,6 +1,11 @@
-import Erdos421.MonicLocalDeterminants
-import Erdos421.SmoothLocalDeterminants
-import Mathlib.RingTheory.Nilpotent.Basic
+module
+
+public import Erdos421.MonicLocalDeterminants
+public import Erdos421.SmoothLocalDeterminants
+public import Mathlib.RingTheory.Nilpotent.Basic
+
+
+@[expose] public section
 
 /-! Integer local determinant estimates with a prime-to-`p` constant leading
 coefficient. The reduction modulo `p^E` permits monic division without assuming
@@ -50,8 +55,14 @@ theorem local_curve_determinant_at_unit_leading_residue {ι : Type*}
   have hdiv := unit_leading_local_curve_determinant (F.map g) hmonic
     (by simpa only [hdegree] using hdeg) (fun j => (G j).map g)
     (f p) (f a) (f b) (fun i => f (x i)) (fun i => f (y i))
-    (fun i => by simpa only [map_sub] using f.map_dvd (hx i))
-    (fun i => by simpa only [map_sub] using f.map_dvd (hy i))
+    (fun i => by
+      have h := f.map_dvd (hx i)
+      change f (p : ℤ) ∣ f (x i - a) at h
+      simpa only [map_sub] using h)
+    (fun i => by
+      have h := f.map_dvd (hy i)
+      change f (p : ℤ) ∣ f (y i - b) at h
+      simpa only [map_sub] using h)
     (fun i => by rw [map_mapRingHom_evalEval, hroot i, map_zero]) E
     (by simpa only [hdegree] using hE)
   have hpzero : (f p) ^ E = 0 := by
@@ -59,10 +70,14 @@ theorem local_curve_determinant_at_unit_leading_residue {ι : Type*}
   rw [hpzero, zero_dvd_iff] at hdiv
   rw [← Nat.cast_pow]
   apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ (p ^ E)).mp
-  rw [Int.cast_det]
+  change f (Matrix.det (fun i j => (G j).evalEval (x i) (y i))) = 0
+  let M : Matrix ι ι ℤ := fun i j => (G j).evalEval (x i) (y i)
+  change f M.det = 0
+  rw [f.map_det M]
   convert hdiv using 1
   congr 1
   ext i j
+  change f ((G j).evalEval (x i) (y i)) = ((G j).map g).evalEval (f (x i)) (f (y i))
   exact (map_mapRingHom_evalEval f (G j) (x i) (y i)).symm
 
 end

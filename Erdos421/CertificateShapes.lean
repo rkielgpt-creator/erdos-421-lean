@@ -1,5 +1,10 @@
-import Erdos421.OneRegion
-import Erdos421.PolynomialForms
+module
+
+public import Erdos421.OneRegion
+public import Erdos421.PolynomialForms
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset Filter Topology

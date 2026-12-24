@@ -1,6 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Data.ZMod.Basic
+
+
+@[expose] public section
 
 /-! Elementary archimedean and divisibility steps of the determinant method.
 These lemmas do not assume or establish the CCDN point-counting bound. -/
@@ -27,7 +33,7 @@ theorem determinant_column_bound {R S : Type*} [CommRing R] [Nontrivial R]
     _ ≤ ∑ _σ : Perm ι, ∏ i, w i := by
       apply sum_le_sum
       intro σ _
-      exact prod_le_prod (fun _ _ => abv.nonneg _) (fun _ _ => hw _ _)
+      exact prod_le_prod₀ (fun _ _ => abv.nonneg _) (fun _ _ => hw _ _)
     _ = Nat.factorial (Fintype.card ι) • ∏ j, w j := by
       rw [sum_const, card_univ, Fintype.card_perm]
 
@@ -67,7 +73,7 @@ theorem determinant_zero_of_large_divisor (A : Matrix ι ι ℤ)
     (hlarge : (Nat.factorial (Fintype.card ι) : ℤ) * (∏ j, w j) < |D|) :
     A.det = 0 := by
   apply integer_zero_of_large_divisor hdiv _ hlarge
-  simpa only [nsmul_eq_mul] using
+  simpa only [nsmul_eq_mul, AbsoluteValue.abs_apply] using
     determinant_column_bound A AbsoluteValue.abs w hw
 
 theorem determinant_zero_of_coprime_divisors {κ : Type*}

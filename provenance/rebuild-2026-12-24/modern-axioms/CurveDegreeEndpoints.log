@@ -1,0 +1,2 @@
+AXIOMS Erdos421.degree_term_le_endpoints: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: CurveDegreeEndpoints; 1 public theorems

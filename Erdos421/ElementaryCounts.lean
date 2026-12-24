@@ -1,6 +1,11 @@
-import Erdos421.PolynomialForms
-import Erdos421.Localization
-import Mathlib.Data.Nat.Sqrt
+module
+
+public import Erdos421.PolynomialForms
+public import Erdos421.Localization
+public import Mathlib.Data.Nat.Sqrt
+
+
+@[expose] public section
 
 namespace Erdos421
 open Finset
@@ -40,6 +45,7 @@ theorem ordinaryUnitValues_card (N : ℕ) :
   have hcard : S.card = Nat.sqrt N * Nat.log 2 N := by
     dsimp only [S]
     have h := Finset.card_product (Icc 1 (Nat.sqrt N)) (Icc 1 (Nat.log 2 N))
+    change ((Icc 1 (Nat.sqrt N)) ×ˢ (Icc 1 (Nat.log 2 N))).card = _
     simpa only [Nat.card_Icc, Nat.add_sub_cancel] using h
   exact (card_le_card hsub).trans (card_image_le.trans hcard.le)
 

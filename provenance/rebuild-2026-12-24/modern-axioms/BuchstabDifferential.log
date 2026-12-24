@@ -1,0 +1,6 @@
+AXIOMS Erdos421.buchstab_two_three: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_hasDerivAt: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_delay_derivative: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_deriv_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.buchstab_deriv_le_quarter: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: BuchstabDifferential; 5 public theorems

@@ -1,0 +1,7 @@
+AXIOMS Erdos421.exceptional_exponent_antitone: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.exceptionalCount_exponent_antitone: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.jiaBound_mono: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.prime_supply_cover: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.prime_supply_lower_bound: #[propext, Classical.choice, Quot.sound]
+AXIOMS Erdos421.eventually_prime_supply_of_jia: #[propext, Classical.choice, Quot.sound]
+BATCH PASS: PrimeSupply; 6 public theorems

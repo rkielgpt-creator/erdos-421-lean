@@ -1,0 +1,6 @@
+AXIOMS Erdos421.newly_deleted_stage_bound: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.newConnectorPoints_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.shortGapPoints_card: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.finalDeletedShell_cover: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.finalDeletedShell_card: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: DeletedMass; 5 public theorems

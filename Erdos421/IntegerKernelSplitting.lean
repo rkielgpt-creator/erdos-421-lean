@@ -1,6 +1,11 @@
-import Erdos421.IntegerMatrixNormalization
-import Mathlib.LinearAlgebra.Basis.Prod
-import Mathlib.Tactic.Abel
+module
+
+public import Erdos421.IntegerMatrixNormalization
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import Mathlib.Tactic.Abel
+
+
+@[expose] public section
 
 /-! An explicit splitting of an integer matrix with an integer right
 inverse, and completion of a kernel basis to a basis of the ambient
@@ -8,7 +13,7 @@ integer module. No choice of a rational complement is assumed. -/
 
 namespace Erdos421
 noncomputable section
-open Matrix
+open Matrix Module
 
 variable {ι κ τ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
 
@@ -63,7 +68,6 @@ theorem integerKernelCompletionBasis_inl (C : Matrix ι κ ℤ) (D : Matrix κ �
   simp only [integerKernelCompletionBasis, Basis.map_apply, integerKernelSplit_apply,
     Basis.prod_apply_inl_fst, Basis.prod_apply_inl_snd, Pi.basisFun_apply,
     Submodule.coe_zero, add_zero, Matrix.mulVec_single_one]
-  rfl
 
 theorem integerKernelCompletionBasis_repr_inl (C : Matrix ι κ ℤ) (D : Matrix κ ι ℤ)
     (hCD : C * D = 1) (b : Basis τ ℤ (LinearMap.ker C.mulVecLin)) (x : κ → ℤ) (i : ι) :

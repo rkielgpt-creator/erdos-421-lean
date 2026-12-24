@@ -1,0 +1,9 @@
+AXIOMS Erdos421.planeTranslation_eval: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeTranslation_constant: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeTranslation_map: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeTranslation_degree_le: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeRingShear_eval: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeRingShear_map: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeResiduePrepared_eval: #[propext, Quot.sound, Classical.choice]
+AXIOMS Erdos421.planeResidueCoordinates_dvd: #[propext, Quot.sound, Classical.choice]
+BATCH PASS: PlaneLocalCoordinates; 8 public theorems

@@ -1,5 +1,10 @@
-import Erdos421.EuclideanKernelLattice
-import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+module
+
+public import Erdos421.EuclideanKernelLattice
+public import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+
+
+@[expose] public section
 
 /-! Minkowski's convex-body argument for the actual integer kernel.
 The required lower bound for the volume of a cube section is explicit.
@@ -28,7 +33,7 @@ theorem kernelCube_convex (A : Matrix ι κ ℤ) (R : ℝ) : Convex ℝ (kernelC
   intro x hx y hy a b ha hb hab k
   change |a * (x : EuclideanSpace ℝ κ) k + b * (y : EuclideanSpace ℝ κ) k| ≤ R
   calc
-    _ ≤ |a * (x : EuclideanSpace ℝ κ) k| + |b * (y : EuclideanSpace ℝ κ) k| := abs_add _ _
+    _ ≤ |a * (x : EuclideanSpace ℝ κ) k| + |b * (y : EuclideanSpace ℝ κ) k| := abs_add_le _ _
     _ = a * |(x : EuclideanSpace ℝ κ) k| + b * |(y : EuclideanSpace ℝ κ) k| := by
       rw [abs_mul, abs_mul, abs_of_nonneg ha, abs_of_nonneg hb]
     _ ≤ a * R + b * R := add_le_add (mul_le_mul_of_nonneg_left (hx k) ha)
