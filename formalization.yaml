@@ -1,3 +1,4 @@
+version: v0.4
 project:
   name: "Erdős Problem 421: Kielhorn's July 2026 prime-gap deletion proof (Lean formalization, conditional on published analytic inputs)"
   description: >-
@@ -27,50 +28,78 @@ sources:
     authors: ["Ryan Kielhorn"]
     type: paper
     relationship: formalizes
-    url: "https://doi.org/10.5281/zenodo.21287065"
+    id: "https://doi.org/10.5281/zenodo.21287065"
     note: "First public manuscript, 10 July 2026; the manuscript PDF in the September record has identical SHA-256."
   - title: "Lean 4 formalization of the argument in Distinct consecutive products in a density-one set via prime-gap deletions"
     authors: ["Ryan Kielhorn"]
-    type: paper
+    type: other
     relationship: adapts
-    url: "https://doi.org/10.5281/zenodo.22730203"
+    id: "https://doi.org/10.5281/zenodo.22730203"
     note: "12 September 2026 deposit of source archive, supplement, manifest and verification report. This repository ports that existing formalization."
   - title: "Almost all short intervals containing prime numbers"
     authors: ["Chaohua Jia"]
     type: paper
     relationship: background
-    url: "https://doi.org/10.4064/aa-76-1-21-84"
+    id: "https://doi.org/10.4064/aa-76-1-21-84"
     note: "The prime-existence consequence appears as a material, unformalized hypothesis."
   - title: "The dimension growth conjecture, polynomial in the degree and without logarithmic factors"
     authors: ["Wouter Castryck", "Raf Cluckers", "Philip Dittmann", "Kien Huu Nguyen"]
     type: paper
     relationship: background
-    url: "https://doi.org/10.2140/ant.2020.14.2261"
+    id: "https://doi.org/10.2140/ant.2020.14.2261"
     note: "The rational affine plane-curve bound appears as a material, unformalized hypothesis."
   - title: "Old and new problems and results in combinatorial number theory"
     authors: ["Paul Erdős", "Ronald L. Graham"]
     type: book
     relationship: background
-    note: "Problem posed on p. 84."
+    id: "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, Monographies de L’Enseignement Mathématique 28 (1980), p. 84."
+    location: "p. 84"
+    note: "Original problem statement."
   - title: "Erdős Problem 421"
     type: web discussion
     relationship: background
-    url: "https://www.erdosproblems.com/421"
+    id: "https://www.erdosproblems.com/421"
     note: "Problem catalogue; current exposition follows a different proof by Chojecki and Sneiderman."
   - title: "Distinct Consecutive Products"
     authors: ["Przemek Chojecki"]
     type: paper
     relationship: background
-    url: "https://arxiv.org/abs/2609.17543"
+    id: "https://arxiv.org/abs/2609.17543"
     note: "Later published gap-greedy proof, 14 July 2026 arXiv deposit; not the source of the formal proof ported here. Earlier work by Chojecki and Tao preceded both."
+  - title: "A digested proof of Erdős Problem 421"
+    authors: ["Kyle Pratt"]
+    type: paper
+    relationship: background
+    id: "https://www.erdosproblems.com/static/421-Pratt.pdf"
+    location: "Introduction and Theorem 1.1"
+    note: "Exposition following Chojecki and Sneiderman, acknowledging earlier work by Tao and parallel work by Sharma."
+  - title: "Erdős Problem 421: Audit and reconstruction"
+    authors: ["R. Sneiderman"]
+    type: other
+    relationship: background
+    id: "https://github.com/Robby955/erdos-421-audit"
+    note: "Quantitative improvement of Chojecki's construction, cited by Pratt."
+  - title: "Erdős Problem 421"
+    authors: ["Animish Sharma"]
+    type: other
+    relationship: background
+    id: "https://github.com/Animish-Sharma/Erdos/tree/5c55362d54cf1f4af2ef2d1110a4c513cba54afd/421"
+    note: "Parallel modified-greedy proof, discussed in Pratt's introduction. Its Lean development relies on explicit nonstandard axioms."
 related_formalizations:
   - title: "Ryan Kielhorn's September 12, 2026 Lean source deposit"
     authors: ["Ryan Kielhorn"]
-    url: "https://doi.org/10.5281/zenodo.22730203"
+    id: "https://doi.org/10.5281/zenodo.22730203"
+    relationship: adapts
     note: "This repository is a compatibility port of those dated proof sources, with exact ZIP and source checksums preserved."
   - title: "Parallel formalization of the Chojecki/Sneiderman gap-greedy approach"
-    url: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos421.lean#L110-L128"
-    note: "Parallel proof referenced by Formal Conjectures, not reused here and not a claim of Palomar registration."
+    id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos421.lean#L110-L128"
+    relationship: independent
+    note: "Boris Alexeev's repository contains a gap-greedy proof first committed on 26 August 2026; the linked September revision is referenced by Formal Conjectures. The endpoint source reports only standard Lean axioms. This is not the source of the port."
+  - title: "Animish Sharma's modified-greedy Lean development"
+    authors: ["Animish Sharma"]
+    id: "https://github.com/Animish-Sharma/Erdos/blob/5c55362d54cf1f4af2ef2d1110a4c513cba54afd/421/Erdos421.lean"
+    relationship: independent
+    note: "Lean files first committed 2 July 2026 and revised 25 July. The linked source declares nonstandard axioms; its endpoint has not been independently rebuilt for this review."
 status:
   sorry_count: 0
   sorry_in_definitions: 0

@@ -1,8 +1,12 @@
 # Provenance and dates
 
+**2 July 2026:** Animish Sharma's [Lean development](https://github.com/Animish-Sharma/Erdos/commit/700177dcecfe41b2c68fe05e85f865182d9980d2) appeared on GitHub. Its later July 25 revision declares nonstandard axioms.
+
 **10 July 2026:** Ryan Kielhorn published his [original manuscript](https://doi.org/10.5281/zenodo.21287065) on Zenodo (DOI 10.5281/zenodo.21287065).
 
 **13 July 2026:** The [public problem forum](https://www.erdosproblems.com/forum/thread/421#post-7500) linked the July manuscript after the announcement of the distinct gap-greedy solution. The latter solution had been publicly announced and published before the September formalization. The problem catalogue acknowledged the later exposition on 1 September.
+
+**26 August 2026:** The [gap-greedy Lean proof](https://github.com/plby/lean-proofs/commit/2f2d9830ca3d77195304577437ba6faa59a00c09) appeared in Boris Alexeev's repository. The endpoint source reports only standard Lean axioms. Formal Conjectures links a September 15 revision. These are distinct from Kielhorn's deposited formalization.
 
 **12 September 2026:** Ryan Kielhorn deposited the [existing Lean formalization](https://doi.org/10.5281/zenodo.22730203) on Zenodo (DOI 10.5281/zenodo.22730203). The deposit includes the complete Lean 4.19.0 / Mathlib project, supplement, source correspondence, historical verification report, and file hashes. This formalization deposit postdates both the publication and acknowledgement of the distinct gap-greedy proof. It is the Lean certification date, not the date of the July manuscript. The statement derives the density-one construction from two explicitly stated analytic results in the literature, not custom axioms.
 
