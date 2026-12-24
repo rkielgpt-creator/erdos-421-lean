@@ -1,0 +1,1457 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,patterns}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Distinct consecutive products in a density-one set via prime-gap deletions},
+  pdfauthor={Ryan Kielhorn},
+  pdfsubject={Erdos Problem 421},
+  pdfkeywords={consecutive products, density one, prime gaps, integral points, determinant method, primes in short intervals}
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Haff}{H_{\mathrm{aff}}}
+\newcommand{\Naff}{N_{\mathrm{aff}}}
+\newcommand{\intprod}[2]{\mathop{\prod}\nolimits[#1,#2]}
+\newcommand{\card}{\#}
+
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em,itemsep=0.25em,topsep=0.35em}
+\setlength{\emergencystretch}{2em}
+
+\title{Distinct consecutive products in a density-one set via prime-gap deletions}
+\author{Ryan Kielhorn}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a set $A\subset\N$ of natural density one whose increasing enumeration
+$d_1<d_2<\cdots$ has pairwise distinct finite consecutive products. This answers a question of
+Erd\H{o}s and Graham, listed as Erd\H{o}s Problem 421. The construction deletes a fixed finite
+initial segment, complete prime-gap interiors, and short connector intervals between such gaps. In
+any product collision, the upper block is forced to be an ordinary interval inside a prime gap. A
+localization argument then shows that the lower block crosses at most one permanent deleted region.
+The remaining collisions lie on a controlled family of separated-variable curves. These curves have
+no affine-line components, so a uniform determinant-method estimate of Castryck, Cluckers,
+Dittmann, and Nguyen gives the required certificate count. Jia's theorem on primes in almost all
+short intervals controls the automatically deleted long prime gaps. The total deleted set has density
+zero.
+\end{abstract}
+
+\section{Introduction}
+
+We take $\N=\{1,2,\ldots\}$. A set $A\subset\N$ has \emph{natural density one} if
+\[
+  \lim_{X\to\infty}\frac{|A\cap[1,X]|}{X}=1.
+\]
+Erd\H{o}s and Graham~\cite[p.~84]{ErdosGraham} asked whether there is a strictly increasing
+sequence $d_1<d_2<\cdots$ of positive integers, of natural density one, such that all finite
+consecutive products
+\[
+  \prod_{i=u}^{v}d_i \qquad (1\le u\le v)
+\]
+are distinct. The problem page for Erd\H{o}s Problem 421 records Selfridge's observation that one can
+achieve density greater than $1/e-\varepsilon$ for every fixed $\varepsilon>0$; the density-one case is
+the problem considered here~\cite{ErdosProblem421}. The main result is the following.
+
+\begin{theorem}\label{thm:main}
+There exists a set $A\subset\N$ of natural density one such that, if
+$A=\{d_1<d_2<\cdots\}$, then the products
+\[
+  \prod_{i=u}^{v}d_i \qquad (1\le u\le v)
+\]
+are pairwise distinct.
+\end{theorem}
+
+Equal-product equations for blocks of arithmetic progressions have a substantial literature; see, for
+example, Beukers, Shorey, and Tijdeman~\cite{BST}.
+
+The proof removes from the integers a sparse family of whole prime gaps. A kept prime inside the
+upper block of a putative equality cannot divide any lower term, which forces the upper block to be an
+ordinary interval. The lower block is then shown to cross at most one deleted region. In the
+nontrivial case the equality becomes an integral point on a curve of the form
+\begin{equation}\label{eq:intro-curve}
+  \prod_{i=0}^{k_1-1}(X-i)
+  \prod_{j=0}^{k_2-1}(X+g+1+j)
+  =
+  \prod_{j=0}^{m-1}(Y+j).
+\end{equation}
+Because the degree on the left is strictly larger than the degree on the right, the defining polynomial
+has no affine-line factor. Every rational irreducible component therefore has degree at least two,
+which is sufficient for the uniform affine-curve estimate of Castryck, Cluckers, Dittmann, and
+Nguyen. The automatically deleted long prime gaps have zero total density by Jia's theorem on
+primes in almost all short intervals.
+
+The argument has a closed bootstrap structure. A provisional shell estimate for the number $H(X)$
+of primary gaps gives a sparse set of deleted primes, which localizes the lower block in any
+nontrivial collision. This localization implies that the lower block crosses at most one permanent
+region. The resulting curve count gives a sharper shell estimate for certificates, which closes the
+bootstrap for $H$ and then gives density zero for the full deleted set.
+
+Throughout the paper, $\log$ denotes the natural logarithm and $\log_2$ denotes the logarithm to
+base $2$. For a finite set $B$ of positive integers write
+\[
+  \prod B:=\prod_{b\in B}b.
+\]
+For an integer interval $[a,b]$ write
+\[
+  \intprod{a}{b}=a(a+1)\cdots b,
+\]
+with the convention that an empty product is $1$. Fix once and for all
+\[
+  0<\varepsilon<\frac1{90},
+  \qquad
+  \theta=\frac1{10}+\varepsilon<\frac19,
+  \qquad
+  \alpha=\frac9{10},
+\]
+and define
+\begin{equation}\label{eq:scales}
+  \ell(n)=2n^\theta,
+  \qquad
+  L(n)=(\log n)(\log_2 n),
+  \qquad
+  \Lambda(n)=4000L(n),
+  \qquad
+  W(n)=\ell(n)+10\Lambda(n).
+\end{equation}
+All implicit constants may depend on $\varepsilon$ but on no dyadic scale parameter. The quantities
+in~\eqref{eq:scales} have the following roles:
+\[
+\begin{array}{@{}ll@{}}
+\ell(n) & \text{the short-prime-gap scale used for automatic deletions,}\\
+L(n) & \text{the logarithmic scale controlling block lengths after localization,}\\
+\Lambda(n) & \text{the separation threshold used in local closure,}\\
+W(n) & \text{the locality window for certificate deletions.}
+\end{array}
+\]
+
+Let $n_0$ be a prime parameter. Provisionally assume that it is large enough that every elementary
+inequality used below, including $W(n)<n/2000$ and the monotonicity of
+$u\mapsto u-W(u)$, holds for $n\ge n_0$. All arguments in Sections~\ref{sec:construction}--
+\ref{sec:certificates} are uniform once these elementary requirements hold. In
+Section~\ref{sec:density}, after the remaining uniform constants have been fixed, one value of $n_0$
+is chosen and the construction is instantiated. Every positive integer below $n_0$ is deleted, and
+the construction thereafter works only above $n_0$. Fix the buffer constant $C_0=100$. All objects
+constructed below depend on this parameter; that dependence is suppressed in the notation until the
+final choice in Section~\ref{sec:density}.
+
+The primality of $n_0$ is used in Lemma~\ref{lem:upper-block}: it guarantees that the ordinary prime
+gap containing an upper block has left endpoint at least $n_0$. The inequality $n_0\ge3$ is used in
+Lemma~\ref{lem:invariants}: a deleted endpoint of an intact gap would force two consecutive integers
+to be prime.
+
+\section{The construction}\label{sec:construction}
+
+An \emph{ordinary prime gap} is an interval
+\[
+  (p,p')_{\Z}:=[p+1,p'-1]\cap\Z,
+\]
+where $p<p'$ are consecutive primes. Its width is
+\[
+  \Delta(p,p')=p'-p,
+\]
+and its interior cardinality is $p'-p-1$. A gap is called \emph{long} if
+\begin{equation}\label{eq:long-gap}
+  \Delta(p,p')\ge 2p^\theta.
+\end{equation}
+Otherwise it is \emph{short}. The word ``gap'' will always mean an ordinary prime gap unless a
+different kind of gap is explicitly specified. An \emph{ordinary interval} means an interval of
+consecutive integers.
+
+If $E\subset\N$ is a kept set, a \emph{block} of $E$ is a finite nonempty set of consecutive elements
+of $E$ in its increasing order. The span of a block $B$ is the ordinary interval
+\[
+  \Span(B)=[\min B,\max B]\cap\Z.
+\]
+An ordinary prime gap is \emph{intact} at a given stage if no integer of its interior has been deleted
+at that stage.
+
+Apart from the fixed initial interval $[1,n_0)$, the deleted set is, at every stage, a union of intervals
+called \emph{regions}. A region has the form
+\[
+  R=[p^-+1,p^+-1],
+\]
+where $p^-<p^+$ are consecutive kept primes. The primes $p^-,p^+$ are the bounding primes of $R$,
+and the size of $R$ is
+\[
+  g(R)=p^+-p^--1.
+\]
+A block \emph{crosses} $R$ if $R$ is contained in its span. The fixed initial interval $[1,n_0)$ is
+never treated as a region and never participates in local closure; this only removes finitely many integers
+and primes.
+
+If $R=[a+1,b-1]$ and $R'=[c+1,d-1]$ are adjacent regions with $b<c$, the
+\emph{kept separation} between them is the number of kept integers in $[b,c]$. A region
+configuration is \emph{closed} if this separation is greater than $\Lambda(\min R)$ for every
+ordered adjacent pair $(R,R')$, where $\min R=a+1$.
+
+Suppose that a new primary gap $G=[p+1,p'-1]$ is inserted into a closed configuration. Let
+$R_-=[a+1,b-1]$ and $R_+=[c+1,d-1]$ be the nearest pre-existing regions on the left and right,
+when they exist. Before deleting either connector, compute the two kept separations
+\[
+  s_-:=|[b,p]|,
+  \qquad
+  s_+:=|[p',c]|.
+\]
+A missing quantity is ignored when the corresponding neighboring region does not exist. The
+\emph{local closure} makes the following decisions simultaneously, using the pre-insertion
+configuration:
+\[
+  \begin{array}{ll}
+  \text{merge with }R_- &\Longleftrightarrow s_-\le\Lambda(\min R_-),\\
+  \text{merge with }R_+ &\Longleftrightarrow s_+\le\Lambda(p+1).
+  \end{array}
+\]
+Each selected separation interval is deleted, and the selected regions together with $G$ are replaced
+by their convex hull. Thus, if both tests pass, $R_-$, $G$, and $R_+$ are merged at once; if one test
+passes, only that side is merged; and if neither passes, $G$ remains a separate region. No further
+merge is performed. Lemma~\ref{lem:locality} shows that the resulting configuration is again closed.
+Hence the construction is deterministic and monotone. The final kept set $A$ consists of the integers
+never deleted.
+
+The sweep below has two deletion mechanisms. Long ordinary prime gaps are removed automatically.
+Short ordinary prime gaps are removed only when the terminal interval ending at the current sweep
+index is already involved in a potential product equality. Type~(ii) certificates detect genuine current
+collisions whose lower block is far enough below the sweep index to be stable; type~(i) certificates
+cover the complementary case in the final elimination argument, where the lower block is itself an
+ordinary interval in a short prime gap and need not yet be a current block.
+
+\medskip
+\noindent\textbf{Step 0.}
+Delete every integer in $[1,n_0)$. No prime gap is deleted at this preliminary step.
+
+\medskip
+\noindent\textbf{Step 1.}
+Sweep through $t=n_0,n_0+1,\ldots$. At the beginning of stage $t$, first perform the following
+automatic deletion. If $t$ is currently kept and lies in a currently intact long ordinary prime gap
+$(p,p')$, delete the whole ordinary gap $(p,p')_{\Z}$, perform local closure, and call this gap an
+\emph{automatic primary gap}. After this preliminary action, let $A_t$ be the current set. If an
+automatic deletion was made at stage $t$, no certificate is considered at that stage.
+
+If no automatic deletion was made and there are an interval $B_2=[c,t]$ contained in a currently
+intact ordinary prime gap and a set $B_1\subset[2,c)$ such that
+\begin{equation}\label{eq:certificate-equality}
+  \prod B_1=\prod B_2,
+\end{equation}
+and such that $B_1$ is one of the following two certificate types, then delete the whole ordinary
+prime gap containing $B_2$ and perform local closure.
+\begin{enumerate}
+  \item $B_1$ is an ordinary interval contained in an ordinary prime gap $G$ with
+  $\Delta(G)<\ell(t)$.
+  \item $B_1$ is a block of $A_t$ and
+  \[
+    \max B_1<t-W(t).
+  \]
+\end{enumerate}
+In type~(i), the lower interval is not required to be a block of the current kept set. This additional
+certificate type is used only as a deletion rule and is counted separately below. If several certificates
+exist, choose one according to a fixed deterministic well-ordering; only one certificate gap is deleted
+at stage $t$. Let $A$ be the final kept set and $D=\N\setminus A$.
+
+The \emph{primary gaps} are the automatic long gaps and the ordinary prime gaps deleted because of a
+certificate. Local closure adds only connector intervals between already present regions and the new
+primary gap. For $Y\ge1$ let
+\[
+  H(Y)=\card\{\text{primary gaps with associated location at most }Y\},
+\]
+where the associated location of an automatic long gap $(p,p')$ is $p$, and the associated location of
+a certificate gap is the sweep index $t$ at which it is selected. Each selected separation interval
+$[b,p]$ or $[p',c]$ in a local closure is called a \emph{connector interval}.
+
+Figure~\ref{fig:closure} records the interval geometry of one primary insertion followed by local
+closure.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,>=Latex,
+  every node/.style={font=\footnotesize},
+  prime/.style={circle,fill=black,inner sep=1.35pt},
+  deleted/.style={draw=black!65,fill=black!10},
+  connector/.style={draw=black!65,fill=black!28},
+  primary/.style={draw=black!65,pattern=north east lines,pattern color=black!55}]
+  % Before closure.
+  \node[anchor=east,font=\small\itshape] at (-0.15,1.8) {before closure};
+  \draw[line width=0.45pt] (0,1.8)--(12.2,1.8);
+  \path[deleted] (0.7,1.48) rectangle (2.8,2.12);
+  \path[primary] (4.6,1.48) rectangle (6.7,2.12);
+  \path[deleted] (8.7,1.48) rectangle (11.1,2.12);
+  \node at (1.75,2.46) {$R_-$};
+  \node at (5.65,2.46) {$G$};
+  \node at (9.9,2.46) {$R_+$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (2.8,1.18)--(4.6,1.18) node[midway,below=5pt] {kept separation};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (6.7,1.18)--(8.7,1.18) node[midway,below=5pt] {kept separation};
+  \foreach \x/\lab in {0.7/a,2.8/b,4.6/p,6.7/{p'},8.7/c,11.1/d}{
+    \node[prime] at (\x,1.8) {};
+    \node[below=3pt] at (\x,1.8) {$\lab$};
+  }
+
+  % Closure arrow.
+  \draw[->,line width=0.55pt] (6.1,0.62)--(6.1,-0.18)
+    node[midway,right=4pt] {local closure};
+
+  % After closure.
+  \node[anchor=east,font=\small\itshape] at (-0.15,-0.8) {after closure};
+  \draw[line width=0.45pt] (0,-0.8)--(12.2,-0.8);
+  \path[deleted] (0.7,-1.12) rectangle (11.1,-0.48);
+  \path[connector] (2.8,-1.12) rectangle (4.6,-0.48);
+  \path[primary] (4.6,-1.12) rectangle (6.7,-0.48);
+  \path[connector] (6.7,-1.12) rectangle (8.7,-0.48);
+  \node at (1.75,-0.8) {$R_-$};
+  \node at (3.7,-0.8) {$C_-$};
+  \node at (5.65,-0.8) {$G$};
+  \node at (7.7,-0.8) {$C_+$};
+  \node at (9.9,-0.8) {$R_+$};
+  \node[prime] at (0.7,-0.8) {};
+  \node[prime] at (11.1,-0.8) {};
+  \node[below=3pt] at (0.7,-0.8) {$a$};
+  \node[below=3pt] at (11.1,-0.8) {$d$};
+  \foreach \x/\lab in {2.8/b,4.6/p,6.7/{p'},8.7/c}{
+    \draw[line width=0.55pt] (\x-0.09,-0.89)--(\x+0.09,-0.71);
+    \draw[line width=0.55pt] (\x-0.09,-0.71)--(\x+0.09,-0.89);
+    \node[below=3pt] at (\x,-0.8) {$\lab$};
+  }
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (0.7,-1.42)--(11.1,-1.42)
+    node[midway,below=5pt] {merged region $[a+1,d-1]$};
+\end{tikzpicture}
+\caption{Primary insertion and local closure. The shaded intervals $R_-$ and $R_+$ are
+pre-existing regions, and $G=[p+1,p'-1]$ is the newly inserted primary gap. Both closure tests are
+evaluated in the pre-insertion configuration. When both pass, the connectors $C_-=[b,p]$ and
+$C_+=[p',c]$ are swallowed simultaneously, leaving the merged region with kept-prime endpoints
+$a$ and $d$. The diagram is schematic and not to scale.}
+\label{fig:closure}
+\end{figure}
+
+
+\begin{lemma}[Region and prime-gap invariants]\label{lem:invariants}
+After every stage of the construction, apart from the fixed initial deletion $[1,n_0)$, the deleted set
+is a disjoint union of regions. Moreover:
+\begin{enumerate}
+  \item each region has kept-prime endpoints, and every deleted prime above $n_0$ lies in a connector
+  interval;
+  \item no ordinary prime gap above the fixed initial deletion is ever partially deleted: for every
+  ordinary prime gap $(p,p')_{\Z}$ with $p\ge n_0$, either its whole interior is kept or its whole
+  interior is contained in a single region;
+  \item if a block $B$ of a current kept set has a current region $R=[u,v]$ meeting $\Span(B)$, then
+  $R\subset\Span(B)$ and the kept bounding primes of $R$ also lie in $\Span(B)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The assertions hold after Step~0 for all gaps with left endpoint at least $n_0$; gaps below $n_0$ are
+part of the fixed finite deletion and are not regions. We prove the first two assertions simultaneously
+by induction over primary insertions and their local closures.
+
+Assume they hold immediately before an intact gap $G=(p,p')_{\Z}$ is inserted as a primary gap. The
+sweep starts at the prime $n_0$, so $p\ge n_0$. We first verify that both ordinary-prime endpoints of
+$G$ are currently kept. Suppose that $p$ were deleted. By the induction hypothesis, $p$ would lie in
+a region $R$. Since $G$ is intact, $p+1$ is not deleted. The interval $R$ would therefore have right
+endpoint $p$, so its right bounding prime would be $p+1$. This would make the consecutive integers
+$p$ and $p+1$ both prime, impossible because $p\ge n_0\ge3$. Similarly, if $p'$ were deleted, the
+region containing $p'$ could not contain $p'-1$; it would therefore have left endpoint $p'$, with left
+bounding prime $p'-1$. The consecutive integers $p'-1$ and $p'$ would then both be prime, again
+impossible because $p'>3$. Thus $p$ and $p'$ are kept.
+
+Deleting the whole interior of $G$ creates a region with kept-prime endpoints and deletes no prime. It
+also cuts through no ordinary prime gap. A local closure deletes at most two connector intervals, each
+having prime endpoints. Such a connector is a union of complete ordinary prime-gap interiors together
+with the intervening primes. Consequently local closure never cuts through the interior of an ordinary
+prime gap; each resulting region has the surviving kept-prime endpoints of the merged union, and the
+only primes deleted are connector primes. This completes the induction and proves the first two
+assertions.
+
+For the last assertion, write $\Span(B)=[s,t]$. The endpoints $s,t$ are kept, whereas every integer of
+$R$ is deleted. Since both $R$ and $\Span(B)$ are ordinary intervals, a nonempty intersection without
+containment would force one of $s,t$ to lie in $R$, which is impossible. Thus $R\subset\Span(B)$.
+Writing $R=[p^-+1,p^+-1]$, containment gives $p^-+1\ge s$ and $p^+-1\le t$. Equality in the first
+inequality would put the kept endpoint $s$ in $R$, and equality in the second would put the kept
+endpoint $t$ in $R$. Hence $p^-\ge s$ and $p^+\le t$, so both bounding primes lie in $\Span(B)$.
+\end{proof}
+
+\begin{lemma}[Closure and locality]\label{lem:locality}
+After every local closure, the region configuration is closed. A primary insertion can merge only
+with the nearest pre-existing region on its left and the nearest pre-existing region on its right; in
+particular, it creates at most two connector intervals. If a certificate gap is selected at stage $t$,
+then every newly deleted integer at that stage lies in
+\begin{equation}\label{eq:locality-window}
+  [t-W(t),t+W(t)].
+\end{equation}
+If an automatic long gap is deleted at stage $t$, then no newly deleted integer below $t-W(t)$ is
+created.
+\end{lemma}
+
+\begin{proof}
+Let $G=[p+1,p'-1]$ be inserted into a closed configuration, and retain the notation from the
+definition of local closure. If the left test passes, the connector $[b,p]$ has length
+$s_-\le\Lambda(\min R_-)\le\Lambda(p+1)$. If the right test passes, the connector $[p',c]$ has
+length $s_+\le\Lambda(p+1)$. Thus only the nearest region on either side can be merged, and at most
+two connectors are created.
+
+It remains to verify that the resulting configuration is closed. Any adjacency not involving the new
+region is unchanged. On the left, if the left test fails, the separation from $R_-$ to the new region
+remains $s_->\Lambda(\min R_-)$. If the left test passes, the new left exterior adjacency has exactly
+the old separation from the region preceding $R_-$ to $R_-$, with the same left-hand threshold, so it
+remains closed. The right side is similar. If the right test fails and no left merge occurs, then
+$s_+>\Lambda(p+1)$, which is the relevant threshold. If the right test fails after a left merge, the
+minimum of the new region is smaller than $p+1$, so its threshold is no larger than
+$\Lambda(p+1)$ and the same failed test still gives strict separation. If the right test passes, the new
+right exterior adjacency has the old separation from $R_+$ to its successor, while the new left-hand
+threshold is no larger than the old threshold $\Lambda(\min R_+)$. Hence that adjacency also remains
+closed.
+
+For a certificate gap selected at stage $t$, the automatic long-gap check has already been performed.
+The containing ordinary prime gap is therefore short. Since it contains $t$, its interior is contained in
+$[t-\ell(t),t+\ell(t)]$. Both possible connectors have length at most $\Lambda(t)$, because
+$p+1\le t$ and $\Lambda$ is increasing. The definition $W(t)=\ell(t)+10\Lambda(t)$ now gives
+\eqref{eq:locality-window}.
+
+For an automatic long gap, the sweep deletes it when it first reaches its interior, so $t=p+1$. The
+gap itself starts at $t$, and a possible left connector has length at most $\Lambda(t)$. Therefore no
+newly deleted integer lies below $t-W(t)$. No right-side localization is needed for automatic long
+gaps; their contribution is estimated in Lemma~\ref{lem:long-gaps}.
+\end{proof}
+
+\begin{lemma}[Connector accounting]\label{lem:connector-accounting}
+Let $C$ be a connector interval created when a primary gap is inserted. For all large $Y$, if
+$C\cap[1,Y]\ne\varnothing$, then
+\[
+  |C|\ll\Lambda(2Y)
+\]
+and the associated location of the parent primary gap is at most $Y+C_0\ell(Y)$.
+\end{lemma}
+
+\begin{proof}
+First suppose the parent is a certificate gap selected at stage $t$. By
+Lemma~\ref{lem:locality}, $C\subset[t-W(t),t+W(t)]$. If $C$ meets $[1,Y]$, then
+$t-W(t)\le Y$. Since $W(u)<u/1000$ for $u\ge n_0$, this implies $t<2Y$ for large $Y$, and hence
+$W(t)\ll W(Y)\ll\ell(Y)$. Thus $t\le Y+C_0\ell(Y)$ by the choice of $C_0$ and $n_0$. The
+length bound follows from the proof of Lemma~\ref{lem:locality}.
+
+Now suppose the parent is the automatic long gap $(p,p')$, whose associated location is $p$. If $C$
+is the right connector, then $C$ begins at or after $p'$, so $C\cap[1,Y]\ne\varnothing$ implies
+$p'\le Y$, and therefore $p\le Y$. The length bound is $O(\Lambda(p+1))$, hence
+$O(\Lambda(2Y))$. If $C$ is the left connector and $p\le Y$, the same bound is immediate. If instead
+$p>Y$, then $p-Y\le |C|\ll\Lambda(p)$. This is impossible for $p>2Y$, since
+$\Lambda(p)=o(p)$. Thus $p\le2Y$, and then
+$p\le Y+O(\Lambda(2Y))\le Y+C_0\ell(Y)$ and $|C|\ll\Lambda(2Y)$.
+\end{proof}
+
+\begin{corollary}[Stability]\label{cor:stability}
+For every $t\ge n_0$, the current set $A_t$ after the automatic check at stage $t$ agrees with the
+final set $A$ on
+\[
+  [1,t-W(t)).
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:locality}, the certificate deletion at stage $t$, if any, and all later stages $u\ge t$
+create no new deletion below $u-W(u)$. The function $u-W(u)$ is increasing for $u\ge n_0$. The
+window is half-open because~\eqref{eq:locality-window} is closed at its left endpoint: a certificate
+deletion at stage $t$ may remove the integer $t-W(t)$ itself, which lies in $A_t$ but not in $A$.
+\end{proof}
+
+\begin{lemma}[Permanence of low regions]\label{lem:permanent-region}
+Let $R=[p^-+1,p^+-1]$ be a region in the state $A_t$. If
+\[
+  p^+<t-W(t),
+\]
+then $p^-,p^+\in A$, and $R$ is never enlarged at any later stage.
+\end{lemma}
+
+\begin{proof}
+Both bounding primes are kept in $A_t$ and lie in $[1,t-W(t))$. Corollary~\ref{cor:stability}
+therefore gives $p^-,p^+\in A$. Any later enlargement of $R$ would merge it with a region or a
+newly inserted primary gap on one of its two sides. The corresponding connector would delete
+$p^-$ or $p^+$, contradicting their membership in $A$. Since deletion is monotone, $R$ can neither
+shrink nor split.
+\end{proof}
+
+A region satisfying Lemma~\ref{lem:permanent-region} is called \emph{permanent}. Permanent
+regions are pairwise disjoint. If $B$ is a block of the final set $A$, choose $t$ so large that
+$\max B<t-W(t)$. By Corollary~\ref{cor:stability}, $A_t$ and $A$ agree on $\Span(B)$, so $B$ is a
+block of $A_t$. Every current region meeting $\Span(B)$ is contained in that span by
+Lemma~\ref{lem:invariants}; its right bounding prime is at most $\max B<t-W(t)$, so the region is
+permanent. The resulting collection is independent of the sufficiently large choice of $t$. These are
+the regions crossed by $B$. Thus the region and bounding-prime conclusions of
+Lemma~\ref{lem:invariants} apply to blocks of both current kept sets and the final kept set.
+
+\section{Structural lemmas for product collisions}\label{sec:structural}
+
+A \emph{collision} is a pair of distinct blocks with equal products. A \emph{structural collision}
+below means either a collision in the final set $A$, or a collision in the current set $A_d$ after the
+automatic check at the stage $d=\max B_2$. In the latter case the upper ordinary prime gap containing
+$d$ is short whenever it is intact. For a final collision, references to crossed regions mean the
+permanent regions defined above. Final deleted primes will be used in estimates for current
+collisions; this is legitimate because every current deleted set is contained in the final deleted set.
+
+\begin{lemma}[Cancellation to disjoint blocks]\label{lem:cancellation}
+Let $A=\{d_1<d_2<\cdots\}\subset\{2,3,\ldots\}$. If
+\[
+  \prod_{i=u}^{v}d_i=\prod_{i=u'}^{v'}d_i
+\]
+for two distinct index intervals, then $A$ has a collision between two disjoint blocks, one lying
+strictly below the other. Conversely, such a collision gives an equality of consecutive products.
+\end{lemma}
+
+\begin{proof}
+If one index interval properly contains the other, cancellation leaves a nonempty product of integers
+at least $2$ equal to $1$, which is impossible. Otherwise, after interchanging the two intervals if
+necessary, one has $u<u'$ and $v<v'$. If $v<u'$, the two blocks are already disjoint with the first
+strictly below the second. Otherwise $u<u'\le v<v'$, and cancelling the common middle product gives
+\[
+  \prod_{i=u}^{u'-1}d_i=\prod_{i=v+1}^{v'}d_i,
+\]
+which is a collision of disjoint blocks. The converse is immediate.
+\end{proof}
+
+By Lemma~\ref{lem:cancellation}, it is enough to consider collisions between two disjoint blocks, one
+lying strictly below the other. Thus write $B_1<B_2$, and set
+\begin{equation}\label{eq:collision-notation}
+  k=|B_1|,
+  \qquad m=|B_2|,
+  \qquad \tau=k-m,
+  \qquad x=\max B_1,
+  \qquad c=\min B_2,
+  \qquad d=\max B_2.
+\end{equation}
+The equality is
+\begin{equation}\label{eq:collision}
+  \prod B_1=\prod B_2.
+\end{equation}
+The lower block must have more elements.
+
+\begin{lemma}[Surplus sign]\label{lem:surplus-sign}
+In any collision $B_1<B_2$, one has $k>m$.
+\end{lemma}
+
+\begin{proof}
+Write $B_1=\{a_1<\cdots<a_k\}$ and $B_2=\{b_1<\cdots<b_m\}$. If $m\ge k$, then
+$b_i>a_i$ for $1\le i\le k$, and any extra factors in $B_2$ are at least $2$. Therefore
+$\prod B_2>\prod B_1$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Upper block]\label{lem:upper-block}
+In any structural collision, the span of $B_2$ contains no kept prime. Hence $B_2=[c,d]$ is an
+ordinary interval contained in an intact ordinary prime gap, and $m<\ell(d)$.
+\end{lemma}
+
+\begin{proof}
+If a kept prime $q$ lay in $\Span(B_2)$, then $q\in B_2$, because $B_2$ is a block. From
+$q\mid\prod B_2=\prod B_1$, the prime $q$ would divide some element of $B_1$. But every element of
+$B_1$ is smaller than $c\le q$ and at least $n_0>1$, so none is a multiple of $q$.
+
+Thus $\Span(B_2)$ contains no kept prime. If a region met $\Span(B_2)$,
+Lemma~\ref{lem:invariants} would put the whole region, and in particular its kept bounding primes,
+inside $\Span(B_2)$, a contradiction. Hence no region meets $\Span(B_2)$, and no integer of the span
+is deleted. Therefore the block is the whole ordinary interval $[c,d]$.
+
+The interval $[c,d]$ contains no prime: any prime in it would be undeleted, hence kept, contradicting
+the first paragraph. Thus $[c,d]$ is contained in a single ordinary prime gap. Its left prime is at least
+$n_0$: otherwise the prime $n_0<c$ would lie strictly between the two consecutive primes bounding
+the gap. The no-partial-gap invariant in Lemma~\ref{lem:invariants} therefore applies, and the gap is
+intact because it contains the kept integers $c,\ldots,d$. In the final set no long ordinary prime gap
+remains intact; in a current collision at stage $d$, the automatic long-gap check at stage $d$ has
+already removed the upper gap if it was long. Hence the containing gap is short. Its left endpoint is
+less than $d$, so its width is less than $\ell(d)$, and therefore $m<\ell(d)$.
+\end{proof}
+
+\begin{lemma}[Prime crossing]\label{lem:prime-crossing}
+Every kept prime $P\in\Span(B_1)$ satisfies $P\le d/2$. Consequently exactly one of the following
+alternatives holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\Span(B_1)$ contains no prime. Then $B_1$ is an ordinary interval contained in an intact
+  ordinary prime gap, crosses no region, and $k<\ell(x)$.
+  \item $B_1$ contains a kept prime. Then
+  \begin{equation}\label{eq:separation-xd}
+    d>2x-2\ell(x),
+    \qquad c>1.99x.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $P$ is a kept prime in $\Span(B_1)$, then $P\in B_1$, so $P\mid\prod B_2$. Thus $P$ divides
+some $w\in[c,d]$. Since $w>x\ge P$, one has $w\ne P$, hence $w\ge2P$ and $P\le d/2$.
+
+Suppose first that $\Span(B_1)$ contains no kept prime. If a region met the span,
+Lemma~\ref{lem:invariants} would put its kept bounding primes in the span, which is impossible. Thus
+no region meets the span, so no integer of the span is deleted. Any prime in the span would therefore
+be kept, again impossible. Hence the span contains no prime at all. It is contained in a single ordinary
+prime gap, and by Lemma~\ref{lem:invariants} that gap is intact. Since $B_1$ is a block and no integer
+in its span is deleted, $B_1=\Span(B_1)$. This intact gap lies below $d$ in a structural collision, so it
+is short; hence $k<\ell(x)$.
+
+Now suppose $B_1$ contains a kept prime $P$. Then $\min B_1\le P\le d/2$ by the first paragraph,
+so $(d/2,x]\subset\Span(B_1)$. Since all kept primes in $\Span(B_1)$ are at most $d/2$, the interval
+$(d/2,x]$ contains no kept prime. If $d\ge2x$, the first inequality in~\eqref{eq:separation-xd} is
+immediate. If $d<2x$, the interval $(d/2,x]$ is nonempty. A region cannot meet this interval:
+otherwise Lemma~\ref{lem:invariants} would place its right bounding kept prime in
+$(d/2,x]\subset\Span(B_1)$. Hence the interval contains no deleted integers, and therefore no primes
+at all. It lies in the intact ordinary prime gap containing $x$. That intact gap lies below $d$ and is
+short, so $x-d/2<\ell(x)$, proving $d>2x-2\ell(x)$.
+
+Finally, by Lemma~\ref{lem:upper-block},
+$c=d-m+1>d-\ell(d)>0.999d$ for $d\ge n_0$, while the first inequality gives
+$d>1.999x$ by the choice of $n_0$. Hence $c>1.99x$.
+\end{proof}
+
+\begin{lemma}[Binary surplus identity]\label{lem:binary-surplus}
+Suppose $B_1$ has $h+1$ maximal ordinary intervals $[a_i,b_i]$. Then
+\begin{equation}\label{eq:binary-surplus}
+  \tau=\sum_i s_2(b_i)-\sum_i s_2(a_i-1)-s_2(d)+s_2(c-1),
+\end{equation}
+where $s_2(n)$ is the binary digit sum of $n$. In particular,
+\begin{equation}\label{eq:tau-bound}
+  |\tau|\le2(h+2)(\log_2 d+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Legendre's formula $v_2(n!)=n-s_2(n)$ gives
+\[
+  v_2\!\left(\prod_{n=a}^{b}n\right)
+  =(b-a+1)-s_2(b)+s_2(a-1).
+\]
+Summing over the runs of $B_1$ and comparing with the same expression for $B_2=[c,d]$
+gives~\eqref{eq:binary-surplus}. All digit sums involved are bounded by $\log_2 d+1$.
+\end{proof}
+
+\begin{lemma}[Scale bound]\label{lem:scale-bound}
+If $B_1$ contains a kept prime, then
+\begin{equation}\label{eq:m-tau}
+  m\le1.5\tau\log x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:prime-crossing}, $c>1.99x$. Therefore
+\[
+  x^k\ge\prod B_1=\prod B_2>(1.99x)^m.
+\]
+Taking logarithms gives $\tau\log x>m\log(1.99)$, and $1/\log(1.99)<1.5$.
+\end{proof}
+
+For $Y\ge2n_0$, let
+\[
+  P_{\mathrm{sh}}(Y)
+  :=\card\{q\in(Y/2,Y]:q\text{ is prime and }q\notin A\}.
+\]
+
+\begin{lemma}[Deleted primes in a dyadic shell]\label{lem:deleted-primes}
+For all sufficiently large $Y\ge2n_0$,
+\begin{equation}\label{eq:deleted-prime-shell}
+  P_{\mathrm{sh}}(Y)
+  \ll \Lambda(2Y)H\bigl(Y+C_0\ell(Y)\bigr).
+\end{equation}
+Consequently, if for some fixed $M\ge1$
+\[
+  H(Z)\le MZ^\alpha \qquad\bigl(Z\le Y+C_0\ell(Y)\bigr),
+\]
+then
+\begin{equation}\label{eq:deleted-prime-o}
+  P_{\mathrm{sh}}(Y)=o(Y/\log Y),
+\end{equation}
+where the threshold depends only on $\varepsilon$ and $M$, not on $n_0$.
+\end{lemma}
+
+\begin{proof}
+Because $Y\ge2n_0$, every prime in $(Y/2,Y]$ lies above the fixed initial deletion. Primary gaps
+contain no primes in their interiors, and Lemma~\ref{lem:invariants} shows that every prime deleted
+above $n_0$ lies in a connector interval. Each primary gap creates at most two connectors. By
+Lemma~\ref{lem:connector-accounting}, every connector meeting $(Y/2,Y]$ has length
+$O(\Lambda(2Y))$ and has parent associated location at most $Y+C_0\ell(Y)$. Counting primes in
+each connector by its length proves~\eqref{eq:deleted-prime-shell}.
+
+Under the displayed hypothesis,
+\[
+  P_{\mathrm{sh}}(Y)
+  \ll_M Y^\alpha(\log Y)(\log_2Y)
+  =o(Y/\log Y),
+\]
+because $\alpha<1$. All constants used here are independent of $n_0$.
+\end{proof}
+
+The next two lemmas are used conditionally in the dyadic induction. Let $M\ge1$ be fixed and assume
+\begin{equation}\label{eq:seed-bound}
+  H(Z)\le MZ^\alpha
+  \qquad
+  \bigl(1\le Z\le N/2+2C_0\ell(N)\bigr).
+\end{equation}
+
+\begin{lemma}[Localization]\label{lem:localization}
+Let $N\ge d$, let $x>N^{1/5}$, and suppose $B_1$ contains a kept prime. Under
+\eqref{eq:seed-bound}, once $N$ is sufficiently large in terms of $\varepsilon$ and $M$,
+\begin{equation}\label{eq:min-b1}
+  \min B_1>x/2.
+\end{equation}
+The required threshold is independent of $n_0$.
+\end{lemma}
+
+\begin{proof}
+Every kept prime in $B_1$ divides $\prod B_2=\prod_{n=c}^{d}n$. The latter product has at most
+$m\log_2d$ prime factors counted with multiplicity. By Lemma~\ref{lem:upper-block},
+\begin{equation}\label{eq:kept-primes-upper}
+  \card\{\text{kept primes in }B_1\}
+  \le m\log_2d
+  \le\ell(d)\log_2d
+  \le2N^\theta\log_2N.
+\end{equation}
+
+Suppose that $\min B_1\le x/2$. Every element of a structural collision is at least $n_0$. If
+$x<2n_0$, then $\min B_1\ge n_0>x/2$, a contradiction. Hence $x\ge2n_0$. Every prime in
+$(x/2,x]$ which is not finally deleted is kept in the underlying set of the collision and therefore
+belongs to $B_1$. By Lemma~\ref{lem:prime-crossing}, $d>2x-2\ell(x)$, and since $d\le N$,
+\begin{equation}\label{eq:x-half-N}
+  x<N/2+\ell(N).
+\end{equation}
+Consequently
+\[
+  x+C_0\ell(x)\le N/2+2C_0\ell(N)
+\]
+for large $N$. Lemma~\ref{lem:deleted-primes} and~\eqref{eq:seed-bound} show that the number of
+finally deleted primes in $(x/2,x]$ is $o(x/\log x)$, uniformly in $n_0$. The prime number theorem
+therefore gives, for sufficiently large $x$,
+\begin{equation}\label{eq:kept-prime-lower}
+  \card\{q\in(x/2,x]:q\text{ is prime and }q\notin D\}
+  \ge\pi(x)-\pi(x/2)-o(x/\log x)
+  \ge\frac{x}{4\log x}.
+\end{equation}
+Combining~\eqref{eq:kept-primes-upper} and~\eqref{eq:kept-prime-lower} yields
+\[
+  \frac{x}{4\log x}\le2N^\theta\log_2N,
+\]
+which is impossible because $x>N^{1/5}$ and $\theta<1/5$. Thus~\eqref{eq:min-b1} holds.
+\end{proof}
+
+\begin{lemma}[At most one crossed region]\label{lem:one-region}
+Let $N\ge d$, let $x>N^{1/5}$, and assume the bound~\eqref{eq:seed-bound}. Let $h$ be the number of
+regions crossed by $B_1$. If $B_1$ contains a kept prime, and in particular if $h\ge1$, then
+\begin{equation}\label{eq:K-bound}
+  h\le1,
+  \qquad m<k\le19L(N)=:K.
+\end{equation}
+If $h=1$, and $k_1,k_2$ are the two run lengths of $B_1$ on either side of the crossed region, then
+\begin{equation}\label{eq:run-bounds}
+  k_1,k_2\le K<\Lambda(x/2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $h\ge1$, then $B_1$ contains the kept primes bounding a crossed region, so $B_1$ contains a kept
+prime. Thus, in all cases under consideration, Lemmas~\ref{lem:scale-bound} and
+\ref{lem:localization} apply. By Lemma~\ref{lem:invariants} and the discussion following
+Lemma~\ref{lem:permanent-region}, a block crossing $h$ regions has exactly $h+1$ maximal ordinary
+runs. Combining Lemma~\ref{lem:scale-bound} with Lemma~\ref{lem:binary-surplus}, for
+$d\ge n_0$,
+\begin{equation}\label{eq:k-h-bound}
+  k=m+\tau
+  \le(1+1.5\log x)\tau
+  \le(1+1.5\log d)2(h+2)(\log_2d+1)
+  \le6(h+2)L(d).
+\end{equation}
+By Lemma~\ref{lem:localization}, $\Span(B_1)\subset(x/2,x]$. Consecutive crossed regions inside this
+interval are separated by more than $\Lambda(x/2)$ kept integers, all of which lie in $B_1$. Therefore
+\begin{equation}\label{eq:h-separation}
+  k>(h-1)\Lambda(x/2),
+  \qquad h\le k/\Lambda(x/2)+1.
+\end{equation}
+Since $x>N^{1/5}$ and $d\le N$, one has $L(d)\le L(N)\le25L(x)$ for large $N$, and
+\begin{equation}\label{eq:Lambda-large}
+  \Lambda(x/2)\ge144L(N)\ge120L(d).
+\end{equation}
+If $h\ge2$, then~\eqref{eq:k-h-bound}--\eqref{eq:Lambda-large} give
+\[
+  k\le6\bigl(k/\Lambda(x/2)+3\bigr)L(d)
+  \le0.05k+18L(d),
+\]
+so $k\le19L(d)\le19L(N)$, contradicting
+$k>\Lambda(x/2)\ge144L(N)$. Hence $h\le1$. With $h\le1$,
+\eqref{eq:k-h-bound} gives $k\le18L(d)\le19L(N)$. The inequalities for $k_1,k_2$ follow from
+$k_1,k_2\le k$ and~\eqref{eq:Lambda-large}.
+\end{proof}
+
+\begin{corollary}[Curve and pinning forms]\label{cor:curve-forms}
+Let $B_1<B_2$ be a structural collision with $d\le N$ and $x>N^{1/5}$, and assume the
+bound~\eqref{eq:seed-bound}. Let $h$ be the number of regions crossed by $B_1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $m\ge2$, then $h\le1$. If $h=0$, then $B_1=[X-k+1,X]$, where $X=x$, and
+  \begin{equation}\label{eq:interval-curve}
+    \prod_{i=0}^{k-1}(X-i)=\prod_{j=0}^{m-1}(Y+j),
+    \qquad Y=c,
+  \end{equation}
+  with $3\le k$, $2\le m<k$, and $k<\ell(N)$.
+
+  \item If $m\ge2$ and $h=1$, let the crossed region have bounding primes $p^-<p^+$ and size
+  $g=p^+-p^--1$. Then
+  \begin{equation}\label{eq:pinning}
+    B_1=[p^--k_1+1,p^-]\cup[p^+,p^++k_2-1],
+  \end{equation}
+  where $k_1,k_2\le K$, and $(X,Y)=(p^-,c)$ is an integral point of
+  \begin{equation}\label{eq:crossed-curve}
+    \prod_{i=0}^{k_1-1}(X-i)
+    \prod_{j=0}^{k_2-1}(X+g+1+j)
+    =\prod_{j=0}^{m-1}(Y+j).
+  \end{equation}
+  Here $2\le m<k_1+k_2\le2K<\ell(N)$ for all sufficiently large $N$.
+
+  \item If $m=1$ and $B_1$ crosses a region, then $h=1$ and the pinning
+  formula~\eqref{eq:pinning} holds with $k_1,k_2\le K$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If $h\ge1$, then Lemma~\ref{lem:one-region} gives $h=1$ and the asserted bounds on the run lengths.
+If $h=0$, then no region meets $\Span(B_1)$, by Lemma~\ref{lem:invariants}; hence every integer in
+the span is kept and $B_1$ is an ordinary interval. If this interval contains a kept prime, then
+Lemma~\ref{lem:one-region} gives $k\le K<\ell(N)$. If it contains no kept prime, then
+Lemma~\ref{lem:prime-crossing} gives $k<\ell(x)\le\ell(N)$. For $m\ge2$,
+Lemma~\ref{lem:surplus-sign} gives $k>m$, hence $k\ge3$, and substitution gives
+\eqref{eq:interval-curve}.
+
+If $h=1$, every region meeting the span is crossed, so the unique crossed region is the only deleted
+region meeting the span. The two kept runs of $B_1$ adjacent to that region are therefore exactly
+those in~\eqref{eq:pinning}, and substitution gives~\eqref{eq:crossed-curve}. The case $m=1$ uses
+only this pinning.
+\end{proof}
+
+The two configurations isolated by Corollary~\ref{cor:curve-forms} are shown in Figure~\ref{fig:collision-forms}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.82cm,
+  every node/.style={font=\footnotesize},
+  endpoint/.style={circle,fill=black,inner sep=1.35pt},
+  block/.style={line width=2.2pt,line cap=round},
+  region/.style={draw=black!65,fill=black!12}]
+  % h = 0.
+  \node[anchor=east,font=\small] at (0.35,2.1) {\textup{(a)} $h=0$};
+  \draw[line width=0.4pt] (0.65,2.1)--(13.35,2.1);
+  \draw[block] (1.15,2.1)--(4.65,2.1);
+  \node[endpoint] at (1.15,2.1) {};
+  \node[endpoint] at (4.65,2.1) {};
+  \node[above=5pt] at (2.9,2.1) {$B_1=[X-k+1,X]$};
+  \node[below=3pt,anchor=north] at (1.15,2.1) {$X-k+1$};
+  \node[below=3pt] at (4.65,2.1) {$X=x$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (1.15,1.48)--(4.65,1.48) node[midway,below=5pt] {$k$};
+  \node at (6.45,2.1) {$\cdots$};
+  \draw[block] (8.0,2.1)--(12.35,2.1);
+  \node[endpoint] at (8.0,2.1) {};
+  \node[endpoint] at (12.35,2.1) {};
+  \node[above=5pt] at (10.175,2.1) {$B_2=[Y,Y+m-1]$};
+  \node[below=3pt] at (8.0,2.1) {$Y=c$};
+  \node[below=3pt,anchor=north] at (12.35,2.1) {$Y+m-1=d$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (8.0,1.48)--(12.35,1.48) node[midway,below=5pt] {$m$};
+
+  % h = 1.
+  \node[anchor=east,font=\small] at (0.35,-0.65) {\textup{(b)} $h=1$};
+  \draw[line width=0.4pt] (0.65,-0.65)--(13.35,-0.65);
+  \draw[block] (1.0,-0.65)--(3.55,-0.65);
+  \path[region] (3.55,-0.97) rectangle (5.9,-0.33);
+  \draw[block] (5.9,-0.65)--(8.35,-0.65);
+  \node[endpoint] at (1.0,-0.65) {};
+  \node[endpoint] at (3.55,-0.65) {};
+  \node[endpoint] at (5.9,-0.65) {};
+  \node[endpoint] at (8.35,-0.65) {};
+  \node at (4.725,-0.65) {$R$};
+  \draw[decorate,decoration={brace,amplitude=4pt}]
+    (1.0,-0.05)--(8.35,-0.05) node[midway,above=5pt] {$\Span(B_1)$};
+  \node[below=3pt] at (3.55,-0.65) {$p^-$};
+  \node[below=3pt] at (5.9,-0.65) {$p^+$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (1.0,-1.28)--(3.55,-1.28) node[midway,below=5pt] {$k_1$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (3.55,-1.28)--(5.9,-1.28) node[midway,below=5pt] {$g$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (5.9,-1.28)--(8.35,-1.28) node[midway,below=5pt] {$k_2$};
+  \node at (9.0,-0.65) {$\cdots$};
+  \draw[block] (10.0,-0.65)--(13.05,-0.65);
+  \node[endpoint] at (10.0,-0.65) {};
+  \node[endpoint] at (13.05,-0.65) {};
+  \node[above=5pt] at (11.525,-0.65) {$B_2=[c,d]$};
+  \node[below=3pt] at (10.0,-0.65) {$c$};
+  \node[below=3pt] at (13.05,-0.65) {$d$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+    (10.0,-1.28)--(13.05,-1.28) node[midway,below=5pt] {$m$};
+  \node at (6.55,-2.35) {$X=p^-,\qquad p^+=X+g+1,\qquad Y=c$};
+\end{tikzpicture}
+\caption{The collision forms after localization. In \textup{(a)}, no deleted region meets
+$\Span(B_1)$, so $B_1$ is one ordinary interval and gives~\eqref{eq:interval-curve}. In
+\textup{(b)}, the unique crossed region is $R=[p^-+1,p^+-1]$; its kept bounding primes pin the two
+runs of $B_1$ and give~\eqref{eq:crossed-curve}. In both cases the upper block
+$B_2=[c,d]$ is an ordinary interval contained in an intact prime gap. The diagram is schematic and
+not to scale.}
+\label{fig:collision-forms}
+\end{figure}
+
+
+\begin{lemma}[Ordinary-interval certificates]\label{lem:interval-certificates}
+Let $B_1=[X-k+1,X]$ and $B_2=[Y,Y+m-1]$ be ordinary intervals with $X<Y$ and
+$\prod B_1=\prod B_2$. Then $k>m$. In particular, if $m\ge2$, then $3\le k$ and the equality has
+the curve form~\eqref{eq:interval-curve}; if $m=1$, then $k\ge2$. For a type~(i) certificate selected
+at stage $d$, one also has $k<\ell(d)$.
+\end{lemma}
+
+\begin{proof}
+If $m\ge k$, compare the first $k$ factors of the upper interval with the $k$ factors of the lower
+interval; each upper factor is larger, and any remaining upper factors are at least $2$. This contradicts
+equality. Hence $k>m$. The remaining assertions follow from the definition of a type~(i) certificate,
+since the containing lower prime gap has width less than $\ell(d)$.
+\end{proof}
+
+\section{The curve input}\label{sec:algebraic}
+
+The determinant-method argument needs only the following elementary observation. No classification
+of the irreducible factors is required.
+
+\begin{lemma}[No affine-line component]\label{lem:no-line}
+Let $F,G\in\C[T]$ be nonconstant polynomials with
+\[
+  \deg F=k>m=\deg G.
+\]
+Then $F(X)-G(Y)$ has no factor of total degree $1$ in $\C[X,Y]$.
+\end{lemma}
+
+\begin{proof}
+A vertical line $X=x_0$ cannot be a component, because $F(x_0)-G(Y)$ is a nonzero polynomial of
+degree $m$ in $Y$. Every nonvertical affine line has the form $Y=\lambda X+\beta$. If
+$\lambda\ne0$, then
+\[
+  F(X)-G(\lambda X+\beta)
+\]
+has degree $k$, since $k>m$; if $\lambda=0$, the same expression is $F(X)-G(\beta)$ and again has
+degree $k$. It therefore cannot vanish identically on the line.
+\end{proof}
+
+\section{Analytic inputs}\label{sec:analytic}
+
+The form needed below is the affine-curve case of Castryck--Cluckers--Dittmann--Nguyen
+\cite[Theorem~3]{CCDN}. The dependence on the degree is explicit, and the constant depends only on
+the ambient dimension, not on the defining equations or their coefficients. For
+$z=(z_1,\ldots,z_n)\in\Z^n$ set
+\[
+  \Haff(z)=\max_i|z_i|,
+\]
+and for an affine curve $X\subset\A^n_{\Q}$ set
+\[
+  \Naff(X;B)=\card\{z\in X(\Z):\Haff(z)\le B\}.
+\]
+
+\begin{theorem}[CCDN, affine curves]\label{thm:CCDN}
+For each $n>1$ there is a constant $C_n$ such that, for every integral affine curve
+$X\subset\A^n_{\Q}$ of degree $d>0$ and every $B\ge2$,
+\begin{equation}\label{eq:CCDN}
+  \Naff(X;B)\le C_nd^3B^{1/d}(\log B+d).
+\end{equation}
+Here ``integral'' means irreducible and reduced over $\Q$; geometric irreducibility is not part of the
+hypothesis.
+\end{theorem}
+
+\begin{lemma}[Integral points on collision curves]\label{lem:curve-points}
+Let $F,G\in\Z[T]$ satisfy
+\[
+  2\le m:=\deg G<k:=\deg F\le\ell(N).
+\]
+The number of integral solutions $(X,Y)\in[0,N]^2$ to $F(X)=G(Y)$ is
+\begin{equation}\label{eq:curve-point-bound}
+  O\!\left(kN^{1/2}(\log N+1)+k^5N^{1/k}\right).
+\end{equation}
+The implicit constant is absolute apart from the constant in Theorem~\ref{thm:CCDN}.
+\end{lemma}
+
+\begin{proof}
+Factor $F(X)-G(Y)$ over $\Q$ and retain each distinct irreducible factor once. By
+Lemma~\ref{lem:no-line}, their degrees $d_1,\ldots,d_s$ satisfy $d_i\ge2$, while
+\[
+  \sum_{i=1}^{s}d_i\le k
+  \qquad\text{and}\qquad
+  s\le k/2.
+\]
+The integral zero set of $F(X)-G(Y)$ is the union of the zero sets of these factors, and each factor
+defines an integral affine curve over $\Q$. Theorem~\ref{thm:CCDN} therefore gives
+\[
+  \sum_i O\!\left(d_i^3N^{1/d_i}(\log N+d_i)\right).
+\]
+For $2\le d\le k\le\ell(N)$, the function $d^3N^{1/d}$ has a single interior minimum and hence no
+interior maximum. Its endpoint values on $[2,\ell(N)]$ satisfy
+\[
+  2^3N^{1/2}\ll N^{1/2},
+  \qquad
+  \ell(N)^3N^{1/\ell(N)}\ll N^{3\theta}\ll N^{1/2},
+\]
+so $d^3N^{1/d}\ll N^{1/2}$. This contributes $O(kN^{1/2}\log N)$. Similarly,
+$d^4N^{1/d}$ has no interior maximum on $[2,k]$, and hence
+\[
+  d^4N^{1/d}\ll N^{1/2}+k^4N^{1/k}.
+\]
+Summing over at most $k$ factors and absorbing $kN^{1/2}$ into the logarithmic term proves
+\eqref{eq:curve-point-bound}.
+\end{proof}
+
+The second analytic input is Jia's theorem on primes in almost all short intervals~\cite{Jia},
+which is stated directly for positive integers $n$. More precisely, for every sufficiently large fixed
+constant $B$, and then for every sufficiently small fixed $\delta>0$ in a range that may depend on
+$B$, all but $O_{B,\delta}(X(\log X)^{-B})$ integers $n\in(X,2X)$ have a prime in
+$(n,n+n^{1/20+\delta})$. Fix such a $B>12$, and then choose an admissible
+$0<\delta<\theta-1/20$. The interval furnished by Jia is contained in $(n,n+n^\theta]$.
+Applying the theorem on dyadic intervals down to $X^{1/2}$ and estimating the remaining
+$O(X^{1/2})$ integers trivially gives the following global discrete form.
+
+\begin{theorem}[Consequence of Jia]\label{thm:Jia}
+There is a fixed constant $B_0>10$ such that
+\begin{equation}\label{eq:exceptional-set}
+  E(X):=\card\{n\le X:(n,n+n^\theta]\text{ contains no prime}\}
+  \ll X(\log X)^{-B_0}.
+\end{equation}
+\end{theorem}
+
+For a dyadic scale $N$, let $\mathcal G_N^{\mathrm{loc}}$ be the set of long ordinary prime gaps
+$(p,p')$ with $p\in(N/2,N]$, and let $\mathcal G_N^{\mathrm{meet}}$ be the set of long gaps whose
+interiors meet $(N/2,N]$.
+
+\begin{lemma}[Long gaps]\label{lem:long-gaps}
+One has
+\begin{equation}\label{eq:long-gap-count}
+  \card\mathcal G_N^{\mathrm{loc}}
+  +\card\mathcal G_N^{\mathrm{meet}}
+  \ll N^{1-\theta}(\log N)^{-B_0}
+  =o(N^\alpha).
+\end{equation}
+Moreover, the number of integers of $(N/2,N]$ lying in interiors of gaps in
+$\mathcal G_N^{\mathrm{meet}}$ is
+\begin{equation}\label{eq:long-gap-mass}
+  O\!\left(N(\log N)^{-B_0}\right)=o(N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A gap in either family has $N/4<p\le N$ for all large $N$. This is immediate for
+$\mathcal G_N^{\mathrm{loc}}$; for $\mathcal G_N^{\mathrm{meet}}$, one has $p<N$ and $p'>N/2$, while
+Bertrand's postulate gives $p'<2p$ and hence $p>N/4$. Choose $\rho=0.4$. Since $\theta<1/9$,
+\begin{equation}\label{eq:rho-condition}
+  \rho+3^\theta<2\cdot8^{-\theta}.
+\end{equation}
+Indeed, the left side is at most $0.4+3^{1/9}<1.531$, whereas the right side is at least
+$2\cdot8^{-1/9}=2^{2/3}>1.587$.
+
+Let $(p,p')$ belong to either family and let $1\le r\le\lfloor\rho N^\theta\rfloor$. Put $n=p+r$.
+Then $n\le3N$, and~\eqref{eq:rho-condition} gives
+\[
+  n+n^\theta
+  \le p+\rho N^\theta+(3N)^\theta
+  <p+2p^\theta
+  \le p'.
+\]
+Thus every such $n$ is counted by $E(3N)$. The intervals of $n$ supplied by distinct prime gaps are
+disjoint. Theorem~\ref{thm:Jia} therefore gives, for each of the two families,
+\[
+  \card\mathcal G\,N^\theta
+  \ll E(3N)
+  \ll N(\log N)^{-B_0},
+\]
+which proves~\eqref{eq:long-gap-count}. The final equality there uses
+$1-\theta=\alpha-\varepsilon<\alpha$.
+
+Let $M_N$ be the number of integers in $(N/2,N]$ lying in the interiors of gaps in
+$\mathcal G_N^{\mathrm{meet}}$. If such an integer $n$ satisfies $n+N^\theta<p'$, then
+$n+n^\theta<p'$, so $n$ is counted by $E(N)$. The remaining integers in each gap occupy at most
+$\lceil N^\theta\rceil+1$ positions before $p'$. Hence
+\[
+  M_N
+  \le E(N)+O\!\left(N^\theta\card\mathcal G_N^{\mathrm{meet}}\right)
+  \ll N(\log N)^{-B_0},
+\]
+proving~\eqref{eq:long-gap-mass}.
+\end{proof}
+
+\section{Counting certificates}\label{sec:certificates}
+
+A certificate gap is selected because of a certificate $(B_1,B_2)$ satisfying
+\eqref{eq:certificate-equality}, with $B_2=[c,d]$ and $d$ equal to the sweep index. A type~(ii)
+certificate is a genuine collision in the current set $A_d$ after the automatic check at stage $d$. A
+type~(i) certificate has an ordinary-interval lower block; it is not necessarily a block of $A_d$, and
+it will be counted using Lemma~\ref{lem:interval-certificates}. The estimates below count selected
+certificate gaps, but the proof overcounts possible certificates.
+
+Fix a dyadic scale $N$ and count certificates with
+\[
+  d\in(N/2,N].
+\]
+Assume the seed bound~\eqref{eq:seed-bound} with $M=2$, so that the structural lemmas apply to
+type~(ii) certificates whenever $x>N^{1/5}$; type~(i) interval certificates are handled separately by
+Lemma~\ref{lem:interval-certificates}. Set
+\begin{equation}\label{eq:KT}
+  K=19L(N),
+  \qquad T=N^{1/3}.
+\end{equation}
+For all sufficiently large $N$, one has $2K<\ell(N)$.
+
+\begin{lemma}[Certificate count]\label{lem:certificate-count}
+For all sufficiently large $N$, the following overcounting bounds hold for selected certificate gaps
+with $d\in(N/2,N]$:
+\begin{align}
+  C_a:=\{x\le N^{1/5}\}
+    &:\quad O(N^{3/5}\log N), \label{eq:Ca}\\
+  C_b:=\{x>N^{1/5},\ m=1,\ B_1\text{ an interval}\}
+    &:\quad O(N^{1/2}\log N), \label{eq:Cb}\\
+  C_c:=\{x>N^{1/5},\ m=1,\ B_1\text{ crosses a region},\ g\le T\}
+    &:\quad O(N^{1/2}TK^2), \label{eq:Cc}\\
+  C_d:=\{x>N^{1/5},\ m=1,\ B_1\text{ crosses a region},\ g>T\}
+    &:\quad O((N/T)K^2), \label{eq:Cd}\\
+  C_e:=\{x>N^{1/5},\ m\ge2,\ B_1\text{ an interval}\}
+    &:\quad O(\ell(N)^3N^{1/2}\log N+\ell(N)^7), \label{eq:Ce}\\
+  C_f:=\{x>N^{1/5},\ m\ge2,\ B_1\text{ crosses a region},\ g\le T\}
+    &:\quad O(K^4TN^{1/2}\log N), \label{eq:Cf}\\
+  C_g:=\{x>N^{1/5},\ m\ge2,\ B_1\text{ crosses a region},\ g>T\}
+    &:\quad O((N/T)K^3). \label{eq:Cg}
+\end{align}
+Consequently the number of selected certificate gaps in the shell is
+\begin{equation}\label{eq:certificate-total}
+  O\!\left(N^{5/6}(\log N)^9+N^{7\theta}\right)=o(N^\alpha).
+\end{equation}
+The implied constants and the lower threshold depend only on $\varepsilon$, not on $n_0$.
+\end{lemma}
+
+\begin{proof}
+The listed classes are exhaustive for the overcount. A selected certificate with $x\le N^{1/5}$ is
+counted in $C_a$. Hence assume $x>N^{1/5}$. If $m=1$ and $B_1$ is an ordinary interval, it is
+counted in $C_b$; otherwise a type~(ii) certificate must have $B_1$ crossing a region, and
+Corollary~\ref{cor:curve-forms}(c) puts it in $C_c$ or $C_d$ according as the crossed-region size $g$
+is at most $T$ or exceeds $T$. If $m\ge2$, type~(i) certificates and type~(ii) certificates with no
+crossed region are counted in $C_e$; by Corollary~\ref{cor:curve-forms}(a),(b), every remaining
+type~(ii) certificate crosses exactly one region and is counted in $C_f$ or $C_g$ according as
+$g\le T$ or $g>T$. The estimates below may overcount possible certificates and need not be
+disjoint.
+
+For~\eqref{eq:Ca}, the lower set $B_1$ is determined by its two endpoints: in a type~(i) certificate it
+is an ordinary interval, and in a type~(ii) certificate Corollary~\ref{cor:stability} identifies the current
+kept set below $N^{1/5}$ with the final set throughout the dyadic block, since
+$N^{1/5}<d-W(d)$ for $d\in(N/2,N]$ and large $N$. Thus there are at most $N^{2/5}$ choices for
+$B_1$. Once $V=\prod B_1$ is fixed, for each $m$ there is at most one interval $[c,c+m-1]$ with
+product $V$, since that product is strictly increasing in $c$. Also
+$m\le\log_2V\ll N^{1/5}\log N$. This proves~\eqref{eq:Ca}.
+
+For~\eqref{eq:Cb}, $d=\prod B_1\le N$ and $B_1$ is an interval of length at least $2$, by
+Lemma~\ref{lem:surplus-sign} in the type~(ii) case and by
+Lemma~\ref{lem:interval-certificates} in the type~(i) case. Intervals of length $2$ contribute
+$O(\sqrt N)$ possibilities, and intervals of length at least $3$ have first element at most $N^{1/3}$
+and length $O(\log N)$. This gives $O(N^{1/2}\log N)$.
+
+For~\eqref{eq:Cc}, Corollary~\ref{cor:curve-forms} gives the pinning
+\begin{equation}\label{eq:pinning-count}
+  B_1=[p^--k_1+1,p^-]\cup[p^+,p^++k_2-1],
+  \qquad p^+=p^-+g+1,
+\end{equation}
+with $k_1,k_2\le K$. Since $m=1$, $d=\prod B_1\le N$, so $p^-p^+\le N$ and in particular
+$p^-\le\sqrt N$. There are $O(\sqrt N)$ choices for $p^-$, $O(T)$ choices for $g$, and $O(K^2)$
+choices for $(k_1,k_2)$.
+
+For~\eqref{eq:Cd}, the certificate is of type~(ii), so $x<d-W(d)$. The right bounding prime of the
+crossed region is at most $x$, by Lemma~\ref{lem:invariants}. Lemma~\ref{lem:permanent-region}
+therefore shows that the region is permanent. Permanent regions of size greater than $T$ contained
+in $[1,N]$ are disjoint, so there are at most $N/T$ of them. For each such region,
+$(k_1,k_2)$ determines $B_1$, giving $O((N/T)K^2)$.
+
+For~\eqref{eq:Ce}, Corollary~\ref{cor:curve-forms} gives the curve~\eqref{eq:interval-curve} for
+type~(ii) interval certificates, and Lemma~\ref{lem:interval-certificates} gives the same curve for
+type~(i) interval certificates. In both cases $3\le k<\ell(N)$ and $2\le m<k$. Summing
+Lemma~\ref{lem:curve-points} over these parameters gives
+\[
+  \sum_{k<\ell(N)}\sum_{m<k}
+  O\!\left(kN^{1/2}\log N+k^5N^{1/k}\right)
+  =O\!\left(\ell(N)^3N^{1/2}\log N+\ell(N)^7\right).
+\]
+For the second term, after summing over $m$ it is enough to bound
+$\sum_{k<\ell(N)}k^6N^{1/k}$. The range $k\le\log N$ contributes
+$O((\log N)^7N^{1/3})$, which is absorbed by the first term, while for $k>\log N$ one has
+$N^{1/k}=O(1)$, giving $O(\ell(N)^7)$.
+
+For~\eqref{eq:Cf}, use the crossed-region curves~\eqref{eq:crossed-curve}. There are $O(K^3T)$
+choices of $(k_1,k_2,m,g)$ with $g\le T$ and
+$2\le m<q:=k_1+k_2\le2K<\ell(N)$. Lemma~\ref{lem:curve-points} gives, for each such curve,
+\[
+  O\!\left(qN^{1/2}\log N+q^5N^{1/q}\right).
+\]
+The function $u\mapsto5\log u+(\log N)/u$ has a single interior minimum, so its maximum on
+$3\le u\le2K$ occurs at an endpoint. Hence
+\[
+  q^5N^{1/q}
+  \le\max\left\{3^5N^{1/3},(2K)^5N^{1/(2K)}\right\}
+  =O(N^{1/3}+K^5),
+\]
+because $N^{1/(2K)}=O(1)$. Since $K$ is polylogarithmic in $N$, this is absorbed by
+$O(KN^{1/2}\log N)$. Thus each curve contributes $O(KN^{1/2}\log N)$ points, and multiplication
+by $O(K^3T)$ proves~\eqref{eq:Cf}.
+
+For~\eqref{eq:Cg}, the crossed region is permanent by the same argument as in the proof of
+\eqref{eq:Cd}. There are at most $N/T$ permanent regions of size greater than $T$ in $[1,N]$. For
+each such region there are $O(K^2)$ choices of $(k_1,k_2)$ and $O(K)$ choices of $m$; once these
+are fixed, $B_1$ is fixed and the upper interval of length $m$ is unique if it exists. This proves
+\eqref{eq:Cg}.
+
+With $T=N^{1/3}$ and $K=O((\log N)^2)$, the bounds sum to
+\[
+  O\!\left(N^{5/6}(\log N)^9+N^{7\theta}\right).
+\]
+Since $7\theta<7/9<5/6<9/10=\alpha$, this proves~\eqref{eq:certificate-total}. The uniformity follows
+from Lemma~\ref{lem:localization}, whose threshold is uniform for the fixed seed constant $M=2$.
+\end{proof}
+
+\section{Density and elimination of all collisions}\label{sec:density}
+
+Write
+\[
+  D(X)=|D\cap[1,X]|,
+\]
+and, for a dyadic scale $N$, put $I_N=(N/2,N]$. The following shell bookkeeping follows from
+Lemma~\ref{lem:locality}.
+
+\begin{lemma}[Dyadic shell bookkeeping]\label{lem:shell-bookkeeping}
+There is an absolute constant $C_1$ such that, for every large dyadic $N$, the following hold.
+\begin{enumerate}
+  \item If a certificate deletion at stage $d$ creates a deleted integer in $I_N$, then
+  \[
+    d\in[N/2-C_1W(N),N+C_1W(N)].
+  \]
+  Its primary gap has interior size $O(\ell(N))$, and its two possible connectors have total length
+  $O(\Lambda(N))$.
+
+  \item If a connector created by an automatic long gap meets $I_N$, then the parent long gap has
+  interior meeting
+  \[
+    [N/2-C_1\Lambda(N),N+C_1\Lambda(N)],
+  \]
+  and that connector has length $O(\Lambda(N))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part~(i), use the locality window~\eqref{eq:locality-window}. If
+$[d-W(d),d+W(d)]$ meets $I_N$, then $d\asymp N$ and hence $W(d)\le C_1W(N)$ for a suitable
+constant $C_1$. Since the certificate gap is short, its interior size is $O(\ell(N))$, and
+Lemma~\ref{lem:locality} gives the connector bound.
+
+For part~(ii), a connector meeting $I_N$ has length $O(\Lambda(N))$ by the same argument as in
+Lemma~\ref{lem:connector-accounting}; its endpoint adjacent to the parent long gap is therefore within
+$O(\Lambda(N))$ of $I_N$. The parent long gap has interior immediately adjacent to that endpoint, so
+its interior meets the displayed enlarged shell.
+\end{proof}
+
+The estimates above are uniform in the prime parameter $n_0$. By
+Lemma~\ref{lem:certificate-count}, Lemma~\ref{lem:long-gaps}, and the uniformity statement in
+Lemma~\ref{lem:localization}, there are constants $C$ and $N_*$, depending only on $\varepsilon$,
+such that the following holds. Whenever $N\ge N_*$ is dyadic and the seed bound
+\eqref{eq:seed-bound} holds with $M=2$, one has
+\begin{equation}\label{eq:uniform-shell}
+  H(N)-H(N/2)
+  \le C\!\left(
+    N^{5/6}(\log N)^9
+    +N^{7\theta}
+    +N^{1-\theta}(\log N)^{-B_0}
+  \right).
+\end{equation}
+The three terms on the right are $o(N^\alpha)$. Enlarge $N_*$ so that the right side of
+\eqref{eq:uniform-shell} is at most $(1-2^{-\alpha})N^\alpha$ for every dyadic $N\ge N_*$, and so that all
+elementary lower-threshold requirements used earlier also hold. Now choose a prime $n_0\ge N_*$
+and instantiate the construction with this value of $n_0$.
+
+We first prove
+\begin{equation}\label{eq:H-preliminary}
+  H(X)\ll X^\alpha.
+\end{equation}
+Let $N$ run over powers of $2$. We prove by induction that
+\begin{equation}\label{eq:H-dyadic}
+  H(N)\le N^\alpha
+\end{equation}
+for every dyadic $N\ge n_0$. Suppose this is known at all smaller dyadic scales. If $Z\le N/2$ and
+$Z<n_0$, then $H(Z)=0$. If $n_0\le Z\le N/2$, let $M_Z$ be the least dyadic number at least $Z$;
+then $M_Z\le N/2$ and
+\[
+  H(Z)\le H(M_Z)\le M_Z^\alpha\le2^\alpha Z^\alpha<2Z^\alpha.
+\]
+If
+\[
+  N/2<Z\le N/2+2C_0\ell(N),
+\]
+then the additional interval contains only $O(\ell(N))$ possible associated locations: at any integer
+there is at most one certificate location and at most one automatic-gap location. Thus
+\[
+  H(Z)\le H(N/2)+O(\ell(N))
+  \le(N/2)^\alpha+O(N^\theta)
+  \le2Z^\alpha
+\]
+for large $N$. Hence the seed bound~\eqref{eq:seed-bound} holds throughout the shell with $M=2$.
+Applying~\eqref{eq:uniform-shell},
+\[
+  H(N)
+  \le H(N/2)+(1-2^{-\alpha})N^\alpha
+  \le(N/2)^\alpha+(1-2^{-\alpha})N^\alpha
+  =N^\alpha.
+\]
+For the first dyadic $N\ge n_0$, one has $N/2<n_0$ and therefore $H(N/2)=0$, so the induction
+starts. This proves~\eqref{eq:H-dyadic}, and monotonicity gives~\eqref{eq:H-preliminary} for all $X$.
+
+The dyadic estimate~\eqref{eq:H-dyadic} and monotonicity give $H(Z)<2Z^\alpha$ for every
+$Z\ge n_0$. Thus the seed bound holds with $M=2$ on every sufficiently large shell, and
+Lemma~\ref{lem:certificate-count} gives
+\begin{equation}\label{eq:certificate-shell-little-o}
+  \card\{\text{selected certificate gaps with }d\in(N/2,N]\}=o(N^\alpha),
+\end{equation}
+while Lemma~\ref{lem:long-gaps}, applied to $\mathcal G_N^{\mathrm{loc}}$, gives $o(N^\alpha)$ automatic
+primary gaps with associated locations in the same shell. Consequently
+\begin{equation}\label{eq:H-shell-sharp}
+  H(N)-H(N/2)=o(N^\alpha).
+\end{equation}
+Dyadic summation yields
+\begin{equation}\label{eq:H-sharp}
+  H(X)=o(X^{9/10}).
+\end{equation}
+
+It remains to estimate deleted integers in $I_N$. The interiors of automatic long gaps meeting $I_N$
+contribute $o(N)$ by~\eqref{eq:long-gap-mass}. By Lemma~\ref{lem:shell-bookkeeping}, connectors
+attached to automatic long gaps meeting $I_N$ come from long gaps whose interiors meet a shell
+enlarged by $O(\Lambda(N))$. For large $N$ this enlarged shell is contained in $(N/4,2N]$, the
+union of three dyadic shells. Lemma~\ref{lem:long-gaps} gives
+$O(N^{1-\theta}(\log N)^{-B_0})$ possible parent gaps. Their connector contribution is
+\[
+  O\!\left(\Lambda(N)N^{1-\theta}(\log N)^{-B_0}\right)=o(N).
+\]
+
+For certificate gaps with associated locations in $I_N$, the selected upper gap has interior size
+$O(\ell(N))$. Multiplying the bounds~\eqref{eq:Ca}--\eqref{eq:Cg} by $\ell(N)$ gives, up to
+polylogarithmic factors, the powers
+\begin{equation}\label{eq:interior-powers}
+  N^{\theta+3/5},\quad
+  N^{\theta+1/2},\quad
+  N^{\theta+5/6},\quad
+  N^{\theta+2/3},\quad
+  N^{4\theta+1/2}+N^{8\theta},\quad
+  N^{\theta+5/6},\quad
+  N^{\theta+2/3}.
+\end{equation}
+Every exponent in~\eqref{eq:interior-powers} is strictly less than $1$: in particular,
+$4\theta+1/2<17/18$, $8\theta<8/9$, and $\theta+5/6<17/18$. Hence these certificate interiors
+contribute $o(N)$. Their connector intervals contribute, by
+\eqref{eq:certificate-shell-little-o},
+\begin{equation}\label{eq:certificate-connectors}
+  O(\Lambda(N))\,o(N^{9/10})=o(N).
+\end{equation}
+
+By Lemma~\ref{lem:shell-bookkeeping}, certificate stages outside $I_N$ that can still affect $I_N$
+have associated locations in two endpoint strips of total length $O(W(N))$. There is at most one
+selected certificate per stage, and each such stage contributes $O(\ell(N)+\Lambda(N))$ deleted
+integers. The endpoint contribution is therefore
+\[
+  O\bigl(W(N)\ell(N)+W(N)\Lambda(N)\bigr)=o(N).
+\]
+Combining the automatic and certificate contributions gives
+\begin{equation}\label{eq:D-shell}
+  D(N)-D(N/2)=o(N).
+\end{equation}
+A final dyadic summation gives
+\begin{equation}\label{eq:D-density}
+  D(X)=o(X).
+\end{equation}
+In particular, $A$ has natural density one.
+
+It remains to prove that $A$ has no collision. Suppose to the contrary that $B_1<B_2$ is a collision
+in the final set $A$, and use the notation~\eqref{eq:collision-notation}. By
+Lemma~\ref{lem:upper-block}, $B_2=[c,d]$ lies in an intact ordinary prime gap of the final set. This
+gap was never deleted. Thus, after the automatic long-gap check at stage $d$, it was still intact and
+$B_2$ was an admissible upper interval for the certificate check.
+
+If
+\begin{equation}\label{eq:stable-final-case}
+  x<d-W(d),
+\end{equation}
+then Corollary~\ref{cor:stability} shows that $A_d$ and $A$ agree on $\Span(B_1)$, so $B_1$ was a
+type~(ii) lower certificate at stage $d$. If instead~\eqref{eq:stable-final-case} fails and $B_1$ contains
+a kept prime, then Lemma~\ref{lem:prime-crossing} gives
+\[
+  c>1.99x\ge1.99(d-W(d))>d
+\]
+for $d\ge n_0$, which is impossible. Hence $B_1$ contains no prime at all; by
+Lemma~\ref{lem:prime-crossing} it is an ordinary interval contained in an intact ordinary prime gap.
+That gap lies below $d$ and survives to the final set, so it is short and has width less than
+$\ell(d)$. Thus $B_1$ was a type~(i) lower certificate at stage $d$.
+
+In either case at least one admissible certificate existed at stage $d$. If several existed, the
+deterministic rule might have selected a different one, but every admissible upper interval at that
+stage ends at $d$ and lies in the same currently intact ordinary prime gap containing $d$. Therefore,
+whichever certificate was selected, Step~1 would have deleted that gap, contradicting its survival in
+the final set. Hence $A$ has no collisions. By Lemma~\ref{lem:cancellation}, no two finite consecutive
+products in the increasing enumeration of $A$ are equal. This proves Theorem~\ref{thm:main}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+During the preparation and revision of this work, the author used OpenAI's GPT-5.6 and Anthropic's
+Claude Opus 4.8 to assist with critical review of proofs, consistency checking, proofreading, and
+editorial revision. The author reviewed and evaluated all model-generated output, made all final
+mathematical and editorial decisions, and takes full responsibility for the content of the manuscript.
+No AI system is listed as an author.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{BST}
+F.~Beukers, T.~N. Shorey, and R.~Tijdeman,
+\emph{Irreducibility of polynomials and arithmetic progressions with equal products of terms},
+in K.~Gy\H{o}ry, H.~Iwaniec, and J.~Urbanowicz (eds.),
+\emph{Number Theory in Progress}, vol.~1, de Gruyter, Berlin, 1999, 11--26,
+\url{https://doi.org/10.1515/9783110285581.11}.
+
+\bibitem{ErdosProblem421}
+T.~F. Bloom,
+\emph{Erd\H{o}s Problem 421},
+\url{https://www.erdosproblems.com/421}, accessed July 9, 2026.
+
+\bibitem{CCDN}
+W.~Castryck, R.~Cluckers, P.~Dittmann, and K.~H. Nguyen,
+\emph{The dimension growth conjecture, polynomial in the degree and without logarithmic factors},
+Algebra \& Number Theory \textbf{14} (2020), no.~8, 2261--2294,
+\url{https://doi.org/10.2140/ant.2020.14.2261}.
+
+\bibitem{ErdosGraham}
+P.~Erd\H{o}s and R.~L. Graham,
+\emph{Old and new problems and results in combinatorial number theory},
+Monographies de L'Enseignement Math\'ematique, vol.~28,
+Universit\'e de Gen\`eve, Geneva, 1980.
+
+\bibitem{Jia}
+C.~Jia,
+\emph{Almost all short intervals containing prime numbers},
+Acta Arith. \textbf{76} (1996), no.~1, 21--84,
+\url{https://doi.org/10.4064/aa-76-1-21-84}.
+
+\end{thebibliography}
+\end{document}

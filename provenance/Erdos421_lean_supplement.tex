@@ -1,0 +1,582 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage{fontspec}
+\usepackage{url}
+\setmainfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\newfontfamily\mathscriptfallback{Latin Modern Math}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,array}
+\usepackage{fancyvrb}
+\usepackage{newunicodechar}
+\usepackage{enumitem}
+\usepackage{microtype}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+
+% DejaVu Sans Mono lacks U+1D4DD (Lean's neighbourhood-filter notation); take it from Latin Modern Math.
+\newunicodechar{𝓝}{{\mathscriptfallback 𝓝}}
+
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\newcommand{\module}[1]{\texttt{#1}}
+\DefineVerbatimEnvironment{leancode}{Verbatim}{fontsize=\small,frame=lines,framesep=2mm,rulecolor=\color{gray},codes={\catcode"1D4DD=13}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+
+\title{Lean 4 formalization of the argument in\\
+\emph{Distinct consecutive products in a density-one set via prime-gap deletions}}
+\author{Ryan Kielhorn}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This supplement documents a machine-checked formalization, in Lean~4 with Mathlib, of the proof of
+Theorem~1 of the accompanying paper~\cite{paper}. The formal development defines the deletion
+construction of Section~2 of that paper, proves the structural and counting results needed for its
+main conclusion, and derives Theorem~1 from two
+explicitly stated hypotheses: the affine-curve estimate of Castryck, Cluckers, Dittmann and
+Nguyen~\cite{ccdn}, quoted in the paper as Theorem~19, and the prime-existence consequence of Jia's
+theorem on primes in almost all short intervals~\cite{jia}, quoted in Section~5 of the paper. The two
+cited results are not formalized; they enter the final theorem as hypotheses, and an axiom audit shows
+that every proof in the development depends only on the standard axioms of Lean. The supplement states
+the formal theorem and its hypotheses, records the correspondence between the paper and the Lean
+declarations, lists the points at which the formal proof departs from the text, and describes the
+verification procedure. Some intermediate estimates are replaced by sufficient variants; the claim
+is a formal proof of the main conclusion from the cited inputs, not a verbatim formalization of every
+displayed estimate in the paper.
+\end{abstract}
+
+\section{Scope and main result}
+
+The Lean library \lean{Erdos421} accompanies~\cite{paper}. It consists of 142 modules in the directory
+\module{Erdos421/}, a root module \module{Erdos421.lean} importing all of them, and an audit file
+\module{Audit.lean}. All declarations live in the namespace \lean{Erdos421}. The library is built
+against Lean~4~\cite{lean4} version \lean{v4.19.0} and Mathlib~\cite{mathlib} at the commit
+\begin{center}\lean{c44e0c8ee63ca166450922a373c7409c5d26b00b}\end{center}
+both are pinned in the project files.
+
+The final theorem of the development is stated in \module{Erdos421/SourceConclusion.lean}:
+\begin{leancode}
+theorem main_of_cited_analytic_inputs
+    (hJ : JiaShortIntervalBound) (hCCDN : CCDNPlaneBound) : MainStatement
+\end{leancode}
+\newpage
+The conclusion is the proposition defined in \module{Erdos421/Statement.lean}:
+\begin{leancode}
+noncomputable def countingFunction (A : Set ℕ) (N : ℕ) : ℕ := by
+  classical
+  exact ((Finset.Icc 1 N).filter (fun n => n ∈ A)).card
+
+def DensityOne (A : Set ℕ) : Prop :=
+  Tendsto (fun N : ℕ => (countingFunction A N : ℝ) / (N : ℝ)) atTop (𝓝 1)
+
+def MainStatement : Prop :=
+  ∃ d : ℕ → ℕ, StrictMono d ∧ 1 ≤ d 0 ∧ DensityOne (Set.range d) ∧
+    {uv : ℕ × ℕ | uv.1 ≤ uv.2}.InjOn
+      (fun uv => ∏ i ∈ Finset.Icc uv.1 uv.2, d i)
+\end{leancode}
+Here \lean{countingFunction A N} is the number of elements of $A$ in $[1,N]$, so \lean{DensityOne A}
+states that $|A\cap[1,N]|/N\to 1$ as $N\to\infty$ through the positive integers, which is the notion of
+natural density one in Section~1 of~\cite{paper}. Integer cutoffs suffice: for a real cutoff $X$, set
+$N=\lfloor X\rfloor$ and use $N/X\to 1$. A witness \lean{d} of \lean{MainStatement} is a
+strictly increasing sequence of positive integers, indexed from~$0$, whose range has natural density
+one and whose inclusive consecutive products $d_u d_{u+1}\cdots d_v$ ($u\le v$) are pairwise distinct
+as functions of the pair $(u,v)$. Up to the choice of starting index this is precisely the conclusion
+of Theorem~1 of~\cite{paper}, and the sequence produced by the proof is the increasing enumeration of
+the set~$A$ constructed there.
+
+The two hypotheses \lean{JiaShortIntervalBound} and \lean{CCDNPlaneBound} are definitions of
+propositions, stated in full in Section~\ref{sec:hyp}. They are not axioms of the development: the
+two propositions appear as ordinary arguments of the final theorem. The audit described in
+Section~\ref{sec:verif} checks the transitive axiom dependencies of every public theorem. No unconditional term of type
+\lean{MainStatement} is part of the development.
+
+The hypotheses are needed only for the density part of the argument. The absence of collisions in the
+constructed set is proved without them (\module{Erdos421/Paper.lean}):
+\begin{leancode}
+theorem eventually_manuscript_no_block_collision :
+    ∃ N₀ : ℕ, ∀ n₀ : ℕ, N₀ ≤ n₀ → n₀.Prime →
+      ∀ B₁ B₂ : Finset ℕ,
+        IsBlock (sweepFinal (manuscriptParameters n₀)) B₁ →
+        IsBlock (sweepFinal (manuscriptParameters n₀)) B₂ →
+        Below B₁ B₂ → product B₁ ≠ product B₂
+\end{leancode}
+Here \lean{sweepFinal (manuscriptParameters n₀)} is the set $A$ of~\cite{paper} for the prime cutoff
+$n_0$, \lean{IsBlock A B} states that $B$ is a nonempty finite set of consecutive elements of $A$,
+\lean{Below B₁ B₂} states that every element of $B_1$ is smaller than every element of $B_2$, and
+\lean{product} is the product of the elements. Under the two hypotheses,
+\lean{density_of_cited_analytic_inputs} (\module{SourceConclusion}) proves that
+\lean{sweepFinal (manuscriptParameters n₀)} has density one for every sufficiently large prime $n_0$,
+and \lean{main_of_manuscript_density} (\module{Paper}) combines density, the enumeration of a
+density-one set, collision elimination and Lemma~7 of~\cite{paper} into \lean{MainStatement}.
+
+\section{The two hypotheses}\label{sec:hyp}
+
+\subsection{The affine-curve estimate}
+
+Theorem~19 of~\cite{paper} is the affine-curve case of~\cite[Theorem~3]{ccdn}. The development uses
+its plane case, at integer radii, in the form (\module{Erdos421/PlanePointCounts.lean})
+\begin{leancode}
+def planeIntPoints (P : MvPolynomial (Fin 2) ℚ) (N : ℕ) : Finset (ℤ × ℤ) := by
+  classical
+  exact ((Icc (-(N : ℤ)) N).product (Icc (-(N : ℤ)) N)).filter
+    (fun xy => eval ![(xy.1 : ℚ), (xy.2 : ℚ)] P = 0)
+
+def CCDNPlaneBound : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ P : MvPolynomial (Fin 2) ℚ, Irreducible P →
+    ∀ N : ℕ, 2 ≤ N →
+      ((planeIntPoints P N).card : ℝ) ≤
+        C * (P.totalDegree : ℝ) ^ (3 : ℕ) * (N : ℝ) ^ (1 / (P.totalDegree : ℝ)) *
+          (Real.log N + P.totalDegree)
+\end{leancode}
+A polynomial $P\in\mathbb{Q}[X,Y]$ that is irreducible in Lean's sense is nonzero, is not a unit, and
+has no factorization into two non-units; its zero locus is an integral affine plane curve of degree
+$d\ge 1$ (\lean{P.totalDegree}), and \lean{planeIntPoints P N} is the set of its integral points $z$ with
+$H_{\mathrm{aff}}(z)\le N$. Thus \lean{CCDNPlaneBound} asserts that
+\[
+N_{\mathrm{aff}}(X;N)\le C\,d^{3}N^{1/d}(\log N+d)
+\]
+for every integral plane curve $X\subset\mathbb{A}^2_{\mathbb{Q}}$ and every integer $N\ge 2$, with one
+constant $C$ independent of the curve. This is Theorem~19 of~\cite{paper} for $n=2$ and $B=N$, and it
+is implied by that theorem.
+
+The development derives from it the separated-variable estimate of Lemma~20 of~\cite{paper}
+(module \module{CCDNReduction}):
+\begin{leancode}
+theorem collisionCurveBound_of_ccdn (hccdn : CCDNPlaneBound) :
+    CollisionCurveBound manuscriptTheta
+\end{leancode}
+where (\module{Erdos421/AnalyticObligations.lean})
+\begin{leancode}
+noncomputable def curvePointCount (F G : ℤ[X]) (N : ℕ) : ℕ := by
+  classical
+  exact (((Finset.Icc 0 N).product (Finset.Icc 0 N)).filter
+    (fun xy => F.eval (xy.1 : ℤ) = G.eval (xy.2 : ℤ))).card
+
+def CollisionCurveBound (θ : ℝ) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ N : ℕ, N₀ ≤ N →
+    ∀ F G : ℤ[X], 2 ≤ G.natDegree → G.natDegree < F.natDegree →
+    (F.natDegree : ℝ) ≤ 2 * (N : ℝ) ^ θ →
+    (curvePointCount F G N : ℝ) ≤ C *
+      ((F.natDegree : ℝ) * (N : ℝ) ^ (1 / 2 : ℝ) * (Real.log N + 1) +
+        (F.natDegree : ℝ) ^ (5 : ℕ) * (N : ℝ) ^ (1 / (F.natDegree : ℝ)))
+\end{leancode}
+\lean{CollisionCurveBound manuscriptTheta} is the bound (5.2) of~\cite{paper} for integral solutions
+$(X,Y)\in[0,N]^2$ of $F(X)=G(Y)$, with $2\le\deg G<\deg F\le\ell(N)$, at $\theta=101/1000$. The proof
+factors $F(X)-G(Y)$ into irreducibles over $\mathbb{Q}$ (\lean{planeFactors}), excludes factors of
+degree one by Lemma~18 (\lean{planeCollision_no_degree_one_factor}), bounds the number of factors
+and the sum of their degrees, and applies the endpoint estimate for $d^3N^{1/d}$ on $[2,2\ell(N)]$.
+
+\subsection{Primes in almost all short intervals}
+
+Jia's theorem~\cite{jia} is used in~\cite{paper} through the statement quoted in Section~5 there: for
+every sufficiently large fixed constant $B$, and then for every sufficiently small fixed $\delta>0$ in a
+range that may depend on $B$, all but $O_{B,\delta}(X(\log X)^{-B})$ integers $n\in(X,2X)$ have a prime
+in $(n,n+n^{1/20+\delta})$. The development states exactly this prime-existence consequence
+(\module{Erdos421/JiaSourceReduction.lean}):
+\begin{leancode}
+def openPrimeExceptional (θ : ℝ) (n : ℕ) : Prop :=
+  ¬ ∃ p : ℕ, p.Prime ∧ n < p ∧ (p : ℝ) < (n : ℝ) + (n : ℝ) ^ θ
+
+def jiaOpenExceptions (θ : ℝ) (N : ℕ) : Finset ℕ := by
+  classical
+  exact (Ioo N (2 * N)).filter (openPrimeExceptional θ)
+
+def JiaShortIntervalBound : Prop :=
+  ∃ B₀ : ℝ, ∀ B : ℝ, B₀ ≤ B → ∃ δ₀ : ℝ, 0 < δ₀ ∧
+    ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∃ C : ℝ, 0 < C ∧
+      ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ N : ℕ, N₀ ≤ N →
+        ((jiaOpenExceptions (1 / 20 + δ) N).card : ℝ) ≤
+          C * (N : ℝ) * (Real.log N) ^ (-B)
+\end{leancode}
+\lean{jiaOpenExceptions γ N} is the set of integers $n$ with $N<n<2N$ for which no prime $p$ satisfies
+$n<p<n+n^{\gamma}$. The quantifier order matches the quoted statement: the threshold for $\delta$ may
+depend on $B$, and the constant and the starting point may depend on both. Jia's theorem gives a
+quantitative lower bound for the number of primes in the interval, which is stronger than this
+prime-existence statement.
+
+The development derives from it Theorem~21 of~\cite{paper} in the following form
+(modules \module{AnalyticObligations} and \module{JiaSourceReduction}):
+\begin{leancode}
+def Exceptional (θ : ℝ) (n : ℕ) : Prop :=
+  ¬ ∃ p : ℕ, p.Prime ∧ n < p ∧ (p : ℝ) ≤ (n : ℝ) + (n : ℝ) ^ θ
+
+noncomputable def exceptionalNumbers (θ : ℝ) (N : ℕ) : Finset ℕ := by
+  classical
+  exact (Finset.Icc 1 N).filter (Exceptional θ)
+
+noncomputable def exceptionalCount (θ : ℝ) (N : ℕ) : ℕ :=
+  (exceptionalNumbers θ N).card
+
+def JiaBound (θ : ℝ) : Prop :=
+  ∃ B₀ C : ℝ, 10 < B₀ ∧ 0 < C ∧ ∃ N₀ : ℕ, 2 ≤ N₀ ∧
+    ∀ N : ℕ, N₀ ≤ N →
+      (exceptionalCount θ N : ℝ) ≤ C * (N : ℝ) * (Real.log N) ^ (-B₀)
+
+theorem jiaBound_of_short_intervals (hJ : JiaShortIntervalBound) : JiaBound (1 / 16 : ℝ)
+\end{leancode}
+\lean{exceptionalCount θ X} is the function $E(X)$ of Theorem~21, so \lean{JiaBound θ} is the estimate
+(5.3) at exponent $\theta$. The derivation takes $B=\max(B_0,12)$ and $\delta=\min(\delta_0/2,1/160)$,
+so that $1/20+\delta\le 1/16$; compares the exceptional sets (\lean{dyadicExceptions_subset_jiaOpen});
+and sums the dyadic bounds, charging the two endpoints omitted by each open interval separately
+(\lean{jiaBound_of_dyadic}), which yields the global logarithmic exponent $11>10$. Since an integer
+that is exceptional for a larger exponent is exceptional for every smaller one
+(\lean{exceptionalCount_exponent_antitone}), \lean{JiaBound (1/16)} implies
+\lean{JiaBound manuscriptTheta}, which is Theorem~21 at $\theta=101/1000$.
+
+\begin{remark}
+Downstream of these reductions only the qualitative consequence $E(N)/N\to 0$ at exponent $1/16$ is
+used: for the long-gap mass estimate (5.5) through \lean{exceptional_density_zero_of_jia}, and for
+the supply of primes in Lemma~14 through \lean{eventually_prime_supply_of_jia}. The power saving in
+(5.4) is obtained from the trivial bound on the number of disjoint long gaps, using $1-\theta<\alpha$
+(\lean{long_gap_count_power_saving}). The quantitative shell bounds of Lemma~22 are proved as well
+(\lean{long_gap_shell_bounds_of_jia}) but are not needed for Theorem~1.
+\end{remark}
+
+\section{Correspondence with the paper}\label{sec:corr}
+
+\begin{sloppypar}
+The transitive project import closure of \module{SourceConclusion}, including that module itself,
+contains 59 of the 142 modules:
+\module{AnalyticObligations}, \module{BinarySurplus}, \module{BlockRegions}, \module{BlockSurplus},
+\module{BufferedPrimeAccounting}, \module{CCDNReduction}, \module{CCDNUniformDegree},
+\module{Cancellation}, \module{CertificateCover}, \module{CertificateMajorant},
+\module{CertificateShapes}, \module{CertificateStructure}, \module{Closure}, \module{Core},
+\module{CurveAsymptotics}, \module{CurveCounts}, \module{CurveDegreeEndpoints}, \module{DeletedMass},
+\module{DensityConclusion}, \module{DyadicDensity}, \module{ElementaryAsymptotics},
+\module{ElementaryCounts}, \module{Enumeration}, \module{FinalCollisions}, \module{GapFamilies},
+\module{JiaDyadicReduction}, \module{JiaRate}, \module{JiaSourceReduction}, \module{Localization},
+\module{LongGapEstimates}, \module{LongGapLimits}, \module{LongGaps}, \module{NoLine},
+\module{OneRegion}, \module{Paper}, \module{PermanentRegions}, \module{PinnedCounts},
+\module{PlaneDegree}, \module{PlaneFactors}, \module{PlaneNoLine}, \module{PlanePointCounts},
+\module{PolynomialForms}, \module{PrimaryBootstrap}, \module{PrimaryLocations},
+\module{PrimarySelections}, \module{PrimeAccounting}, \module{PrimeSupply}, \module{RegionSeparation},
+\module{Regions}, \module{ScaleBound}, \module{ScaleEstimates}, \module{Scales},
+\module{SelectionCounts}, \module{SmallBlockCounts}, \module{SourceConclusion}, \module{Stability},
+\module{Statement}, \module{Sweep}, \module{UniformLocalization}.
+\end{sloppypar}
+The remaining 83 modules are described in Section~\ref{sec:extra}; none of them is imported by the
+proof of Theorem~1.
+
+The construction of Section~2 of~\cite{paper} is defined in \module{Core}, \module{Regions},
+\module{Closure} and \module{Sweep}. A region is a structure \lean{PrimeRegion} with two prime
+endpoints; an ordinary prime gap is a \lean{PrimeGap}, a region with no prime strictly between its
+endpoints. A state of the sweep is a list of regions, stored from right to left, and the kept set of a
+state is the set of integers $n\ge n_0$ lying in no region. The local closure is \lean{insertRight}. The
+two certificate types are \lean{CertificateTypeOne} and \lean{CertificateTypeTwo}; \lean{Eligible}
+expresses that a gap containing the current index is intact and is either long or the upper gap of a
+certificate; \lean{sweepStep} deletes the eligible gap, if any, and performs closure; \lean{sweepStates}
+iterates from the empty state at stage $n_0$; and \lean{sweepFinal} is the set of integers kept at every
+stage. The concrete scales of (1.2) are defined in \module{Scales} with $\varepsilon=1/1000$
+(\lean{manuscriptTheta}, \lean{ellReal}, \lean{lambdaReal}, \lean{windowReal}), and
+\lean{manuscriptParameters n₀} packages them with the cutoff $n_0$. The elementary conditions on the
+scales used by the structural proofs (the inequality $W(n)<n/2000$, the monotonicity of $u\mapsto
+u-W(u)$, $n_0$ prime and $n_0\ge 3$) are collected in the structure \lean{LocalScales} and are proved for
+every sufficiently large prime $n_0$ in \lean{eventually_manuscript_localScales}.
+
+Table~\ref{tab:corr} lists, for each numbered statement of~\cite{paper}, the principal Lean
+declarations with the corresponding proof role, together with their modules. The table must be read
+with Section~\ref{sec:dev}: some rows give sufficient replacement arguments or estimates, rather than
+identical formal statements. Where a lemma is used in
+several forms (for the final set, for a current state, or for an actual certificate), the principal
+declarations of each form are listed. The file \module{CORRESPONDENCE.md} in the archive contains the
+same table in plain text.
+
+\begin{footnotesize}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{8.7cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\caption{Correspondence between the paper and the Lean declarations.}\label{tab:corr}\\
+\toprule
+Paper & Lean declarations & Modules\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\small Table~\ref{tab:corr} (continued)}\\
+\toprule
+Paper & Lean declarations & Modules\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\itshape Statement and parameters}\\[2pt]
+Theorem 1, statement & \lean{MainStatement}, \lean{DensityOne}, \lean{countingFunction} & Statement\\
+Theorem 1 from CCDN and Jia & \lean{main_of_cited_analytic_inputs}, \lean{density_of_cited_analytic_inputs} & SourceConclusion\\
+Theorem 1 from (5.2), (5.3) at $1/16$ & \lean{main_of_analytic_inputs}, \lean{manuscriptDensity_of_analytic_inputs} & DensityConclusion\\
+Theorem 1 from density of the sweep & \lean{main_of_manuscript_density}, \lean{ManuscriptDensity} & Paper\\
+Enumeration $d_1<d_2<\cdots$ of a density-one set & \lean{main_of_sweep_density}, \lean{densityOne_infinite}, \lean{sequence_interval_is_block}, \lean{sequence_interval_product} & Enumeration\\
+Reduction to a sequence without separated collisions & \lean{main_of_sequence}, \lean{NoDisjointCollisions} & Statement, Cancellation\\
+(1.2): $\varepsilon,\theta,\ell,L,\Lambda,W$ & \lean{manuscriptTheta} ($=101/1000$), \lean{ellReal}, \lean{lambdaReal}, \lean{windowReal}, \lean{manuscriptParameters}, \lean{manuscriptTheta_range} & Scales\\
+Requirements on $n_0$ & \lean{LocalScales}, \lean{eventually_manuscript_localScales} & Sweep, Scales\\[3pt]
+\multicolumn{3}{@{}l}{\itshape Section 2: the construction}\\[2pt]
+Ordinary prime gap, width, long/short & \lean{PrimeGap}, \lean{PrimeGap.Contains}, \lean{PrimeGap.width}; long: \lean{gapScale G.left ≤ G.width} & Regions, Sweep\\
+Region, deleted set as a union of regions & \lean{PrimeRegion}, \lean{PrimeRegion.Contains}, \lean{regionKept}, \lean{listKept}, \lean{EndpointsKept} & Regions, Closure\\
+Block, span, intact gap & \lean{IsBlock}, \lean{Below}, \lean{product}, \lean{PrimeGap.Intact} & Core, Regions\\
+Kept separation, closed configuration, local closure & \lean{Separated}, \lean{Closed}, \lean{PrimeRegion.hull}, \lean{insertRight} & Closure\\
+Two-sided closure reduces to the left test & \lean{old_regions_before_new_gap} & Closure\\
+Certificates of types (i), (ii); (2.2) & \lean{CertificateTypeOne}, \lean{OrdinaryInterval}, \lean{CertificateTypeTwo}, \lean{SweepCertificate} & Sweep\\
+Automatic and certificate deletions at stage $t$ & \lean{Eligible}, \lean{eligible_unique}, \lean{sweepStep} & Sweep\\
+Steps 0 and 1; $A_t$; $A$ & \lean{sweepStates}, \lean{sweepKept}, \lean{sweepFinal}, \lean{finalKept} & Sweep, Stability\\
+Automatic deletion at $t=p+1$; exhaustiveness & \lean{automatic_first_index}, \lean{long_gap_not_intact_after_visit}, \lean{final_intact_gap_short} & Sweep\\
+Primary gaps, associated locations, $H(Y)$ & \lean{primaryEventsThrough}, \lean{primaryCount}, \lean{associatedLocation}, \lean{primaryGapsBefore}, \lean{primaryTimes} & PrimaryLocations, PrimarySelections, PrimeAccounting\\
+Connector intervals & \lean{newConnectorPoints}, \lean{insertRight_new_deletion} & DeletedMass, Closure\\
+Lemma 2 (i), (ii) & \lean{sweepStates_invariants}, \lean{sweepStates_endpoints_kept}, \lean{closed_endpoints_kept}, \lean{intact_gap_endpoints}, \lean{region_covers_gap_of_meets}, \lean{gap_all_or_nothing}, \lean{primes_not_consecutive} & Sweep, Closure, Regions\\
+Lemma 2 (iii) & \lean{region_endpoints_in_block}, \lean{deleted_region_contained} & Regions, Core\\
+Lemma 3, closure & \lean{insertRight_closed}, \lean{sweepStep_closed} & Closure, Sweep\\
+Lemma 3, locality (2.3) & \lean{insertRight_locality}, \lean{sweep_new_deletion_lower} & Closure, Sweep\\
+Lemma 4 & \lean{newly_deleted_primes_uniform_bound}, \lean{deleted_prime_parent_location}, \lean{manuscriptBuffer}, \lean{eventually_manuscriptBuffer_bounds} & BufferedPrimeAccounting, PrimaryLocations, ScaleEstimates\\
+Corollary 5 & \lean{stable_below_cutoff}, \lean{sweep_stability}, \lean{final_block_current}, \lean{final_block_eventually_current} & Stability, Sweep\\
+Lemma 6 & \lean{PermanentRegion}, \lean{low_region_permanent}, \lean{sweep_region_persists}, \lean{low_endpoints_permanent} & PermanentRegions, Stability\\
+Disjointness; regions crossed by a block & \lean{permanent_regions_disjoint}, \lean{permanent_regions_eq_of_common_point}, \lean{Crosses}, \lean{final_block_region_description}, \lean{final_block_hole_union} & PermanentRegions, BlockRegions, BlockSurplus\\[3pt]
+\multicolumn{3}{@{}l}{\itshape Section 3: structural lemmas}\\[2pt]
+Lemma 7 & \lean{cancellation_to_disjoint}, \lean{consecutive_products_injective}, \lean{no_disjoint_collisions_of_blocks} & Cancellation, Enumeration\\
+Lemma 8 & \lean{surplus_sign} & Core\\
+Lemma 9 & \lean{upper_has_no_prime}, \lean{upper_span_has_no_kept_prime}, \lean{collision_upper_is_interval}, \lean{collision_upper_in_intact_gap}, \lean{final_upper_block} & Core, Regions, FinalCollisions\\
+Lemma 10, $P\le d/2$ & \lean{prime_crossing} & Core\\
+Lemma 10 (a) & \lean{prime_free_block_eq_Icc}, \lean{prime_free_block_in_intact_gap}, \lean{final_prime_free_block}, \lean{final_prime_free_block_short} & Regions, FinalCollisions\\
+Lemma 10 (b), (3.3) & \lean{tail_after_last_prime}, \lean{final_prime_crossing_separation}, \lean{final_prime_crossing_strong}; for certificates \lean{certificate_prime_crossing_separation}, \lean{certificate_prime_crossing_strong}, \lean{certificate_max_half_bound} & FinalCollisions, CertificateStructure\\
+Lemma 11, identity (3.4) & \lean{legendre_two}, \lean{interval_valuation_two}, \lean{valuation_two_prod}, \lean{binary_surplus_identity} & BinarySurplus\\
+Lemma 11, bound (3.5) for actual blocks & \lean{valuationError_interval}, \lean{final_block_valuation_bound}, \lean{final_collision_binary_surplus} & BlockSurplus\\
+Lemma 12, (3.6) & \lean{collision_scale_bound}, \lean{certificate_scale_bound}, \lean{log_199_over_100_lower} & ScaleBound\\
+$P_{\mathrm{sh}}(Y)$; Lemma 13 & \lean{finalDeletedPrimes}, \lean{newly_deleted_primes_bound}, \lean{deleted_primes_primary_budget}, \lean{final_deleted_primes_primary_budget}, \lean{final_deleted_primes_buffered_bound}, \lean{eventually_deleted_primes_under_seed} & PrimeAccounting, BufferedPrimeAccounting, UniformLocalization\\
+Seed bound (3.9) & \lean{BufferedSeed} & UniformLocalization\\
+Lemma 14, (3.11) & \lean{collision_lower_card_log_bound} & Localization\\
+Lemma 14, replacement for (3.13) & \lean{primesUpperHalf}, \lean{prime_supply_cover}, \lean{prime_supply_lower_bound}, \lean{eventually_prime_supply_of_jia} & PrimeSupply\\
+Lemma 14, conclusion (3.10) & \lean{final_block_prime_supply_bound}, \lean{localization_of_prime_surplus}, \lean{localization_of_buffered_primary_bound}, \lean{eventually_uniform_localization_inequality}, \lean{eventually_localization_under_seed}, \lean{eventually_typeTwo_certificate_localized} & Localization, UniformLocalization, CertificateStructure\\
+Lemma 15, separation (3.17) & \lean{permanent_separated_of_left_lt}, \lean{final_block_region_separation_budget} & RegionSeparation\\
+Lemma 15, $h\le 1$, (3.14), (3.15) & \lean{certificate_length_by_regions}, \lean{localized_connector_floor}, \lean{localized_certificate_one_region}, \lean{eventually_typeTwo_certificate_one_region} & OneRegion, CertificateShapes\\
+Corollary 16 (a), (b), (c); (3.20) & \lean{final_block_no_regions_interval}, \lean{final_block_one_region_runs}, \lean{final_block_one_region_pinned}, \lean{block_shapes_of_one_region}, \lean{one_region_polynomial_certificate} & BlockRegions, CertificateShapes\\
+Curves (3.19), (3.21) as polynomial identities & \lean{linearProduct}, \lean{lowerOffsets}, \lean{upperOffsets}, \lean{risingProduct}, \lean{interval_product_polynomial_equation}, \lean{pinned_product_polynomial_equation} & NoLine, PolynomialForms\\
+Lemma 17 & \lean{surplus_sign}, \lean{interval_product_start_unique}, \lean{interval_product_polynomial_equation}, \lean{ordinaryInterval_is_block_univ} & Core, PolynomialForms, SmallBlockCounts\\[3pt]
+\multicolumn{3}{@{}l}{\itshape Sections 4 and 5: curve input and analytic inputs}\\[2pt]
+Lemma 18 & \lean{no_nonvertical_line}, \lean{no_vertical_line}, \lean{no_affine_line}, \lean{collision_polynomial_no_line}; in $\mathbb{Q}[X,Y]$: \lean{planeCollision_no_affine_factor}, \lean{planeCollision_no_degree_one_factor} & NoLine, PlaneNoLine\\
+Theorem 19, plane case & \lean{CCDNPlaneBound}, \lean{planeIntPoints} (hypothesis) & PlanePointCounts\\
+Lemma 20, factorization and degrees & \lean{planeFactors}, \lean{planeFactors_irreducible}, \lean{planeFactors_zero_cover}, \lean{collision_factor_degree_ge_two}, \lean{collision_factor_degree_sum}, \lean{collision_factor_count}, \lean{planeDegree} & PlaneFactors, PlaneDegree\\
+Lemma 20, endpoint maximum of $d^{3}N^{1/d}$, $d^{4}N^{1/d}$ & \lean{degree_term_le_endpoints}, \lean{eventually_ccdn_cubic_degree_bound}, \lean{ccdn_quartic_degree_bound} & CurveDegreeEndpoints, CCDNUniformDegree\\
+Lemma 20, conclusion (5.2) & \lean{CollisionCurveBound}, \lean{curvePointCount}, \lean{ccdn_per_factor_bound}, \lean{plane_collision_count_of_uniform_factor_bound}, \lean{collisionCurveBound_of_ccdn}, \lean{curvePointCount_eq_planeNatPoints} & AnalyticObligations, CCDNReduction, PlanePointCounts\\
+Jia's theorem as quoted in Section 5 & \lean{JiaShortIntervalBound}, \lean{jiaOpenExceptions} (hypothesis) & JiaSourceReduction\\
+Theorem 21, $E(X)$ and (5.3) & \lean{Exceptional}, \lean{exceptionalCount}, \lean{JiaBound} & AnalyticObligations\\
+Theorem 21 from Jia's theorem & \lean{dyadicExceptions_subset_jiaOpen}, \lean{jiaDyadicBound_of_short_intervals}, \lean{jiaBound_of_short_intervals}, \lean{exceptionalCount_half_recurrence}, \lean{jiaBound_of_dyadic}, \lean{jiaRate} & JiaSourceReduction, JiaDyadicReduction, JiaRate\\
+Lemma 22, families $\mathcal{G}^{\mathrm{loc}}_N$, $\mathcal{G}^{\mathrm{meet}}_N$ & \lean{longGapsLocated}, \lean{longGapsMeeting}, \lean{longShellGaps}, \lean{longInteriorShell}, \lean{gapAfter}, \lean{gapsThrough} & GapFamilies\\
+Lemma 22, prefixes of exceptional integers & \lean{exceptional_of_gap_margin}, \lean{gap_count_from_exceptional_prefixes}, \lean{long_gap_prefix_margin}, \lean{long_gap_prefix_count}, \lean{long_gap_count_scaled} & LongGaps, LongGapEstimates\\
+Lemma 22, (5.4) & \lean{long_gap_count_power_saving}, \lean{long_gap_both_counts_power_saving}, \lean{long_gap_shell_bounds_of_jia} & LongGapLimits, GapFamilies\\
+Lemma 22, (5.5) & \lean{gapMass}, \lean{gap_mass_le_exceptional_add_tails}, \lean{long_gap_mass_from_exceptional}, \lean{long_gap_mass_density_zero_of_jia}, \lean{longInteriorShell_density_zero_of_jia} & LongGaps, LongGapEstimates, LongGapLimits, GapFamilies\\[3pt]
+\multicolumn{3}{@{}l}{\itshape Section 6: counting certificates}\\[2pt]
+$K$, $T$ in (6.1) & \lean{logScale}, \lean{runCapReal}, \lean{manuscriptRunConstant}, \lean{manuscript_runCap_eq}; $T=\lfloor N^{1/3}\rfloor$ in \lean{certificateCandidates} & OneRegion, CurveAsymptotics, CertificateMajorant, CertificateCover\\
+Lemma 23, $C_a$ (6.2) & \lean{boundedBlocks}, \lean{smallBlockIntervalCandidates}, \lean{smallBlockIntervalCandidates_card}, \lean{small_block_certificate_mem} & SmallBlockCounts\\
+Lemma 23, $C_b$ (6.3) & \lean{ordinaryUnitValues}, \lean{ordinaryUnitValues_card}, \lean{ordinary_unit_certificate_mem}, \lean{interval_product_parameter_bounds} & ElementaryCounts\\
+Lemma 23, $C_c$ (6.4) & \lean{smallPinnedUnitCandidates}, \lean{smallPinnedUnitCandidates_card}, \lean{small_pinned_unit_mem}, \lean{unit_pinned_left_sqrt} & PinnedCounts, ElementaryCounts\\
+Lemma 23, $C_d$, $C_g$ (6.5), (6.8) & \lean{large_permanent_region_count}, \lean{largePermanentRegions}, \lean{pinnedUnitCandidates}, \lean{pinnedIntervalCandidates}, \lean{large_pinned_unit_budget}, \lean{large_pinned_interval_budget}, \lean{upper_interval_solutions_count} & PermanentRegions, PinnedCounts\\
+Lemma 23, $C_e$, replacement for (6.6) & \lean{ordinaryCurveParameters}, \lean{ordinaryCurveCandidates}, \lean{eventually_ordinaryCurveCandidates_bound}, \lean{ordinary_curve_certificate_mem}, \lean{curveDegreeBudget}, \lean{reciprocal_degree_budget}, \lean{ordinary_curve_budget_power_saving} & CurveCounts, CurveAsymptotics\\
+Lemma 23, $C_f$ (6.7) & \lean{pinnedCurveParameters}, \lean{pinnedCurveCandidates}, \lean{eventually_pinnedCurveCandidates_bound}, \lean{pinned_curve_certificate_mem}, \lean{pinned_curve_budget_power_saving} & CurveCounts, CurveAsymptotics\\
+Lemma 23, exhaustiveness of the classes & \lean{certificateCandidates}, \lean{ordinary_certificate_mem_cover}, \lean{pinned_certificate_mem_cover}, \lean{eventually_short_certificate_cover} & CertificateCover\\
+Lemma 23, selected gaps counted by the classes & \lean{shortPrimaryEventsThrough}, \lean{short_primary_count_of_cover}, \lean{eventually_short_primary_count_cover}, \lean{certificateCandidates_card_budget}, \lean{primary_shell_count} & SelectionCounts\\
+Lemma 23, conclusion (6.9) & \lean{certificateMajorant}, \lean{certificateMajorant_seed_power_saving}, \lean{eventually_short_selections_majorant}, \lean{primaryShellMajorant}, \lean{primaryShellMajorant_power_saving}, \lean{eventually_primary_shell_majorant}, \lean{elementary_certificate_budget_power_saving} & CertificateMajorant, ElementaryAsymptotics\\
+Uniformity in $n_0$ & each \lean{eventually_…} statement quantifies over $n_0$ inside the filter & UniformLocalization, CertificateStructure, CertificateShapes, CertificateCover, SelectionCounts, CertificateMajorant\\[3pt]
+\multicolumn{3}{@{}l}{\itshape Section 7: density and elimination of collisions}\\[2pt]
+(7.1)--(7.3), induction for $H(N)\le N^{\alpha}$ & \lean{eventually_seed_buffer_below_scale}, \lean{eventually_primaryCount_bound}, \lean{eventually_manuscript_primary_bound}, \lean{primaryCount_local_increment} & PrimaryBootstrap, PrimaryLocations\\
+Replacement for Lemma 24; shell cover & \lean{newly_deleted_stage_bound}, \lean{finalDeletedShell}, \lean{finalDeletedShell_cover}, \lean{finalDeletedShell_card}, \lean{newConnectorPoints_card}, \lean{shortGapPoints_card} & DeletedMass\\
+(7.9) & \lean{finalDeletedShell_density_zero}, \lean{connector_mass_density_zero}, \lean{certificateMajorant_interior_mass_saving}, \lean{scaled_mass_density_zero} & DensityConclusion, CertificateMajorant\\
+(7.10); density one & \lean{finalDeletedShell_counting_difference}, \lean{densityOne_of_finalDeletedShell}, \lean{ratio_zero_of_dyadic_shells}, \lean{densityOne_of_deleted_shells}, \lean{densityOne_of_complement_zero} & DensityConclusion, DyadicDensity\\
+Elimination of collisions in $A$ & \lean{sweepFinal_no_block_collision}, \lean{eventually_manuscript_no_block_collision}, \lean{typeTwo_is_final_block}, \lean{selected_short_gap_has_certificate}, \lean{gap_intact_final_of_kept} & FinalCollisions, Paper, PermanentRegions, PrimarySelections, Sweep\\
+\end{longtable}
+\end{footnotesize}
+
+\section{Parameters and departures from the text}\label{sec:dev}
+
+The formal proof establishes Theorem~1 of~\cite{paper} along the lines of the paper. The following list
+records the principal differences. These variants suffice for the formal proof of the main theorem;
+they need not be as strong as the corresponding displayed estimates in the paper.
+
+\begin{enumerate}[leftmargin=*]
+\item The construction is instantiated with $\varepsilon=1/1000$, so $\theta=101/1000$,
+$\ell(n)=2n^{\theta}$, $\Lambda(n)=4000(\log n)^2/\log 2$ and $W(n)=\ell(n)+10\Lambda(n)$. All
+statements are proved for this instance. Theorem~1 is an existence statement, for which one admissible
+value suffices.
+\item The paper's simultaneous two-sided closure is implemented as the one-sided insertion
+\lean{insertRight}, which tests only the nearest region on the left.
+\lean{old_regions_before_new_gap} proves that in a left-to-right sweep no pre-existing region lies to
+the right of a newly selected gap, because every existing region begins before the current index and
+the new gap is intact; hence the right-hand merge test never applies on reachable states.
+\item When several certificates exist at one stage, the paper selects one by a fixed well-ordering.
+Every admissible certificate at stage $t$ determines the same gap, namely the ordinary prime gap
+containing~$t$ (\lean{eligible_unique}), so \lean{sweepStep} deletes that gap without singling out a
+certificate.
+\item In Lemma~14 the paper uses the prime number theorem for the lower bound (3.13). The formal proof
+instead derives a sufficient supply of primes in $(x/2,x]$ from \lean{JiaShortIntervalBound} at an
+exponent $1/16$ after the source reduction (\lean{eventually_prime_supply_of_jia}): every non-exceptional integer $n$ in
+$(x/2,3x/4]$ has a prime within $n^{1/16}$ of it, so the primes in $(x/2,x]$ number at least
+$x^{15/16}/16$ for large $x$. This uses the full cited Jia input, not merely (5.3) at
+$\theta=101/1000$. The prime number theorem is not used anywhere in the development.
+\item Lemma~11: for actual blocks, the bound $|\tau|\le(h+2)(\log_2 d+1)$ is proved
+(\lean{final_collision_binary_surplus}), which is stronger than (3.5). It uses the observation that
+the difference of the two digit sums attached to one run is already bounded by one digit length.
+\item Lemma~20: the sum of the total degrees of the irreducible factors of $F(X)-G(Y)$ over
+$\mathbb{Q}$ is bounded by $2k$ rather than $k$ (\lean{collision_factor_degree_sum}), because the
+proof uses the sum of the two coordinate degrees, which is additive on products, in place of the total
+degree. Each factor then has degree at most $2k$, and there are at most $k$ factors. The constant in
+(5.2) absorbs the difference (\lean{ccdn_per_factor_bound}, \lean{ccdn_quartic_degree_bound}).
+\item Lemma~23, class $C_e$: the sum over $k$ is split at degree $12$ (\lean{curveDegreeBudget},
+\lean{reciprocal_degree_budget}), which gives, up to logarithmic factors, the powers $N^{3\theta+1/2}$,
+$N^{2\theta+1/3}$ and $N^{7\theta+1/12}$ in place of (6.6). At $\theta=101/1000$ all three exponents
+lie below $5/6<9/10$ and below $1-\theta$, which is what the induction (7.3) and the mass estimate
+(7.7) require (\lean{certificateMajorant_seed_power_saving},
+\lean{certificateMajorant_interior_mass_saving}). For the pinned class $C_f$, the same degree split gives terms of orders
+$N^{5/6}(\log N)^9$, $N^{2/3}(\log N)^6$ and $N^{5/12}(\log N)^{16}$; the latter two are
+eventually absorbed by the first (\lean{pinned_curve_budget_power_saving}).
+\item The induction (7.3) runs over all integer scales $N$ rather than over powers of two, with the
+buffered seed $H(Z)\le M Z^{9/10}$ for $Z\le N/2+200\,\ell(N)$ (\lean{BufferedSeed},
+\lean{eventually_primaryCount_bound}). The buffer $200\,\ell(N)=2C_0\ell(N)$ agrees with (3.9).
+\item Lemma~24 is replaced by the observation that a deletion of an integer $n\le N$ occurs at a stage at
+most $2N$ (\lean{newly_deleted_stage_bound}). The shell $(N/2,N]$ of the final deleted set is then
+covered by the initial segment $[1,n_0)$, the interiors of long gaps meeting the shell, the interiors of
+the short gaps selected through stage $2N$, and the connectors of all primary events through stage
+$2N$ (\lean{finalDeletedShell_cover}, \lean{finalDeletedShell_card}); each part has mass $o(N)$.
+\item Only the qualitative consequence $E(N)/N\to 0$ of Theorem~21 is used downstream, as described
+in Remark~1.
+\end{enumerate}
+
+\section{Verification}\label{sec:verif}
+
+The archive pins Lean \lean{leanprover/lean4:v4.19.0} in \module{lean-toolchain}, and in
+\module{lake-manifest.json} and \module{lakefile.lean} the Mathlib commit
+\begin{center}\lean{c44e0c8ee63ca166450922a373c7409c5d26b00b}\end{center}
+With these installed, the development is checked by
+\begin{leancode}
+lake exe cache get
+lake build
+lake env lean Audit.lean
+\end{leancode}
+The second command elaborates all 142 modules and the root module; every proof term is checked by
+Lean's kernel. The third command runs \module{Audit.lean}, which calls \lean{Lean.collectAxioms} on each
+of the 927 public theorems of the library and fails unless every one of them depends only on the
+standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; on success it prints
+\lean{AUDIT PASS: 927 public theorems; only standard Lean axioms}. The single private lemma of the
+library, \lean{cancellation_ordered} in \module{Cancellation}, is covered transitively through
+\lean{cancellation_to_disjoint}.
+
+The script \module{verify.py} (alternatively \lean{lake run verify}) performs an equivalent check
+with an explicit trust setting: it elaborates every module in a fresh process with Lean's unmodified frontend and kernel
+at trust level~$0$ and with \lean{autoImplicit := false}, in dependency order, and then runs the
+audit. On success the revised drivers report that all included modules and the axiom audit passed,
+and that the main theorem is verified conditional on \lean{JiaShortIntervalBound} and
+\lean{CCDNPlaneBound}.
+
+The supplied \module{verification.log} is preserved byte for byte as the author's original log.
+Its final phrase ``the main theorem is still unproved'' is obsolete status wording for the absence of
+an unconditional term; it does not negate the proved conditional theorem. A new run of
+\module{verify.py} replaces the log and prints the corrected status.
+
+The submission also includes \module{VERIFICATION.txt}, a completed independent verification report
+dated 10 September 2026. All 143 source modules passed. The combined audit did not finish in that
+environment, so all 927 identical theorem checks were completed in 141 batches, with no omitted or
+substituted theorem names; every batch returned exit code zero. The report contains the full logs,
+batch statuses and the runner used, with paths specific to that environment. The proof sources and
+\module{Audit.lean} in this revision are byte-identical to those checked. The revisions concern
+documentation and driver status reporting.
+
+The top-level \module{SHA256SUMS} covers every packaged file except itself, including the manuscript,
+supplement and its source, the Lean project, and the verification report. The project's own
+\module{SHA256SUMS} covers every packaged file within \module{Erdos421-lean/} except itself. Check
+these hashes before rerunning verification, which can replace \module{verification.log}.
+
+The sources contain no \lean{sorry}, no \lean{axiom} declaration, no use of \lean{native_decide}, and
+no \lean{unsafe} or \lean{implemented_by} declaration. The only non-default option is a raised
+\lean{maxHeartbeats} in the modules \module{BuchstabGridData0}--\module{BuchstabGridData3} and
+\module{DeletedMass}. The \lean{unsafe} annotation on the \lean{checkModule} script in
+\module{lakefile.lean} enables runtime initializers for the Lake driver and is not part of any proof.
+The kernel check is performed on the elaborated proof terms and is independent of how the proof text
+was written.
+
+An axiom audit verifies proofs of implications; it does not discharge the hypotheses that appear in a
+theorem's signature. The audited theorem \lean{main_of_cited_analytic_inputs} therefore establishes
+the implication from \lean{JiaShortIntervalBound} and \lean{CCDNPlaneBound} to \lean{MainStatement},
+and not the two propositions themselves.
+
+\section{Contents of the archive and further verified material}\label{sec:extra}
+
+The archive \module{Erdos421-lean/} contains the project files (\module{lakefile.lean},
+\module{lake-manifest.json}, \module{lean-toolchain}), the root module \module{Erdos421.lean}, the
+library \module{Erdos421/}, the audit file \module{Audit.lean}, the driver \module{verify.py}, the log
+\module{verification.log}, the hash list \module{SHA256SUMS}, a \module{README.md} with the reproduction
+commands, and \module{CORRESPONDENCE.md}, the plain-text form of Table~\ref{tab:corr}. The submission
+root additionally contains the manuscript PDF, this supplement and its LaTeX source,
+\module{VERIFICATION.txt}, \module{CHANGES.md}, and a checksum list for the complete set. The
+manuscript's LaTeX source was not supplied and is not included.
+
+Besides the 59 modules of Section~\ref{sec:corr}, the library contains 83 modules with verified results
+in the direction of the two hypotheses of Section~\ref{sec:hyp}. None of them is imported by the proof
+of Theorem~1, and none of them proves \lean{JiaShortIntervalBound} or \lean{CCDNPlaneBound}; the final
+theorem keeps both as hypotheses. They are included because they are checked by the same audit and may
+be of independent use. Their contents, and the hypotheses that their frontier theorems still carry, are
+as follows.
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Determinant method and plane-curve geometry} (38 modules, \module{DeterminantBounds} to
+\module{WeightedResidueEstimate}). Determinant divisibility and interpolation, the construction of
+auxiliary polynomials not divisible by the given irreducible equation, local determinant divisibility
+at nonsingular residue points and, for primes larger than the degree, at the actual multiplicity of a
+residue point (\lean{plane_local_determinant_at_multiplicity}), elementary finite-field zero
+counts, a bound of $D(D-1)$ on the singular points of an irreducible plane curve, and the affine
+intersection bound
+\lean{plane_intersection_bound}: over any field, an irreducible $F$ and a $G$ not divisible by $F$
+have at most $\deg F\cdot\deg G$ common zeros. The frontier theorem
+\lean{global_curve_determinant_of_point_count} bounds the evaluation determinant at integral
+points of a curve from below, but still assumes, for the primes involved, irreducibility of the
+reduction modulo $p$ and a point-count bound of the form $\#C(\mathbb{F}_p)\le p+c\,D^2\sqrt{p}$.
+\item \emph{Prime sums} (8 modules). Chebyshev's bound $\sum_{p\le N}\log p\le 2N$, Mertens' first
+theorem with an explicit constant (\lean{mertens_first_bound}), a convergent prime-logarithm tail
+bounded by $16/\sqrt N$, and the accumulation of local prime-power divisibility into a lower bound for
+the logarithm of a nonzero integer.
+\item \emph{Integer kernel lattices and the Bombieri--Vaaler reduction} (16 modules). For an integer
+matrix $A$ with a nonzero maximal minor: the identity between the gcd of the maximal minors and the
+index of the column lattice, an integer normalization with an integer right inverse, the exact Gram
+determinant of a kernel basis, the covolume $\sqrt{\det(AA^{\mathsf T})}/D(A)$ of the integer kernel
+as a Euclidean lattice, and Minkowski's theorem applied to it. The small-vector bound is complete when
+the kernel has rank one (\lean{bombieri_vaaler_nullity_one}); in general
+\lean{bombieri_vaaler_of_cube_section_bound} assumes Vaaler's cube-section volume inequality
+explicitly.
+\item \emph{Buchstab's function and finite sieve identities} (19 modules). A construction of
+Buchstab's function $\omega$ on $[1,\infty)$, its continuity, the equation $(u\omega(u))'=\omega(u-1)$,
+uniqueness, and the three numerical bounds of \cite[Lemma~20]{jia}
+(\lean{buchstab_jia_lemma20}: $\omega(u)\ge 0.5607$ for $u\ge 2.47$, $\omega(u)\le 0.5644$ for
+$u\ge 3$, and $0.5612\le\omega(u)\le 0.5617$ for $u\ge 4$), with all numerical inequalities discharged
+by exact rational certificates checked by Lean; and the exact finite Buchstab identities for sieving by
+primes below a cutoff, with their cofactor and twice-iterated forms.
+\item \emph{Parametric forms} (2 modules, \module{AffineFactors}, \module{Estimates}) of the no-line
+argument and of the elementary inequalities behind Lemma~15 and (7.7), with the parameters
+$\varepsilon$, $\theta$ left free.
+\end{itemize}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+During the preparation of the Lean development and of this supplement, the author used AI assistants
+for drafting and revising Lean proofs, consistency checking, proofreading and editorial revision. Every
+Lean proof in the archive is checked by the Lean kernel as described in Section~\ref{sec:verif}, and
+this check does not depend on the origin of the proof text. The author reviewed and evaluated all
+model-generated output, made all final mathematical and editorial decisions, and takes full
+responsibility for the content. No AI system is listed as an author.
+
+\begin{thebibliography}{9}
+\bibitem{paper} R.~Kielhorn, \emph{Distinct consecutive products in a density-one set via prime-gap
+deletions}, accompanying manuscript, July 2026,
+\module{Erdos421\_submission\_named.pdf}.
+\bibitem{ccdn} W.~Castryck, R.~Cluckers, P.~Dittmann and K.~H.~Nguyen, \emph{The dimension growth
+conjecture, polynomial in the degree and without logarithmic factors}, Algebra \& Number Theory
+\textbf{14} (2020), no.~8, 2261--2294. \url{https://doi.org/10.2140/ant.2020.14.2261}.
+\bibitem{jia} C.~Jia, \emph{Almost all short intervals containing prime numbers}, Acta Arith.
+\textbf{76} (1996), no.~1, 21--84. \url{https://doi.org/10.4064/aa-76-1-21-84}.
+\bibitem{lean4} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Computer Science, vol.~12699, Springer, 2021,
+625--635.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020,
+367--381.
+\end{thebibliography}
+
+\end{document}
