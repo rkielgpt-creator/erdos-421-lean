@@ -65,7 +65,13 @@ sources:
     type: paper
     relationship: background
     id: "https://arxiv.org/abs/2609.17543"
-    note: "Later published gap-greedy proof, 14 July 2026 arXiv deposit; not the source of the formal proof ported here. Earlier work by Chojecki and Tao preceded both."
+    note: "The gap-greedy proof has the September 2026 arXiv identifier 2609.17543. The arXiv submission history lists 14 July 2026; that timestamp is not used as the date of public arXiv availability. Earlier work by Chojecki and Tao preceded both July manuscripts. This is not the source of the formal proof ported here."
+  - title: "Announcement and linked preprint of the gap-greedy proof"
+    authors: ["Przemek Chojecki"]
+    type: web discussion
+    relationship: background
+    id: "https://www.erdosproblems.com/forum/thread/421#post-7497"
+    note: "Public forum post dated 13 July 2026, linking the preprint on ulam.ai."
   - title: "A digested proof of Erdős Problem 421"
     authors: ["Kyle Pratt"]
     type: paper
@@ -123,6 +129,8 @@ automation:
   methods:
     - method: agent
       tool_setup: "Original manuscript discloses OpenAI GPT-5.6 and Anthropic Claude Opus 4.8 for critical review, consistency checking and editorial revision; see original manuscript and September supplement."
+    - method: agent
+      tool_setup: "The September 2026 supplement explicitly records the use of AI assistants to draft and revise Lean proofs during the original Lean development, as well as for consistency checking, proofreading and editorial revision. The author reviewed the output, made the final mathematical and editorial decisions and takes responsibility, as stated in the supplement."
     - method: agent
       tool_setup: "ChatGPT Dot (model not exposed) recovers the published archive, checks hashes, ports Lean/Mathlib, prepares Challenge/Solution and audits the result in December 2026."
 review:

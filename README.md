@@ -1,6 +1,6 @@
 # Erdős Problem 421: Ryan Kielhorn’s July 2026 proof and September Lean formalization
 
-**Archival provenance, not a new December proof:** the [July 10, 2026 manuscript](https://doi.org/10.5281/zenodo.21287065) and [September 12, 2026 Lean deposit](https://doi.org/10.5281/zenodo.22730203) precede this repository. The July manuscript preceded the publication of Chojecki’s credited gap-greedy proof; the September Lean certification followed that publication and Pratt’s exposition. Other Lean developments predate the September certification, as documented in [REVIEW.md](REVIEW.md#related-mathematical-work-and-formalizations). The archival import commit preserves the deposited source. The December 2026 changes port the existing proof to a currently supported Lean version; see [PROVENANCE.md](PROVENANCE.md) and [REVIEW.md](REVIEW.md).
+**Archival provenance, not a new December proof:** the [July 10, 2026 manuscript](https://doi.org/10.5281/zenodo.21287065) and [September 12, 2026 Lean deposit](https://doi.org/10.5281/zenodo.22730203) precede this repository. The July manuscript preceded Chojecki’s [13 July public announcement and linked preprint of the credited gap-greedy proof](https://www.erdosproblems.com/forum/thread/421#post-7497); the September Lean certification followed that announcement and Pratt’s exposition. Other Lean developments predate the September certification, as documented in [REVIEW.md](REVIEW.md#related-mathematical-work-and-formalizations). The archival import commit preserves the deposited source. The December 2026 changes port the existing proof to a currently supported Lean version; see [PROVENANCE.md](PROVENANCE.md) and [REVIEW.md](REVIEW.md).
 
 This directory contains a Lean 4 / Mathlib formalization of the proof of Theorem 1 of the paper
 *Distinct consecutive products in a density-one set via prime-gap deletions* (Erdős Problem 421).
@@ -12,7 +12,7 @@ estimate in the paper verbatim. The two results that the paper cites from the li
 of Castryck, Cluckers, Dittmann and Nguyen (Theorem 19) and Jia's theorem on primes in almost all short
 intervals (Theorem 21), are not formalized. They enter the final theorem as explicit hypotheses.
 
-The accompanying document `Erdos421_lean_supplement.pdf` states the formal theorem and its hypotheses,
+The accompanying [September supplement](provenance/Erdos421_lean_supplement.pdf) states the formal theorem and its hypotheses,
 gives a lemma-by-lemma correspondence with the paper, documents the differences between the formal proof
 and the text, and describes the verification procedure. `CORRESPONDENCE.md` contains the
 correspondence table in plain text.
