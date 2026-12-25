@@ -2,6 +2,8 @@
 
 **Archival provenance, not a new December proof:** the [July 10, 2026 manuscript](https://doi.org/10.5281/zenodo.21287065) and [September 12, 2026 Lean deposit](https://doi.org/10.5281/zenodo.22730203) precede this repository. The July manuscript preceded Chojecki’s [13 July public announcement and linked preprint of the credited gap-greedy proof](https://www.erdosproblems.com/forum/thread/421#post-7497); the September Lean certification followed that announcement and Pratt’s exposition. Other Lean developments predate the September certification, as documented in [REVIEW.md](REVIEW.md#related-mathematical-work-and-formalizations). The archival import commit preserves the deposited source. The December 2026 changes port the existing proof to a currently supported Lean version; see [PROVENANCE.md](PROVENANCE.md) and [REVIEW.md](REVIEW.md).
 
+**Verification and citation:** The December compatibility port is registered in [Palomar, PALOMAR-2026-12-25-000031 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000031&version=1). The registry records successful Lean, con-ron and nanoda checks of the conditional theorem at the registered source snapshot. Please cite the July 10 manuscript for the original argument and the September 12 deposit for the historical Lean formalization; the Palomar entry documents the subsequent compatibility port.
+
 This directory contains a Lean 4 / Mathlib formalization of the proof of Theorem 1 of the paper
 *Distinct consecutive products in a density-one set via prime-gap deletions* (Erdős Problem 421).
 The development formalizes the deletion construction and proves the structural and counting results
@@ -93,7 +95,4 @@ The pinned historical build completed 2,751 jobs; the modern build completed
 in 141 module batches. The Solution endpoint and historical endpoints use
 only standard Lean axioms. See the [fresh build evidence](provenance/rebuild-2026-12-24/).
 
-No Palomar registration is asserted here. Registration is a separate
-external review and publication decision. This proof is conditional on the
-two stated unformalized literature hypotheses, not a claim that they have
-been proved in Lean.
+The registered [Palomar v1 record](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000031&version=1) checks the conditional Lean implication from the two explicitly stated literature inputs. It does not formalize those inputs, constitute human peer review, or determine priority or novelty. The original dated manuscript and formalization deposits remain the archival references.
